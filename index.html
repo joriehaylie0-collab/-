@@ -59,7 +59,7 @@
     }
 
     .top-bar-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -123,7 +123,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 24px 16px 0;
     }
@@ -405,12 +405,12 @@
 
     .cartons-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 16px;
     }
 
     .carton-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(6, 16, 36, 0.78));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(6, 16, 36, 0.8));
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 22px;
       padding: 18px;
@@ -435,15 +435,15 @@
     }
 
     .stage-3d {
-      height: 175px;
+      height: 184px;
       border-radius: 18px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.25), transparent 65%),
-        linear-gradient(180deg, rgba(8, 20, 48, 0.9), rgba(4, 11, 26, 0.96));
-      border: 1px solid rgba(230, 184, 76, 0.24);
+        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.14), transparent 66%),
+        linear-gradient(180deg, #e8edf5 0%, #cfd7e6 100%);
+      border: 1px solid rgba(230, 184, 76, 0.35);
       display: grid;
       place-items: center;
-      perspective: 720px;
+      perspective: 780px;
       cursor: grab;
       user-select: none;
       touch-action: none;
@@ -462,72 +462,110 @@
       right: 10px;
       text-align: center;
       font-size: 11px;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 2px 8px;
+      border-radius: 999px;
       pointer-events: none;
     }
 
     .box3d-scene {
-      width: var(--w, 86px);
-      height: var(--h, 74px);
+      width: var(--w, 96px);
+      height: var(--h, 66px);
       position: relative;
       transform-style: preserve-3d;
-      transform: rotateX(-20deg) rotateY(32deg);
+      transform: rotateX(-16deg) rotateY(-28deg);
       transition: transform 0.08s linear;
     }
 
-    /* نموذج الكرتون الموحد المطابق للصورة: كرتون بني متين مع مطبوعة شركة الوسيط والشعار */
     .box3d-face {
       position: absolute;
       inset: 0;
-      border: 1.5px solid #9a6b3b;
-      background: linear-gradient(145deg, #d1a372 0%, #c18f5c 58%, #a77442 100%);
-      box-shadow: inset 0 0 14px rgba(255, 235, 205, 0.25);
+      border: 1.5px solid #9d6f40;
+      background: linear-gradient(150deg, #d5a877 0%, #c4925e 58%, #aa7745 100%);
+      box-shadow: inset 0 0 12px rgba(255, 240, 215, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #3a2310;
+      color: #241914;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
       backface-visibility: visible;
     }
 
-    .box3d-face.front  { transform: translateZ(calc(var(--d, 74px) / 2)); }
-    .box3d-face.back   { transform: rotateY(180deg) translateZ(calc(var(--d, 74px) / 2)); }
-    .box3d-face.right  { width: var(--d, 74px); left: 50%; margin-left: calc(var(--d, 74px) / -2); transform: rotateY(90deg) translateZ(calc(var(--w, 86px) / 2)); filter: brightness(0.92); }
-    .box3d-face.left   { width: var(--d, 74px); left: 50%; margin-left: calc(var(--d, 74px) / -2); transform: rotateY(-90deg) translateZ(calc(var(--w, 86px) / 2)); filter: brightness(0.84); }
-    .box3d-face.top    { height: var(--d, 74px); top: 50%; margin-top: calc(var(--d, 74px) / -2); transform: rotateX(90deg) translateZ(calc(var(--h, 74px) / 2)); background: linear-gradient(135deg, #ddb283, #c4925f); }
-    .box3d-face.bottom { height: var(--d, 74px); top: 50%; margin-top: calc(var(--d, 74px) / -2); transform: rotateX(-90deg) translateZ(calc(var(--h, 74px) / 2)); filter: brightness(0.72); }
+    .box3d-face.front  { transform: translateZ(calc(var(--d, 64px) / 2)); }
+    .box3d-face.back   { transform: rotateY(180deg) translateZ(calc(var(--d, 64px) / 2)); }
+    .box3d-face.right  { width: var(--d, 64px); left: 50%; margin-left: calc(var(--d, 64px) / -2); transform: rotateY(90deg) translateZ(calc(var(--w, 96px) / 2)); filter: brightness(0.92); }
+    .box3d-face.left   { width: var(--d, 64px); left: 50%; margin-left: calc(var(--d, 64px) / -2); transform: rotateY(-90deg) translateZ(calc(var(--w, 96px) / 2)); filter: brightness(0.84); }
+    .box3d-face.top    { height: var(--d, 64px); top: 50%; margin-top: calc(var(--d, 64px) / -2); transform: rotateX(90deg) translateZ(calc(var(--h, 66px) / 2)); background: linear-gradient(135deg, #dfb587, #c89763); }
+    .box3d-face.bottom { height: var(--d, 64px); top: 50%; margin-top: calc(var(--d, 64px) / -2); transform: rotateX(-90deg) translateZ(calc(var(--h, 66px) / 2)); filter: brightness(0.72); }
 
-    .box-tape-strip {
+    .tape-top-seam {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 14%;
-      left: 43%;
-      background: rgba(235, 212, 175, 0.42);
-      border-left: 1px dashed rgba(110, 68, 28, 0.35);
-      border-right: 1px dashed rgba(110, 68, 28, 0.35);
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 18%;
+      transform: translateY(-50%);
+      background: rgba(255, 250, 240, 0.34);
+      border-top: 1px solid rgba(255,255,255,0.45);
+      border-bottom: 1px solid rgba(255,255,255,0.45);
       pointer-events: none;
     }
 
-    .box-brand-mark {
-      position: relative;
-      z-index: 2;
-      font-size: 11.5px;
-      color: #2b1809;
-      background: rgba(248, 226, 194, 0.72);
-      border: 1px solid rgba(58, 35, 16, 0.35);
-      padding: 2px 7px;
-      border-radius: 5px;
+    .tape-side-seam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 18%;
+      transform: translateX(-50%);
+      background: rgba(255, 250, 240, 0.32);
+      border-left: 1px solid rgba(255,255,255,0.4);
+      border-right: 1px solid rgba(255,255,255,0.4);
+      pointer-events: none;
     }
 
-    .box-size-code {
-      position: relative;
+    .waseet-box-print {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 245, 226, 0.32);
       z-index: 2;
-      font-size: 10.5px;
-      margin-top: 3px;
-      color: #3a2310;
+    }
+
+    .waseet-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1f1713;
+      white-space: nowrap;
+    }
+
+    .waseet-emblem-mini {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .waseet-qr-mini {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid #241914;
+      background: repeating-linear-gradient(
+        45deg,
+        #241914 0px,
+        #241914 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      opacity: 0.85;
     }
 
     .angle-controls {
@@ -582,12 +620,49 @@
       font-family: 'Cairo', sans-serif;
     }
 
-    /* خطوات التغليف مع صور توضيحية لكل نقطة */
+    .packaging-layout {
+      display: grid;
+      grid-template-columns: minmax(250px, 340px) 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .packaging-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .reference-photo-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(6, 16, 36, 0.85));
+      border: 1.5px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .reference-photo-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      cursor: zoom-in;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .reference-photo-caption {
+      margin-top: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--gold-light);
+    }
+
     .steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
-      margin-bottom: 16px;
     }
 
     .step-card {
@@ -600,9 +675,9 @@
     }
 
     .step-visual {
-      height: 128px;
+      height: 132px;
       background:
-        radial-gradient(circle at 50% 40%, rgba(230, 184, 76, 0.14), transparent 68%),
+        radial-gradient(circle at 50% 40%, rgba(230, 184, 76, 0.15), transparent 68%),
         linear-gradient(150deg, #10254e, #061024);
       border-bottom: 1px solid rgba(230, 184, 76, 0.22);
       display: flex;
@@ -612,8 +687,8 @@
     }
 
     .step-visual svg {
-      width: 84px;
-      height: 84px;
+      width: 92px;
+      height: 92px;
     }
 
     .step-badge-num {
@@ -634,7 +709,7 @@
     }
 
     .step-body {
-      padding: 14px 15px;
+      padding: 13px 14px;
     }
 
     .step-body h3 {
@@ -642,11 +717,11 @@
       font-size: 15px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .step-body p {
-      font-size: 13.3px;
+      font-size: 13px;
       color: var(--text-muted);
     }
 
@@ -833,6 +908,42 @@
       white-space: nowrap;
     }
 
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 22, 0.9);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      background: #ffffff;
+      color: #061024;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     @media (max-width: 560px) {
       .hero-card,
       .section {
@@ -879,7 +990,7 @@
       </div>
 
       <p class="hero-desc">
-        مرحباً بك عزيزي التاجر. تضم هذه الصفحة كل ما تحتاجه بسرعة ووضوح: روابط التطبيق، شروحات اليوتيوب، مجسمات الكراتين ثلاثية الأبعاد (3D) الموحدة مع أسعارها، معايير التغليف الآمن وصور توضيحية لكل خطوة، وقائمة المواد المحظورة والمقيدة.
+        مرحباً بك عزيزي التاجر. تضم هذه الصفحة كل ما تحتاجه بسرعة ووضوح: روابط التطبيق، شروحات اليوتيوب، مجسمات الكراتين ثلاثية الأبعاد (3D) المطابقة لنموذج شركة الوسيط مع أسعارها، معايير التغليف الآمن وصور توضيحية لكل خطوة، وقائمة المواد المحظورة والمقيدة.
       </p>
 
       <div class="contact-strip">
@@ -1008,172 +1119,13 @@
         <div class="section-title-wrap">
           <div class="section-icon-3d">📦</div>
           <div>
-            <h2>أحجام الكراتين وأسعارها (نموذج كرتون الوسيط الموحد 3D)</h2>
-            <p>جميع الكراتين معتمدة على نفس نموذج كرتون شركة الوسيط باللون الكرتوني والشريط اللاصق — اسحب لتحريكه 360°</p>
+            <h2>أحجام الكراتين وأسعارها (نموذج كرتون الوسيط 3D)</h2>
+            <p>مجسم ثلاثي الأبعاد يحاكي كرتون شركة الوسيط مع مطبوعة «شركة الوسيط» والشعار والرمز والشريط اللاصق — اسحب لتحريكه 360°</p>
           </div>
         </div>
       </div>
 
-      <div class="cartons-grid">
-        <article class="carton-card" data-carton="1">
-          <div>
-            <div class="carton-name">1. الكرتون الحجم العادي</div>
-            <div class="carton-dims">من 1 سم إلى 30×30 سم مربع</div>
-          </div>
-
-          <div>
-            <div class="stage-3d" title="اسحب لتحريك الكرتون بكل الاتجاهات">
-              <div class="box3d-scene" style="--w:72px; --h:64px; --d:64px;">
-                <div class="box3d-face front"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">عادي #1</span></div>
-                <div class="box3d-face back"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">خلف</span></div>
-                <div class="box3d-face right"><div class="box-tape-strip"></div><span class="box-size-code">يمين</span></div>
-                <div class="box3d-face left"><div class="box-tape-strip"></div><span class="box-size-code">يسار</span></div>
-                <div class="box3d-face top"><div class="box-tape-strip"></div><span class="box-size-code">أعلى</span></div>
-                <div class="box3d-face bottom"><span class="box-size-code">أسفل</span></div>
-              </div>
-              <div class="stage-hint">اسحب لتحريك الكرتون 360°</div>
-            </div>
-            <div class="angle-controls">
-              <button type="button" class="angle-btn" data-rx="-20" data-ry="32">أمامي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="125">جانبي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="180">خلفي</button>
-              <button type="button" class="angle-btn" data-rx="-72" data-ry="25">علوي</button>
-            </div>
-          </div>
-
-          <div class="price-list">
-            <div class="price-row"><span class="price-city">الموصل</span><span class="price-val">3,000 دينار</span></div>
-            <div class="price-row"><span class="price-city">بغداد / المحافظات</span><span class="price-val">5,000 دينار</span></div>
-          </div>
-        </article>
-
-        <article class="carton-card" data-carton="2">
-          <div>
-            <div class="carton-name">2. الكرتون الحجم المتوسط</div>
-            <div class="carton-dims">أكبر من 30×30 سم إلى 30×33×60</div>
-          </div>
-
-          <div>
-            <div class="stage-3d" title="اسحب لتحريك الكرتون بكل الاتجاهات">
-              <div class="box3d-scene" style="--w:86px; --h:72px; --d:74px;">
-                <div class="box3d-face front"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">متوسط #2</span></div>
-                <div class="box3d-face back"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">خلف</span></div>
-                <div class="box3d-face right"><div class="box-tape-strip"></div><span class="box-size-code">يمين</span></div>
-                <div class="box3d-face left"><div class="box-tape-strip"></div><span class="box-size-code">يسار</span></div>
-                <div class="box3d-face top"><div class="box-tape-strip"></div><span class="box-size-code">أعلى</span></div>
-                <div class="box3d-face bottom"><span class="box-size-code">أسفل</span></div>
-              </div>
-              <div class="stage-hint">اسحب لتحريك الكرتون 360°</div>
-            </div>
-            <div class="angle-controls">
-              <button type="button" class="angle-btn" data-rx="-20" data-ry="32">أمامي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="125">جانبي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="180">خلفي</button>
-              <button type="button" class="angle-btn" data-rx="-72" data-ry="25">علوي</button>
-            </div>
-          </div>
-
-          <div class="price-list">
-            <div class="price-row"><span class="price-city">الموصل</span><span class="price-val">4,500 دينار</span></div>
-            <div class="price-row"><span class="price-city">بغداد / المحافظات</span><span class="price-val">7,500 دينار</span></div>
-          </div>
-        </article>
-
-        <article class="carton-card" data-carton="3">
-          <div>
-            <div class="carton-name">3. الكرتون الحجم الكبير</div>
-            <div class="carton-dims">أكبر من 30×33×60 إلى 40×70</div>
-          </div>
-
-          <div>
-            <div class="stage-3d" title="اسحب لتحريك الكرتون بكل الاتجاهات">
-              <div class="box3d-scene" style="--w:102px; --h:82px; --d:86px;">
-                <div class="box3d-face front"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">كبير #3</span></div>
-                <div class="box3d-face back"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">خلف</span></div>
-                <div class="box3d-face right"><div class="box-tape-strip"></div><span class="box-size-code">يمين</span></div>
-                <div class="box3d-face left"><div class="box-tape-strip"></div><span class="box-size-code">يسار</span></div>
-                <div class="box3d-face top"><div class="box-tape-strip"></div><span class="box-size-code">أعلى</span></div>
-                <div class="box3d-face bottom"><span class="box-size-code">أسفل</span></div>
-              </div>
-              <div class="stage-hint">اسحب لتحريك الكرتون 360°</div>
-            </div>
-            <div class="angle-controls">
-              <button type="button" class="angle-btn" data-rx="-20" data-ry="32">أمامي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="125">جانبي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="180">خلفي</button>
-              <button type="button" class="angle-btn" data-rx="-72" data-ry="25">علوي</button>
-            </div>
-          </div>
-
-          <div class="price-list">
-            <div class="price-row"><span class="price-city">الموصل</span><span class="price-val">6,000 دينار</span></div>
-            <div class="price-row"><span class="price-city">بغداد / المحافظات</span><span class="price-val">10,000 دينار</span></div>
-          </div>
-        </article>
-
-        <article class="carton-card" data-carton="4">
-          <div>
-            <div class="carton-name">4. الكرتون الكبير جداً</div>
-            <div class="carton-dims">من 40×70 إلى 50×80</div>
-          </div>
-
-          <div>
-            <div class="stage-3d" title="اسحب لتحريك الكرتون بكل الاتجاهات">
-              <div class="box3d-scene" style="--w:116px; --h:92px; --d:98px;">
-                <div class="box3d-face front"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">كبير جداً #4</span></div>
-                <div class="box3d-face back"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">خلف</span></div>
-                <div class="box3d-face right"><div class="box-tape-strip"></div><span class="box-size-code">يمين</span></div>
-                <div class="box3d-face left"><div class="box-tape-strip"></div><span class="box-size-code">يسار</span></div>
-                <div class="box3d-face top"><div class="box-tape-strip"></div><span class="box-size-code">أعلى</span></div>
-                <div class="box3d-face bottom"><span class="box-size-code">أسفل</span></div>
-              </div>
-              <div class="stage-hint">اسحب لتحريك الكرتون 360°</div>
-            </div>
-            <div class="angle-controls">
-              <button type="button" class="angle-btn" data-rx="-20" data-ry="32">أمامي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="125">جانبي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="180">خلفي</button>
-              <button type="button" class="angle-btn" data-rx="-72" data-ry="25">علوي</button>
-            </div>
-          </div>
-
-          <div class="price-list">
-            <div class="price-row"><span class="price-city">الموصل</span><span class="price-val">9,000 دينار</span></div>
-            <div class="price-row"><span class="price-city">بغداد / المحافظات</span><span class="price-val">15,000 دينار</span></div>
-          </div>
-        </article>
-
-        <article class="carton-card" data-carton="5">
-          <div>
-            <div class="carton-name">5. قياسات أخرى</div>
-            <div class="carton-dims">أكبر من جميع القياسات المذكورة</div>
-          </div>
-
-          <div>
-            <div class="stage-3d" title="اسحب لتحريك الكرتون بكل الاتجاهات">
-              <div class="box3d-scene" style="--w:124px; --h:96px; --d:104px;">
-                <div class="box3d-face front"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">مخصص #5</span></div>
-                <div class="box3d-face back"><div class="box-tape-strip"></div><span class="box-brand-mark">شركة الوسيط</span><span class="box-size-code">خلف</span></div>
-                <div class="box3d-face right"><div class="box-tape-strip"></div><span class="box-size-code">يمين</span></div>
-                <div class="box3d-face left"><div class="box-tape-strip"></div><span class="box-size-code">يسار</span></div>
-                <div class="box3d-face top"><div class="box-tape-strip"></div><span class="box-size-code">أعلى</span></div>
-                <div class="box3d-face bottom"><span class="box-size-code">أسفل</span></div>
-              </div>
-              <div class="stage-hint">اسحب لتحريك الكرتون 360°</div>
-            </div>
-            <div class="angle-controls">
-              <button type="button" class="angle-btn" data-rx="-20" data-ry="32">أمامي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="125">جانبي</button>
-              <button type="button" class="angle-btn" data-rx="-18" data-ry="180">خلفي</button>
-              <button type="button" class="angle-btn" data-rx="-72" data-ry="25">علوي</button>
-            </div>
-          </div>
-
-          <div class="price-list">
-            <div class="price-row"><span class="price-city">تحديد الحجم والسعر</span><span class="price-val">يتم تحديده من بغداد</span></div>
-          </div>
-        </article>
-      </div>
+      <div class="cartons-grid" id="cartonsGrid"></div>
     </section>
 
     <section class="section" id="packaging">
@@ -1181,104 +1133,117 @@
         <div class="section-title-wrap">
           <div class="section-icon-3d">🛡️</div>
           <div>
-            <h2>معايير التغليف وحماية الشحنات (صور توضيحية لكل نقطة)</h2>
-            <p>خطوات التغليف الصحيحة كما في نموذج شركة الوسيط مع صورة توضيحية لكل نقطة</p>
+            <h2>معايير التغليف وحماية الشحنات</h2>
+            <p>صورة التغليف المرجعية مع صورة توضيحية مخصصة لكل نقطة من خطوات التغليف الست</p>
           </div>
         </div>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-visual">
-            <span class="step-badge-num">1</span>
-            <svg viewBox="0 0 80 80" fill="none">
-              <rect x="20" y="24" width="32" height="36" rx="6" fill="#f8fafc" stroke="#ffe08a" stroke-width="2.5"/>
-              <path d="M52 30h8a6 6 0 0 1 0 12h-8" stroke="#ffe08a" stroke-width="2.5"/>
-              <circle cx="36" cy="42" r="7" fill="#15438a" stroke="#e6b84c" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="step-body">
-            <h3>1. منتج / كوب قابل للكسر</h3>
-            <p>تجهيز القطعة الحساسة أو القابلة للكسر والتأكد من سلامتها قبل البدء بالتغليف.</p>
-          </div>
+      <div class="packaging-layout">
+        <div class="reference-photo-card">
+          <img src="1000236640.jpg" alt="صورة خطوات التغليف الصحيحة لشركة الوسيط" onclick="openLightbox(this.src, this.alt)" />
+          <div class="reference-photo-caption">الصورة التوضيحية المرجعية لخطوات التغليف (اضغط للتكبير)</div>
         </div>
 
-        <div class="step-card">
-          <div class="step-visual">
-            <span class="step-badge-num">2</span>
-            <svg viewBox="0 0 80 80" fill="none">
-              <rect x="18" y="20" width="44" height="40" rx="8" fill="rgba(224,242,254,0.22)" stroke="#bae6fd" stroke-width="2.5" stroke-dasharray="4 3"/>
-              <circle cx="32" cy="34" r="4" fill="#e0f2fe"/>
-              <circle cx="46" cy="34" r="4" fill="#e0f2fe"/>
-              <circle cx="32" cy="48" r="4" fill="#e0f2fe"/>
-              <circle cx="46" cy="48" r="4" fill="#e0f2fe"/>
-            </svg>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-visual">
+              <span class="step-badge-num">1</span>
+              <svg viewBox="0 0 90 90" fill="none">
+                <rect x="24" y="26" width="34" height="40" rx="7" fill="#ffffff" stroke="#ffe08a" stroke-width="2.5"/>
+                <path d="M58 33h8a7 7 0 0 1 0 14h-8" stroke="#ffe08a" stroke-width="2.5"/>
+                <circle cx="41" cy="45" r="9" stroke="#15438a" stroke-width="2.2"/>
+                <path d="M32 45h18M41 36v18" stroke="#15438a" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>1. كوب قابل للكسر</h3>
+              <p>تجهيز القطعة أو الكوب القابل للكسر والتأكد من سلامته قبل التغليف.</p>
+            </div>
           </div>
-          <div class="step-body">
-            <h3>2. لفه بفقاعات هواء (Bubble Wrap)</h3>
-            <p>لف القطعة بطبقات من نايلون الفقاعات الهوائية لامتصاص الصدمات والاهتزازات.</p>
-          </div>
-        </div>
 
-        <div class="step-card">
-          <div class="step-visual">
-            <span class="step-badge-num">3</span>
-            <svg viewBox="0 0 80 80" fill="none">
-              <rect x="22" y="16" width="36" height="48" rx="9" fill="rgba(224,242,254,0.3)" stroke="#ffe08a" stroke-width="2.5"/>
-              <line x1="25" y1="28" x2="55" y2="28" stroke="#bae6fd" stroke-width="2"/>
-              <line x1="25" y1="40" x2="55" y2="40" stroke="#bae6fd" stroke-width="2"/>
-              <line x1="25" y1="52" x2="55" y2="52" stroke="#bae6fd" stroke-width="2"/>
-            </svg>
+          <div class="step-card">
+            <div class="step-visual">
+              <span class="step-badge-num">2</span>
+              <svg viewBox="0 0 90 90" fill="none">
+                <rect x="24" y="26" width="32" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                <rect x="19" y="21" width="44" height="48" rx="10" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2.2" stroke-dasharray="4 3"/>
+                <circle cx="30" cy="34" r="3.5" fill="#e0f2fe"/>
+                <circle cx="42" cy="34" r="3.5" fill="#e0f2fe"/>
+                <circle cx="54" cy="34" r="3.5" fill="#e0f2fe"/>
+                <circle cx="30" cy="48" r="3.5" fill="#e0f2fe"/>
+                <circle cx="42" cy="48" r="3.5" fill="#e0f2fe"/>
+                <circle cx="54" cy="48" r="3.5" fill="#e0f2fe"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>2. لفه بفقاعات هواء</h3>
+              <p>لف القطعة بطبقات من نايلون الفقاعات الهوائية لامتصاص الصدمات.</p>
+            </div>
           </div>
-          <div class="step-body">
-            <h3>3. تغليف كامل محكم</h3>
-            <p>إحاطة القطعة بالكامل من جميع الجوانب والزوايا بحيث لا يبقى أي جزء مكشوف.</p>
-          </div>
-        </div>
 
-        <div class="step-card">
-          <div class="step-visual">
-            <span class="step-badge-num">4</span>
-            <svg viewBox="0 0 80 80" fill="none">
-              <path d="M16 32l24-12 24 12v26l-24 12-24-12V32z" fill="#c18f5c" stroke="#ffe08a" stroke-width="2"/>
-              <path d="M24 28l16-8 16 8" stroke="#fde68a" stroke-width="2.2"/>
-              <rect x="31" y="25" width="18" height="20" rx="4" fill="#f8fafc" stroke="#15438a" stroke-width="2"/>
-            </svg>
+          <div class="step-card">
+            <div class="step-visual">
+              <span class="step-badge-num">3</span>
+              <svg viewBox="0 0 90 90" fill="none">
+                <rect x="25" y="18" width="40" height="54" rx="11" fill="rgba(224,242,254,0.34)" stroke="#ffe08a" stroke-width="2.5"/>
+                <line x1="28" y1="31" x2="62" y2="31" stroke="#e0f2fe" stroke-width="2"/>
+                <line x1="28" y1="45" x2="62" y2="45" stroke="#e0f2fe" stroke-width="2"/>
+                <line x1="28" y1="59" x2="62" y2="59" stroke="#e0f2fe" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>3. تغليف كامل</h3>
+              <p>إحاطة القطعة بالكامل من جميع الجوانب والزوايا دون ترك أي جزء مكشوف.</p>
+            </div>
           </div>
-          <div class="step-body">
-            <h3>4. وضعه داخل صندوق مع حشو ورقي</h3>
-            <p>وضع القطعة داخل كرتون شركة الوسيط المتين مع حشو ورقي أو فلين لمنع الحركة داخل الصندوق.</p>
-          </div>
-        </div>
 
-        <div class="step-card">
-          <div class="step-visual">
-            <span class="step-badge-num">5</span>
-            <svg viewBox="0 0 80 80" fill="none">
-              <rect x="18" y="24" width="44" height="36" rx="5" fill="#c18f5c" stroke="#ffe08a" stroke-width="2"/>
-              <rect x="35" y="24" width="10" height="36" fill="rgba(254,243,199,0.55)"/>
-              <circle cx="58" cy="24" r="9" fill="#d97706" stroke="#fde047" stroke-width="2"/>
-            </svg>
+          <div class="step-card">
+            <div class="step-visual">
+              <span class="step-badge-num">4</span>
+              <svg viewBox="0 0 90 90" fill="none">
+                <path d="M18 36l27-13 27 13v28l-27 13-27-13V36z" fill="#c4925e" stroke="#ffe08a" stroke-width="2"/>
+                <path d="M23 33l22-11 22 11" stroke="#fde68a" stroke-width="2.2"/>
+                <rect x="35" y="25" width="20" height="22" rx="5" fill="#f8fafc" stroke="#bae6fd" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>4. وضعه داخل صندوق مع حشو ورقي</h3>
+              <p>وضع القطعة داخل كرتون الوسيط المتين مع حشو ورقي لتثبيتها ومنع حركتها.</p>
+            </div>
           </div>
-          <div class="step-body">
-            <h3>5. إغلاق الصندوق بالشريط اللاصق</h3>
-            <p>إغلاق أطراف الصندوق بإحكام باستخدام شريط لاصق قوي لضمان عدم فتحه أثناء النقل.</p>
-          </div>
-        </div>
 
-        <div class="step-card">
-          <div class="step-visual">
-            <span class="step-badge-num">6</span>
-            <svg viewBox="0 0 80 80" fill="none">
-              <rect x="18" y="22" width="44" height="38" rx="5" fill="#c18f5c" stroke="#ffe08a" stroke-width="2"/>
-              <rect x="25" y="30" width="20" height="16" rx="2" fill="#f8fafc"/>
-              <line x1="28" y1="35" x2="42" y2="35" stroke="#061024" stroke-width="2"/>
-              <line x1="28" y1="40" x2="38" y2="40" stroke="#061024" stroke-width="2"/>
-            </svg>
+          <div class="step-card">
+            <div class="step-visual">
+              <span class="step-badge-num">5</span>
+              <svg viewBox="0 0 90 90" fill="none">
+                <rect x="20" y="28" width="46" height="36" rx="5" fill="#c4925e" stroke="#ffe08a" stroke-width="2"/>
+                <rect x="39" y="28" width="8" height="36" fill="rgba(255,250,240,0.55)"/>
+                <circle cx="64" cy="24" r="10" fill="#d97706" stroke="#fde047" stroke-width="2"/>
+                <circle cx="64" cy="24" r="4" fill="#fef3c7"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>5. إغلاق الصندوق بالشريط اللاصق</h3>
+              <p>إحكام غلق الصندوق بشريط لاصق متين على الفتحات والحواف.</p>
+            </div>
           </div>
-          <div class="step-body">
-            <h3>6. الصندوق جاهز مع ملصق الشحن</h3>
-            <p>لصق بوليصة/ملصق الشحن بوضوح على سطح الصندوق ليكون جاهزاً للتسليم للمندوب.</p>
+
+          <div class="step-card">
+            <div class="step-visual">
+              <span class="step-badge-num">6</span>
+              <svg viewBox="0 0 90 90" fill="none">
+                <rect x="20" y="26" width="46" height="38" rx="5" fill="#c4925e" stroke="#ffe08a" stroke-width="2"/>
+                <rect x="28" y="34" width="22" height="18" rx="2" fill="#ffffff"/>
+                <line x1="31" y1="39" x2="47" y2="39" stroke="#061024" stroke-width="2"/>
+                <line x1="31" y1="44" x2="44" y2="44" stroke="#061024" stroke-width="2"/>
+                <rect x="31" y="47" width="8" height="3" fill="#061024"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>6. الصندوق جاهز مع ملصق الشحن</h3>
+              <p>تثبيت ملصق الشحن بوضوح ليصبح الصندوق جاهزاً للتسليم للمندوب.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1347,6 +1312,11 @@
     </div>
   </main>
 
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()">إغلاق ✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
   <div class="floating-dock" aria-label="تواصل سريع">
     <a class="btn-contact btn-whatsapp" href="https://wa.me/9647844441486" target="_blank" rel="noopener noreferrer">
       <span>💬</span>
@@ -1360,6 +1330,127 @@
 
   <script>
     const SUPPORT_PHONE = "07844441486";
+
+    const cartonsData = [
+      {
+        id: 1,
+        name: "1. الكرتون الحجم العادي",
+        dims: "من 1 سم إلى 30×30 سم مربع",
+        w: "88px",
+        h: "62px",
+        d: "56px",
+        prices: [
+          { city: "الموصل", val: "3,000 دينار" },
+          { city: "بغداد / المحافظات", val: "5,000 دينار" }
+        ]
+      },
+      {
+        id: 2,
+        name: "2. الكرتون الحجم المتوسط",
+        dims: "أكبر من 30×30 سم إلى 30×33×60",
+        w: "102px",
+        h: "70px",
+        d: "64px",
+        prices: [
+          { city: "الموصل", val: "4,500 دينار" },
+          { city: "بغداد / المحافظات", val: "7,500 دينار" }
+        ]
+      },
+      {
+        id: 3,
+        name: "3. الكرتون الحجم الكبير",
+        dims: "أكبر من 30×33×60 إلى 40×70",
+        w: "116px",
+        h: "78px",
+        d: "72px",
+        prices: [
+          { city: "الموصل", val: "6,000 دينار" },
+          { city: "بغداد / المحافظات", val: "10,000 دينار" }
+        ]
+      },
+      {
+        id: 4,
+        name: "4. الكرتون الكبير جداً",
+        dims: "من 40×70 إلى 50×80",
+        w: "128px",
+        h: "86px",
+        d: "80px",
+        prices: [
+          { city: "الموصل", val: "9,000 دينار" },
+          { city: "بغداد / المحافظات", val: "15,000 دينار" }
+        ]
+      },
+      {
+        id: 5,
+        name: "5. قياسات أخرى",
+        dims: "أكبر من جميع القياسات المذكورة",
+        w: "136px",
+        h: "90px",
+        d: "86px",
+        prices: [
+          { city: "تحديد الحجم والسعر", val: "يتم تحديده من بغداد" }
+        ]
+      }
+    ];
+
+    const waseetEmblemSvg = `
+      <svg class="waseet-emblem-mini" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="14" r="10" stroke="#c84b20" stroke-width="2.2" fill="rgba(255,255,255,0.2)"/>
+        <ellipse cx="18" cy="14" rx="5" ry="10" stroke="#c84b20" stroke-width="1.6"/>
+        <line x1="8" y1="14" x2="28" y2="14" stroke="#c84b20" stroke-width="1.6"/>
+        <path d="M7 22l11 10 11-10" stroke="#163a70" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    document.getElementById("cartonsGrid").innerHTML = cartonsData.map(c => `
+      <article class="carton-card">
+        <div>
+          <div class="carton-name">${c.name}</div>
+          <div class="carton-dims">${c.dims}</div>
+        </div>
+
+        <div>
+          <div class="stage-3d" title="اسحب لتحريك الكرتون 360°">
+            <div class="box3d-scene" style="--w:${c.w}; --h:${c.h}; --d:${c.d};">
+              <div class="box3d-face front">
+                <div class="waseet-box-print">
+                  <span class="waseet-box-title">شركة الوسيط</span>
+                  ${waseetEmblemSvg}
+                </div>
+                <span class="waseet-qr-mini"></span>
+              </div>
+              <div class="box3d-face back">
+                <div class="waseet-box-print">
+                  <span class="waseet-box-title">شركة الوسيط</span>
+                  ${waseetEmblemSvg}
+                </div>
+              </div>
+              <div class="box3d-face right">
+                <div class="tape-side-seam"></div>
+              </div>
+              <div class="box3d-face left"></div>
+              <div class="box3d-face top">
+                <div class="tape-top-seam"></div>
+              </div>
+              <div class="box3d-face bottom"></div>
+            </div>
+            <div class="stage-hint">اسحب لتحريك الكرتون 360°</div>
+          </div>
+          <div class="angle-controls">
+            <button type="button" class="angle-btn" data-rx="-16" data-ry="-28">أمامي</button>
+            <button type="button" class="angle-btn" data-rx="-16" data-ry="62">جانبي</button>
+            <button type="button" class="angle-btn" data-rx="-16" data-ry="152">خلفي</button>
+            <button type="button" class="angle-btn" data-rx="-68" data-ry="-20">علوي</button>
+          </div>
+        </div>
+
+        <div class="price-list">
+          ${c.prices.map(p => `
+            <div class="price-row"><span class="price-city">${p.city}</span><span class="price-val">${p.val}</span></div>
+          `).join("")}
+        </div>
+      </article>
+    `).join("");
 
     const itemsData = [
       { num: 1, title: "الدرون (الطائرات المسيرة)", note: "محظور شحن الطائرات المسيرة بكافة أنواعها", restricted: false, icon: "drone" },
@@ -1434,11 +1525,23 @@
       });
     }
 
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = alt;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
     document.querySelectorAll('.carton-card').forEach(card => {
       const stage = card.querySelector('.stage-3d');
       const box = card.querySelector('.box3d-scene');
-      let rotX = -20;
-      let rotY = 32;
+      let rotX = -16;
+      let rotY = -28;
       let dragging = false;
       let lastX = 0;
       let lastY = 0;
