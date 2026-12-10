@@ -434,16 +434,20 @@
       margin-top: 2px;
     }
 
+    /* =========================================
+       تحسينات الكرتون 3D ليكون منتظماً 
+       ========================================= */
     .stage-3d {
-      height: 184px;
+      height: 220px;
       border-radius: 18px;
       background:
-        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.14), transparent 66%),
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.15), transparent 60%),
         linear-gradient(180deg, #e8edf5 0%, #cfd7e6 100%);
       border: 1px solid rgba(230, 184, 76, 0.35);
-      display: grid;
-      place-items: center;
-      perspective: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
       cursor: grab;
       user-select: none;
       touch-action: none;
@@ -464,7 +468,7 @@
       font-size: 11px;
       font-weight: 700;
       color: #1e293b;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       padding: 2px 8px;
       border-radius: 999px;
       pointer-events: none;
@@ -477,14 +481,29 @@
       transform-style: preserve-3d;
       transform: rotateX(-16deg) rotateY(-28deg);
       transition: transform 0.08s linear;
+      --bw: var(--w, 96px);
+      --bh: var(--h, 66px);
+      --bd: var(--d, 64px);
+    }
+
+    .box3d-shadow {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%) rotateX(90deg) translateZ(-10px);
+      width: calc(var(--bw) + 30px);
+      height: calc(var(--bd) + 30px);
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 50%;
+      filter: blur(12px);
+      pointer-events: none;
     }
 
     .box3d-face {
       position: absolute;
       inset: 0;
-      border: 1.5px solid #9d6f40;
-      background: linear-gradient(150deg, #d5a877 0%, #c4925e 58%, #aa7745 100%);
-      box-shadow: inset 0 0 12px rgba(255, 240, 215, 0.25);
+      border: 1px solid #a87d4c;
+      background: #c9a06c;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -493,86 +512,117 @@
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
       backface-visibility: visible;
+      border-radius: 2px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
     }
 
-    .box3d-face.front  { transform: translateZ(calc(var(--d, 64px) / 2)); }
-    .box3d-face.back   { transform: rotateY(180deg) translateZ(calc(var(--d, 64px) / 2)); }
-    .box3d-face.right  { width: var(--d, 64px); left: 50%; margin-left: calc(var(--d, 64px) / -2); transform: rotateY(90deg) translateZ(calc(var(--w, 96px) / 2)); filter: brightness(0.92); }
-    .box3d-face.left   { width: var(--d, 64px); left: 50%; margin-left: calc(var(--d, 64px) / -2); transform: rotateY(-90deg) translateZ(calc(var(--w, 96px) / 2)); filter: brightness(0.84); }
-    .box3d-face.top    { height: var(--d, 64px); top: 50%; margin-top: calc(var(--d, 64px) / -2); transform: rotateX(90deg) translateZ(calc(var(--h, 66px) / 2)); background: linear-gradient(135deg, #dfb587, #c89763); }
-    .box3d-face.bottom { height: var(--d, 64px); top: 50%; margin-top: calc(var(--d, 64px) / -2); transform: rotateX(-90deg) translateZ(calc(var(--h, 66px) / 2)); filter: brightness(0.72); }
+    .box3d-face.front { 
+      transform: translateZ(calc(var(--bd) / 2)); 
+      background: linear-gradient(135deg, #d6b07a 0%, #c39b63 100%);
+    }
+    .box3d-face.back { 
+      transform: rotateY(180deg) translateZ(calc(var(--bd) / 2)); 
+      background: linear-gradient(135deg, #b89056 0%, #a07840 100%);
+    }
+    .box3d-face.right { 
+      width: var(--bd); 
+      left: 50%; 
+      margin-left: calc(var(--bd) / -2); 
+      transform: rotateY(90deg) translateZ(calc(var(--bw) / 2)); 
+      background: linear-gradient(135deg, #b89056 0%, #a07840 100%);
+    }
+    .box3d-face.left { 
+      width: var(--bd); 
+      left: 50%; 
+      margin-left: calc(var(--bd) / -2); 
+      transform: rotateY(-90deg) translateZ(calc(var(--bw) / 2)); 
+      background: linear-gradient(135deg, #b89056 0%, #a07840 100%);
+    }
+    .box3d-face.top { 
+      height: var(--bd); 
+      top: 50%; 
+      margin-top: calc(var(--bd) / -2); 
+      transform: rotateX(90deg) translateZ(calc(var(--bh) / 2)); 
+      background: linear-gradient(135deg, #dfb784 0%, #cba267 100%);
+    }
+    .box3d-face.bottom { 
+      height: var(--bd); 
+      top: 50%; 
+      margin-top: calc(var(--bd) / -2); 
+      transform: rotateX(-90deg) translateZ(calc(var(--bh) / 2)); 
+      filter: brightness(0.7); 
+    }
 
+    /* الشريط اللاصق العلوي */
     .tape-top-seam {
       position: absolute;
       top: 50%;
       left: 0;
       right: 0;
-      height: 18%;
+      height: 22%;
       transform: translateY(-50%);
-      background: rgba(255, 250, 240, 0.34);
-      border-top: 1px solid rgba(255,255,255,0.45);
-      border-bottom: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255, 255, 255, 0.4);
+      border-top: 1px solid rgba(255, 255, 255, 0.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
       pointer-events: none;
     }
 
-    .tape-side-seam {
+    /* الشريط اللاصق الأمامي */
+    .tape-front-seam {
       position: absolute;
       top: 0;
-      bottom: 0;
       left: 50%;
-      width: 18%;
+      width: 22%;
+      height: 30%;
       transform: translateX(-50%);
-      background: rgba(255, 250, 240, 0.32);
-      border-left: 1px solid rgba(255,255,255,0.4);
-      border-right: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255, 255, 255, 0.4);
+      border-left: 1px solid rgba(255, 255, 255, 0.6);
+      border-right: 1px solid rgba(255, 255, 255, 0.6);
       pointer-events: none;
     }
 
     .waseet-box-print {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: rgba(255, 245, 226, 0.32);
       z-index: 2;
+      transform: translateY(-6px);
     }
 
     .waseet-box-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #1f1713;
       white-space: nowrap;
+      font-family: 'Cairo', sans-serif;
     }
 
     .waseet-emblem-mini {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       flex-shrink: 0;
     }
 
     .waseet-qr-mini {
       position: absolute;
-      bottom: 8px;
-      left: 10px;
-      width: 15px;
-      height: 15px;
+      bottom: 12px;
+      left: 12px;
+      width: 22px;
+      height: 22px;
       border: 1.5px solid #241914;
-      background: repeating-linear-gradient(
-        45deg,
-        #241914 0px,
-        #241914 2px,
-        transparent 2px,
-        transparent 4px
-      );
+      background: 
+        repeating-linear-gradient(0deg, transparent, transparent 3px, #241914 3px, #241914 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 3px, #241914 3px, #241914 4px);
       opacity: 0.85;
+      z-index: 2;
     }
 
     .angle-controls {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .angle-btn {
@@ -620,6 +670,9 @@
       font-family: 'Cairo', sans-serif;
     }
 
+    /* =========================================
+       تحسينات قسم التغليف والصورة الجديدة
+       ========================================= */
     .packaging-layout {
       display: grid;
       grid-template-columns: minmax(250px, 340px) 1fr;
@@ -640,15 +693,19 @@
       border-radius: 20px;
       padding: 14px;
       text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
     .reference-photo-card img {
       width: 100%;
       height: auto;
+      max-height: 600px;
+      object-fit: contain;
       border-radius: 14px;
       display: block;
       cursor: zoom-in;
       border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #fff;
     }
 
     .reference-photo-caption {
@@ -1141,11 +1198,13 @@
 
       <div class="packaging-layout">
         <div class="reference-photo-card">
-          <img src="1000236640.jpg" alt="صورة خطوات التغليف الصحيحة لشركة الوسيط" onclick="openLightbox(this.src, this.alt)" />
+          <!-- تم تحديث الصورة هنا -->
+          <img src="packaging_steps.jpg" alt="صورة خطوات التغليف الصحيحة لشركة الوسيط" onclick="openLightbox(this.src, this.alt)" />
           <div class="reference-photo-caption">الصورة التوضيحية المرجعية لخطوات التغليف (اضغط للتكبير)</div>
         </div>
 
         <div class="steps-grid">
+          <!-- بقيت خطوات التغليف هنا كما هي -->
           <div class="step-card">
             <div class="step-visual">
               <span class="step-badge-num">1</span>
@@ -1412,27 +1471,32 @@
         <div>
           <div class="stage-3d" title="اسحب لتحريك الكرتون 360°">
             <div class="box3d-scene" style="--w:${c.w}; --h:${c.h}; --d:${c.d};">
+              <div class="box3d-shadow"></div>
+              
               <div class="box3d-face front">
                 <div class="waseet-box-print">
                   <span class="waseet-box-title">شركة الوسيط</span>
                   ${waseetEmblemSvg}
                 </div>
                 <span class="waseet-qr-mini"></span>
+                <div class="tape-front-seam"></div>
               </div>
+
               <div class="box3d-face back">
-                <div class="waseet-box-print">
-                  <span class="waseet-box-title">شركة الوسيط</span>
-                  ${waseetEmblemSvg}
-                </div>
               </div>
+
               <div class="box3d-face right">
-                <div class="tape-side-seam"></div>
               </div>
-              <div class="box3d-face left"></div>
+
+              <div class="box3d-face left">
+              </div>
+
               <div class="box3d-face top">
                 <div class="tape-top-seam"></div>
               </div>
-              <div class="box3d-face bottom"></div>
+
+              <div class="box3d-face bottom">
+              </div>
             </div>
             <div class="stage-hint">اسحب لتحريك الكرتون 360°</div>
           </div>
