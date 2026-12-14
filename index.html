@@ -1,1649 +1,250 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دليل التاجر — شركة الوسيط للنقل العام</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy-dark: #061024;
-      --navy-mid: #0b1e44;
-      --royal-blue: #15438a;
-      --royal-bright: #2563eb;
-      --gold: #e6b84c;
-      --gold-light: #ffe08a;
-      --gold-border: rgba(230, 184, 76, 0.36);
-      --card-bg: rgba(12, 28, 62, 0.92);
-      --surface-soft: rgba(255, 255, 255, 0.05);
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --warn-bg: rgba(245, 158, 11, 0.15);
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 86% 6%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 14% 18%, rgba(230, 184, 76, 0.14) 0%, transparent 40%),
-        linear-gradient(165deg, var(--navy-dark) 0%, var(--navy-mid) 56%, #050d1d 100%);
-      color: var(--text-main);
-      font-family: 'Tajawal', sans-serif;
-      line-height: 1.75;
-      padding-bottom: 96px;
-      overflow-x: hidden;
-    }
-
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(6, 16, 36, 0.92);
-      border-bottom: 1px solid var(--gold-border);
-    }
-
-    .top-bar-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--gold-light);
-    }
-
-    .brand-mini-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--royal-blue), var(--gold));
-      display: grid;
-      place-items: center;
-      color: #061024;
-      font-weight: 800;
-      font-size: 16px;
-      box-shadow: 0 4px 14px rgba(230, 184, 76, 0.25);
-    }
-
-    .quick-nav {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .quick-nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .quick-nav a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      white-space: nowrap;
-      transition: all 0.22s ease;
-    }
-
-    .quick-nav a:hover,
-    .quick-nav a.active {
-      color: #061024;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      border-color: var(--gold);
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 24px 16px 0;
-    }
-
-    .hero-card {
-      position: relative;
-      background: linear-gradient(145deg, rgba(21, 67, 138, 0.44), rgba(9, 21, 48, 0.95));
-      border: 1px solid var(--gold-border);
-      border-radius: 26px;
-      padding: 28px 22px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 138, 0.25);
-      overflow: hidden;
-    }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .logo-3d-wrap {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .cube-3d {
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #1d4ed8 0%, #0f295e 55%, #b4821e 135%);
-      border: 1.5px solid var(--gold-light);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(230, 184, 76, 0.12);
-    }
-
-    .cube-3d svg {
-      width: 34px;
-      height: 34px;
-      color: var(--gold-light);
-    }
-
-    .hero-titles h1 {
-      font-family: 'Cairo', sans-serif;
-      font-size: clamp(22px, 4.5vw, 30px);
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.3;
-    }
-
-    .hero-titles .tagline {
-      color: var(--gold-light);
-      font-weight: 700;
-      font-size: 14.5px;
-      margin-top: 2px;
-    }
-
-    .pill-tag {
-      background: rgba(230, 184, 76, 0.14);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-light);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .hero-desc {
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
-
-    .contact-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .phone-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(6, 16, 36, 0.72);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-light);
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 14.5px;
-      direction: ltr;
-    }
-
-    .btn-contact {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 11px 18px;
-      border-radius: 14px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn-contact:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #22c55e, var(--whatsapp));
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
-    }
-
-    .btn-whatsapp:hover {
-      background: linear-gradient(135deg, #16a34a, var(--whatsapp-hover));
-    }
-
-    .btn-call {
-      background: linear-gradient(135deg, var(--royal-bright), var(--royal-blue));
-      color: #ffffff;
-      border-color: var(--gold-border);
-      box-shadow: 0 8px 20px rgba(21, 67, 138, 0.35);
-    }
-
-    .btn-gold-outline {
-      background: rgba(230, 184, 76, 0.12);
-      color: var(--gold-light);
-      border-color: var(--gold-border);
-    }
-
-    .mandatory-banner {
-      background: linear-gradient(135deg, rgba(230, 184, 76, 0.16), rgba(21, 67, 138, 0.32));
-      border: 1.5px solid var(--gold);
-      border-right-width: 5px;
-      border-radius: 18px;
-      padding: 16px 18px;
-    }
-
-    .mandatory-title {
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 15.5px;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mandatory-text {
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 14.5px;
-    }
-
-    .section {
-      margin-top: 24px;
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(230, 184, 76, 0.22);
-    }
-
-    .section-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .section-icon-3d {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.35), rgba(13, 34, 76, 0.95));
-      border: 1px solid var(--gold-border);
-      display: grid;
-      place-items: center;
-      color: var(--gold-light);
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .section-title-wrap h2 {
-      font-family: 'Cairo', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .section-title-wrap p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px;
-    }
-
-    .link-tile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-main);
-      background: var(--surface-soft);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 14px 16px;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-
-    .link-tile:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-      background: rgba(37, 99, 235, 0.18);
-    }
-
-    .link-tile.featured {
-      background: linear-gradient(135deg, rgba(21, 67, 138, 0.55), rgba(230, 184, 76, 0.16));
-      border-color: var(--gold-border);
-    }
-
-    .link-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .link-label {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: #ffffff;
-    }
-
-    .link-sub {
-      font-size: 12px;
-      color: var(--gold-light);
-    }
-
-    .link-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(230, 184, 76, 0.15);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .cartons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 16px;
-    }
-
-    .carton-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(6, 16, 36, 0.8));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 22px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .carton-name {
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 16.5px;
-      color: #ffffff;
-    }
-
-    .carton-dims {
-      font-size: 12.5px;
-      color: var(--gold-light);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    /* =========================================
-       تحسينات الكرتون 3D ليكون منتظماً 
-       ========================================= */
-    .stage-3d {
-      height: 220px;
-      border-radius: 18px;
-      background:
-        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.15), transparent 60%),
-        linear-gradient(180deg, #e8edf5 0%, #cfd7e6 100%);
-      border: 1px solid rgba(230, 184, 76, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 900px;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stage-3d:active {
-      cursor: grabbing;
-    }
-
-    .stage-hint {
-      position: absolute;
-      bottom: 8px;
-      left: 10px;
-      right: 10px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #1e293b;
-      background: rgba(255, 255, 255, 0.75);
-      padding: 2px 8px;
-      border-radius: 999px;
-      pointer-events: none;
-    }
-
-    .box3d-scene {
-      width: var(--w, 96px);
-      height: var(--h, 66px);
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(-16deg) rotateY(-28deg);
-      transition: transform 0.08s linear;
-      --bw: var(--w, 96px);
-      --bh: var(--h, 66px);
-      --bd: var(--d, 64px);
-    }
-
-    .box3d-shadow {
-      position: absolute;
-      bottom: -20px;
-      left: 50%;
-      transform: translateX(-50%) rotateX(90deg) translateZ(-10px);
-      width: calc(var(--bw) + 30px);
-      height: calc(var(--bd) + 30px);
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 50%;
-      filter: blur(12px);
-      pointer-events: none;
-    }
-
-    .box3d-face {
-      position: absolute;
-      inset: 0;
-      border: 1px solid #a87d4c;
-      background: #c9a06c;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #241914;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      backface-visibility: visible;
-      border-radius: 2px;
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
-    }
-
-    .box3d-face.front { 
-      transform: translateZ(calc(var(--bd) / 2)); 
-      background: linear-gradient(135deg, #d6b07a 0%, #c39b63 100%);
-    }
-    .box3d-face.back { 
-      transform: rotateY(180deg) translateZ(calc(var(--bd) / 2)); 
-      background: linear-gradient(135deg, #b89056 0%, #a07840 100%);
-    }
-    .box3d-face.right { 
-      width: var(--bd); 
-      left: 50%; 
-      margin-left: calc(var(--bd) / -2); 
-      transform: rotateY(90deg) translateZ(calc(var(--bw) / 2)); 
-      background: linear-gradient(135deg, #b89056 0%, #a07840 100%);
-    }
-    .box3d-face.left { 
-      width: var(--bd); 
-      left: 50%; 
-      margin-left: calc(var(--bd) / -2); 
-      transform: rotateY(-90deg) translateZ(calc(var(--bw) / 2)); 
-      background: linear-gradient(135deg, #b89056 0%, #a07840 100%);
-    }
-    .box3d-face.top { 
-      height: var(--bd); 
-      top: 50%; 
-      margin-top: calc(var(--bd) / -2); 
-      transform: rotateX(90deg) translateZ(calc(var(--bh) / 2)); 
-      background: linear-gradient(135deg, #dfb784 0%, #cba267 100%);
-    }
-    .box3d-face.bottom { 
-      height: var(--bd); 
-      top: 50%; 
-      margin-top: calc(var(--bd) / -2); 
-      transform: rotateX(-90deg) translateZ(calc(var(--bh) / 2)); 
-      filter: brightness(0.7); 
-    }
-
-    /* الشريط اللاصق العلوي */
-    .tape-top-seam {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      right: 0;
-      height: 22%;
-      transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.4);
-      border-top: 1px solid rgba(255, 255, 255, 0.6);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-      pointer-events: none;
-    }
-
-    /* الشريط اللاصق الأمامي */
-    .tape-front-seam {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 22%;
-      height: 30%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.4);
-      border-left: 1px solid rgba(255, 255, 255, 0.6);
-      border-right: 1px solid rgba(255, 255, 255, 0.6);
-      pointer-events: none;
-    }
-
-    .waseet-box-print {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      z-index: 2;
-      transform: translateY(-6px);
-    }
-
-    .waseet-box-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: #1f1713;
-      white-space: nowrap;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    .waseet-emblem-mini {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-
-    .waseet-qr-mini {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      width: 22px;
-      height: 22px;
-      border: 1.5px solid #241914;
-      background: 
-        repeating-linear-gradient(0deg, transparent, transparent 3px, #241914 3px, #241914 4px),
-        repeating-linear-gradient(90deg, transparent, transparent 3px, #241914 3px, #241914 4px);
-      opacity: 0.85;
-      z-index: 2;
-    }
-
-    .angle-controls {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .angle-btn {
-      font-family: 'Cairo', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 6px 4px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .angle-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    .price-list {
-      background: rgba(6, 16, 36, 0.65);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13.5px;
-    }
-
-    .price-city {
-      color: var(--text-muted);
-    }
-
-    .price-val {
-      font-weight: 800;
-      color: var(--gold-light);
-      font-family: 'Cairo', sans-serif;
-    }
-
-    /* =========================================
-       تحسينات قسم التغليف والصورة الجديدة
-       ========================================= */
-    .packaging-layout {
-      display: grid;
-      grid-template-columns: minmax(250px, 340px) 1fr;
-      gap: 18px;
-      align-items: start;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 780px) {
-      .packaging-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .reference-photo-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(6, 16, 36, 0.85));
-      border: 1.5px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 14px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .reference-photo-card img {
-      width: 100%;
-      height: auto;
-      max-height: 600px;
-      object-fit: contain;
-      border-radius: 14px;
-      display: block;
-      cursor: zoom-in;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #fff;
-    }
-
-    .reference-photo-caption {
-      margin-top: 10px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--gold-light);
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .step-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(6, 16, 36, 0.78));
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .step-visual {
-      height: 132px;
-      background:
-        radial-gradient(circle at 50% 40%, rgba(230, 184, 76, 0.15), transparent 68%),
-        linear-gradient(150deg, #10254e, #061024);
-      border-bottom: 1px solid rgba(230, 184, 76, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .step-visual svg {
-      width: 92px;
-      height: 92px;
-    }
-
-    .step-badge-num {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #061024;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 13.5px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .step-body {
-      padding: 13px 14px;
-    }
-
-    .step-body h3 {
-      font-family: 'Cairo', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .step-body p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 9px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--royal-blue), var(--royal-bright));
-      color: #ffffff;
-      border-color: var(--gold);
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    .restricted-box {
-      background: var(--warn-bg);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-    }
-
-    .restricted-box h3 {
-      font-family: 'Cairo', sans-serif;
-      color: var(--gold-light);
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .restricted-box p {
-      color: #fef3c7;
-      font-size: 14px;
-    }
-
-    .ban-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 12px;
-    }
-
-    .ban-sample-card {
-      background: linear-gradient(160deg, rgba(239, 68, 68, 0.12), rgba(10, 22, 48, 0.92));
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ban-sample-card.restricted-card {
-      background: linear-gradient(160deg, rgba(245, 158, 11, 0.14), rgba(10, 22, 48, 0.92));
-      border-color: rgba(251, 191, 36, 0.42);
-    }
-
-    .sample-visual {
-      height: 112px;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.12), transparent 68%),
-        linear-gradient(145deg, #13254c, #071126);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .sample-visual svg {
-      width: 68px;
-      height: 68px;
-    }
-
-    .sample-num-pill {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(6, 16, 36, 0.85);
-      color: var(--gold-light);
-      border: 1px solid var(--gold-border);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 12px;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .ban-sample-body {
-      padding: 12px 14px;
-    }
-
-    .ban-sample-title {
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      font-size: 14.5px;
-      color: #ffffff;
-      margin-bottom: 3px;
-    }
-
-    .ban-sample-note {
-      font-size: 12.2px;
-      color: var(--text-muted);
-    }
-
-    .legal-box {
-      margin-top: 16px;
-      background: rgba(6, 16, 36, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      padding: 16px 18px;
-    }
-
-    .legal-box h3 {
-      font-family: 'Cairo', sans-serif;
-      color: var(--gold-light);
-      font-size: 15.5px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .legal-box ul {
-      padding-right: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      color: var(--text-muted);
-      font-size: 13.8px;
-    }
-
-    .footer-note {
-      margin-top: 24px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    .footer-note strong {
-      color: var(--gold-light);
-    }
-
-    .floating-dock {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 45;
-      display: flex;
-      gap: 10px;
-      background: rgba(6, 16, 36, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 8px 10px;
-      border-radius: 18px;
-      border: 1px solid var(--gold-border);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-      max-width: calc(100% - 24px);
-    }
-
-    .floating-dock .btn-contact {
-      padding: 9px 14px;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 10, 22, 0.9);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 95vw;
-      max-height: 90vh;
-      border-radius: 12px;
-      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.6);
-    }
-
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      left: 20px;
-      background: #ffffff;
-      color: #061024;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    @media (max-width: 560px) {
-      .hero-card,
-      .section {
-        padding: 20px 14px;
-        border-radius: 20px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل التاجر — شركة الوسيط للنقل العام</title>
+<meta name="description" content="دليل التاجر لشركة الوسيط: تطبيق التاجر، أحجام الكراتين وأسعارها، معايير التغليف، والمواد الممنوعة.">
+<meta property="og:title" content="دليل التاجر — شركة الوسيط">
+<meta property="og:description" content="الوسيط يختصر المسافات">
+<meta property="og:image" content="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a4089;--blue-d:#0f2a63;--ink:#10224a;--sky:#eaf0fb;--line:#d5def0;--amber:#f5a524;--kraft:#c9a06c;--wa:#16a34a;--muted:#55678c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-height:1.8;padding-bottom:84px}
+h1,h2,h3,.btn{font-family:'Cairo',sans-serif}
+a{color:inherit}
+/* splash */
+#splash{position:fixed;inset:0;z-index:200;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s}
+#splash.out{opacity:0;pointer-events:none}
+.road{position:absolute;left:0;right:0;bottom:22%;height:6px;background:rgba(255,255,255,.35);border-radius:3px}
+.truck{position:absolute;bottom:calc(22% + 3px);width:min(62vw,340px);left:0;transform:translateX(110vw);animation:drive 2.6s cubic-bezier(.3,.1,.5,1) .2s forwards}
+@keyframes drive{from{transform:translateX(105vw)}to{transform:translateX(-120%)}}
+.brand{text-align:center;color:#fff;opacity:0;animation:fade .8s 2.3s forwards;margin-bottom:12vh}
+.brand img{width:120px;border-radius:24px}
+.brand h2{font-size:28px;margin-top:10px}
+.brand p{color:#cfdcf7;font-weight:500}
+@keyframes fade{to{opacity:1}}
+#skip{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 16px;font:700 13px Cairo;cursor:pointer}
+/* top */
+.bar{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff}
+.bar-in{max-width:1000px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:14px}
+.bar img{width:36px;height:36px;border-radius:9px}
+.bar b{font:800 15px Cairo;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:auto}
+.nav a{text-decoration:none;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.nav a:hover{background:var(--amber);color:var(--ink)}
+main{max-width:1000px;margin:auto;padding:20px 16px}
+.hero{background:linear-gradient(150deg,var(--blue),var(--blue-d));color:#fff;border-radius:24px;padding:26px 22px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(22px,5vw,32px);line-height:1.4}
+.hero .tag{color:var(--amber);font:700 15px Cairo;margin:2px 0 10px}
+.hero p{color:#d6e2fa;max-width:640px}
+.hero .truck-s{position:absolute;left:-10px;bottom:-8px;width:min(34vw,230px);opacity:.95}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative}
+.btn{display:inline-flex;gap:6px;align-items:center;text-decoration:none;border:0;cursor:pointer;font-weight:700;font-size:14px;padding:10px 18px;border-radius:12px}
+.btn.wa{background:var(--wa);color:#fff}.btn.call{background:#fff;color:var(--blue)}.btn.cp{background:rgba(255,255,255,.14);color:#fff}
+.notice{margin-top:18px;background:#fff7e6;color:#5a3b00;border-right:5px solid var(--amber);border-radius:14px;padding:12px 16px;font-weight:500;font-size:14.5px;position:relative}
+.notice b{font-family:Cairo}
+section{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+section>h2{font-size:21px;color:var(--blue);border-bottom:2px solid var(--sky);padding-bottom:8px;margin-bottom:4px}
+section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;background:var(--sky);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14.5px;transition:.2s}
+.tile:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tile small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.tile.main{background:var(--blue);color:#fff}.tile.main small{color:#bcd0f5}
+/* cartons */
+.cartons{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.cc{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cc h3{font-size:16px;color:var(--blue)}.cc .d{font-size:13px;color:var(--muted);margin-top:-8px}
+.stage{height:210px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff,#dfe7f6);perspective:800px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;position:relative;overflow:hidden}
+.scene{position:relative;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;left:50%;top:50%;backface-visibility:hidden;border:1px solid rgba(90,60,20,.45);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.face img{width:34%;border-radius:6px;opacity:.95}
+.tape{position:absolute;background:rgba(255,255,255,.45)}
+.hint{position:absolute;bottom:6px;font-size:11px;color:var(--muted);font-weight:700}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.views button{font:700 12px Cairo;padding:6px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer}
+.views button:hover{background:var(--blue);color:#fff}
+.pr{background:var(--sky);border-radius:12px;padding:8px 12px;font-size:14px}
+.pr div{display:flex;justify-content:space-between}.pr b{color:var(--blue);font-family:Cairo}
+/* packaging */
+.pack{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:16px;align-items:start}
+.pack img{width:100%;border-radius:14px;border:1px solid var(--line);cursor:zoom-in}
+.steps{counter-reset:s;display:grid;gap:10px;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;background:var(--sky);border-radius:14px;padding:10px 14px;font-size:14.5px}
+.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:800 14px/28px Cairo;text-align:center}
+.steps b{display:block;font-family:Cairo;color:var(--blue)}
+@media(max-width:760px){.pack{grid-template-columns:1fr}}
+/* banned */
+.ban{background:#fff4f2;border:1px solid #f4c7c0;border-radius:14px;padding:12px 14px;display:flex;gap:10px}
+.ban.r{background:#fff9ea;border-color:#f1d9a0}
+.ban i{font-style:normal;font-size:26px}.ban b{font-family:Cairo;display:block}.ban span{font-size:13px;color:var(--muted)}
+.warn{background:#fff9ea;border:1px solid #f1d9a0;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
+.legal{margin-top:14px;background:var(--sky);border-radius:14px;padding:12px 16px;font-size:14px}
+.legal li{margin-right:18px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+.dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:45;display:flex;gap:8px;background:#fff;border:1px solid var(--line);padding:7px;border-radius:16px;box-shadow:0 10px 28px rgba(15,42,99,.25)}
+.dock .btn.call{background:var(--blue);color:#fff}
+#lb{display:none;position:fixed;inset:0;background:rgba(6,16,40,.92);z-index:150;align-items:center;justify-content:center;padding:16px}
+#lb.on{display:flex}#lb img{max-width:96vw;max-height:92vh;border-radius:10px}
+@media(prefers-reduced-motion:reduce){.truck{animation-duration:.01s}.brand{animation-delay:0s}}
+</style>
 </head>
 <body>
 
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand-mini">
-        <div class="brand-mini-badge">و</div>
-        <span>الوسيط — دليل التاجر</span>
-      </div>
-      <nav class="quick-nav">
-        <a href="#app-links" class="active">التطبيق والشروحات</a>
-        <a href="#cartons">الكراتين 3D</a>
-        <a href="#packaging">التغليف</a>
-        <a href="#prohibited">الممنوعات</a>
-      </nav>
+<div id="splash">
+  <button id="skip" type="button">تخطي</button>
+  <div class="brand"><img src="logo.jpg" alt="شعار الوسيط"><h2>شركة الوسيط</h2><p>الوسيط يختصر المسافات</p></div>
+  <div class="road"></div>
+  <img class="truck" src="truck.png" alt="">
+</div>
+
+<header class="bar"><div class="bar-in">
+  <img src="logo.jpg" alt=""><b>دليل التاجر</b>
+  <nav class="nav"><a href="#apps">التطبيق</a><a href="#cartons">الكراتين</a><a href="#packaging">التغليف</a><a href="#banned">الممنوعات</a></nav>
+</div></header>
+
+<main>
+  <div class="hero">
+    <img class="truck-s" src="truck.png" alt="">
+    <h1>دليل التاجر — شركة الوسيط للنقل العام</h1>
+    <div class="tag">#الوسيط_يختصر_المسافات</div>
+    <p>كل ما يحتاجه التاجر في صفحة وحدة: روابط التطبيق والشروحات، أحجام الكراتين وأسعارها، معايير التغليف، والمواد الممنوعة.</p>
+    <div class="row">
+      <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب</a>
+      <a class="btn call" href="tel:07844441486">📞 07844441486</a>
+      <button class="btn cp" id="cp" type="button">📋 نسخ الرقم</button>
     </div>
-  </header>
-
-  <main class="container">
-    <section class="hero-card">
-      <div class="hero-top">
-        <div class="logo-3d-wrap">
-          <div class="cube-3d" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
-              <path d="M3 7l9 5 9-5"/>
-              <path d="M12 12v10"/>
-            </svg>
-          </div>
-          <div class="hero-titles">
-            <h1>دليل التاجر — شركة الوسيط</h1>
-            <div class="tagline">#الوسيط_يختصر_المسافات</div>
-          </div>
-        </div>
-        <span class="pill-tag">دليل التاجر الرقمي</span>
-      </div>
-
-      <p class="hero-desc">
-        مرحباً بك عزيزي التاجر. تضم هذه الصفحة كل ما تحتاجه بسرعة ووضوح: روابط التطبيق، شروحات اليوتيوب، مجسمات الكراتين ثلاثية الأبعاد (3D) المطابقة لنموذج شركة الوسيط مع أسعارها، معايير التغليف الآمن وصور توضيحية لكل خطوة، وقائمة المواد المحظورة والمقيدة.
-      </p>
-
-      <div class="contact-strip">
-        <span class="phone-chip">07844441486</span>
-        <a class="btn-contact btn-whatsapp" href="https://wa.me/9647844441486" target="_blank" rel="noopener noreferrer">
-          <span>💬</span>
-          <span>تواصل واتساب مباشر</span>
-        </a>
-        <a class="btn-contact btn-call" href="tel:07844441486">
-          <span>📞</span>
-          <span>اتصال هاتفي مباشر</span>
-        </a>
-        <button class="btn-contact btn-gold-outline" type="button" id="copyNumberBtn">
-          <span>📋</span>
-          <span>نسخ الرقم</span>
-        </button>
-      </div>
-
-      <div class="mandatory-banner">
-        <div class="mandatory-title">
-          <span>⚠️</span>
-          <span>تنويه إلزامي عند تثبيت الطلب</span>
-        </div>
-        <p class="mandatory-text">
-          يُرجى كتابة ملاحظة للمندوب بوضوح داخل التطبيق عند تثبيت الطلب: (الفحص أمام المندوب حصراً . او تصوير الطلب قبل التسليم للزبون و بعد الاستلام من الزبون في حال الزبون رفض الطلب).
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="app-links">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <div class="section-icon-3d">▶️</div>
-          <div>
-            <h2>روابط التطبيق وشروحات اليوتيوب</h2>
-            <p>تحميل تطبيق التاجر ومشاهدة الشروحات المرئية عبر YouTube</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="links-grid">
-        <a class="link-tile featured" href="https://apps.apple.com/app/id1602682005" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">تحميل تطبيق التاجر — iPhone</span>
-            <span class="link-sub">App Store الرسمي</span>
-          </div>
-          <span class="link-arrow">←</span>
-        </a>
-
-        <a class="link-tile featured" href="https://play.google.com/store/apps/details?id=com.alwasetmerchant1" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">تحميل تطبيق التاجر — Android</span>
-            <span class="link-sub">Google Play الرسمي</span>
-          </div>
-          <span class="link-arrow">←</span>
-        </a>
-
-        <a class="link-tile featured" href="https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">لوحة التاجر والحسابات</span>
-            <span class="link-sub">إدارة ومتابعة الطلبات</span>
-          </div>
-          <span class="link-arrow">←</span>
-        </a>
-
-        <a class="link-tile" href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%A7%D9%86%D8%B4%D8%A7%D8%A1+%D8%AD%D8%B3%D8%A7%D8%A8+%D8%AA%D8%A7%D8%AC%D8%B1+%D8%B4%D8%B1%D9%83%D8%A9+%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">طريقة إنشاء حساب</span>
-            <span class="link-sub">شرح فيديو على YouTube</span>
-          </div>
-          <span class="link-arrow">▶</span>
-        </a>
-
-        <a class="link-tile" href="https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D8%AA%D8%B3%D8%AC%D9%8A%D9%84+%D8%B7%D9%84%D8%A8+%D8%AC%D8%AF%D9%8A%D8%AF+%D8%B4%D8%B1%D9%83%D8%A9+%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">طريقة تسجيل طلب جديد</span>
-            <span class="link-sub">شرح فيديو على YouTube</span>
-          </div>
-          <span class="link-arrow">▶</span>
-        </a>
-
-        <a class="link-tile" href="https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9+%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA+%D8%B4%D8%B1%D9%83%D8%A9+%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">طريقة متابعة الطلبات إلكترونياً</span>
-            <span class="link-sub">شرح فيديو على YouTube</span>
-          </div>
-          <span class="link-arrow">▶</span>
-        </a>
-
-        <a class="link-tile" href="https://www.youtube.com/results?search_query=%D8%B7%D8%B1%D9%8A%D9%82%D8%A9+%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9+%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA+%D8%B4%D8%B1%D9%83%D8%A9+%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">طريقة معالجة الطلبات إلكترونياً</span>
-            <span class="link-sub">شرح فيديو على YouTube</span>
-          </div>
-          <span class="link-arrow">▶</span>
-        </a>
-
-        <a class="link-tile" href="https://www.youtube.com/results?search_query=%D8%A7%D8%B9%D8%A7%D8%AF%D8%A9+%D8%A7%D8%B1%D8%B3%D8%A7%D9%84+%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9+%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">طريقة إعادة إرسال الطلبات الراجعة</span>
-            <span class="link-sub">شرح فيديو على YouTube</span>
-          </div>
-          <span class="link-arrow">▶</span>
-        </a>
-
-        <a class="link-tile" href="https://www.youtube.com/results?search_query=%D8%B7%D9%84%D8%A8+%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D8%AC%D8%B9+%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A7+%D8%B4%D8%B1%D9%83%D8%A9+%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">طريقة طلب الرواجع إلكترونياً</span>
-            <span class="link-sub">شرح فيديو على YouTube</span>
-          </div>
-          <span class="link-arrow">▶</span>
-        </a>
-
-        <a class="link-tile" href="https://www.youtube.com/results?search_query=%D8%AA%D8%AD%D9%84%D9%8A%D9%84+%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA+%D9%88%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%B2%D8%A8%D8%A7%D8%A6%D9%86+%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7" target="_blank" rel="noopener noreferrer">
-          <div class="link-meta">
-            <span class="link-label">خدمة تحليل البيانات وإدارة الزبائن</span>
-            <span class="link-sub">شرح فيديو على YouTube</span>
-          </div>
-          <span class="link-arrow">▶</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="section" id="cartons">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <div class="section-icon-3d">📦</div>
-          <div>
-            <h2>أحجام الكراتين وأسعارها (نموذج كرتون الوسيط 3D)</h2>
-            <p>مجسم ثلاثي الأبعاد يحاكي كرتون شركة الوسيط مع مطبوعة «شركة الوسيط» والشعار والرمز والشريط اللاصق — اسحب لتحريكه 360°</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="cartons-grid" id="cartonsGrid"></div>
-    </section>
-
-    <section class="section" id="packaging">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <div class="section-icon-3d">🛡️</div>
-          <div>
-            <h2>معايير التغليف وحماية الشحنات</h2>
-            <p>صورة التغليف المرجعية مع صورة توضيحية مخصصة لكل نقطة من خطوات التغليف الست</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="packaging-layout">
-        <div class="reference-photo-card">
-          <!-- تم تحديث الصورة هنا -->
-          <img src="packaging_steps.jpg" alt="صورة خطوات التغليف الصحيحة لشركة الوسيط" onclick="openLightbox(this.src, this.alt)" />
-          <div class="reference-photo-caption">الصورة التوضيحية المرجعية لخطوات التغليف (اضغط للتكبير)</div>
-        </div>
-
-        <div class="steps-grid">
-          <!-- بقيت خطوات التغليف هنا كما هي -->
-          <div class="step-card">
-            <div class="step-visual">
-              <span class="step-badge-num">1</span>
-              <svg viewBox="0 0 90 90" fill="none">
-                <rect x="24" y="26" width="34" height="40" rx="7" fill="#ffffff" stroke="#ffe08a" stroke-width="2.5"/>
-                <path d="M58 33h8a7 7 0 0 1 0 14h-8" stroke="#ffe08a" stroke-width="2.5"/>
-                <circle cx="41" cy="45" r="9" stroke="#15438a" stroke-width="2.2"/>
-                <path d="M32 45h18M41 36v18" stroke="#15438a" stroke-width="1.6"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <h3>1. كوب قابل للكسر</h3>
-              <p>تجهيز القطعة أو الكوب القابل للكسر والتأكد من سلامته قبل التغليف.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-visual">
-              <span class="step-badge-num">2</span>
-              <svg viewBox="0 0 90 90" fill="none">
-                <rect x="24" y="26" width="32" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-                <rect x="19" y="21" width="44" height="48" rx="10" fill="rgba(186,230,253,0.22)" stroke="#bae6fd" stroke-width="2.2" stroke-dasharray="4 3"/>
-                <circle cx="30" cy="34" r="3.5" fill="#e0f2fe"/>
-                <circle cx="42" cy="34" r="3.5" fill="#e0f2fe"/>
-                <circle cx="54" cy="34" r="3.5" fill="#e0f2fe"/>
-                <circle cx="30" cy="48" r="3.5" fill="#e0f2fe"/>
-                <circle cx="42" cy="48" r="3.5" fill="#e0f2fe"/>
-                <circle cx="54" cy="48" r="3.5" fill="#e0f2fe"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <h3>2. لفه بفقاعات هواء</h3>
-              <p>لف القطعة بطبقات من نايلون الفقاعات الهوائية لامتصاص الصدمات.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-visual">
-              <span class="step-badge-num">3</span>
-              <svg viewBox="0 0 90 90" fill="none">
-                <rect x="25" y="18" width="40" height="54" rx="11" fill="rgba(224,242,254,0.34)" stroke="#ffe08a" stroke-width="2.5"/>
-                <line x1="28" y1="31" x2="62" y2="31" stroke="#e0f2fe" stroke-width="2"/>
-                <line x1="28" y1="45" x2="62" y2="45" stroke="#e0f2fe" stroke-width="2"/>
-                <line x1="28" y1="59" x2="62" y2="59" stroke="#e0f2fe" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <h3>3. تغليف كامل</h3>
-              <p>إحاطة القطعة بالكامل من جميع الجوانب والزوايا دون ترك أي جزء مكشوف.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-visual">
-              <span class="step-badge-num">4</span>
-              <svg viewBox="0 0 90 90" fill="none">
-                <path d="M18 36l27-13 27 13v28l-27 13-27-13V36z" fill="#c4925e" stroke="#ffe08a" stroke-width="2"/>
-                <path d="M23 33l22-11 22 11" stroke="#fde68a" stroke-width="2.2"/>
-                <rect x="35" y="25" width="20" height="22" rx="5" fill="#f8fafc" stroke="#bae6fd" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <h3>4. وضعه داخل صندوق مع حشو ورقي</h3>
-              <p>وضع القطعة داخل كرتون الوسيط المتين مع حشو ورقي لتثبيتها ومنع حركتها.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-visual">
-              <span class="step-badge-num">5</span>
-              <svg viewBox="0 0 90 90" fill="none">
-                <rect x="20" y="28" width="46" height="36" rx="5" fill="#c4925e" stroke="#ffe08a" stroke-width="2"/>
-                <rect x="39" y="28" width="8" height="36" fill="rgba(255,250,240,0.55)"/>
-                <circle cx="64" cy="24" r="10" fill="#d97706" stroke="#fde047" stroke-width="2"/>
-                <circle cx="64" cy="24" r="4" fill="#fef3c7"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <h3>5. إغلاق الصندوق بالشريط اللاصق</h3>
-              <p>إحكام غلق الصندوق بشريط لاصق متين على الفتحات والحواف.</p>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-visual">
-              <span class="step-badge-num">6</span>
-              <svg viewBox="0 0 90 90" fill="none">
-                <rect x="20" y="26" width="46" height="38" rx="5" fill="#c4925e" stroke="#ffe08a" stroke-width="2"/>
-                <rect x="28" y="34" width="22" height="18" rx="2" fill="#ffffff"/>
-                <line x1="31" y1="39" x2="47" y2="39" stroke="#061024" stroke-width="2"/>
-                <line x1="31" y1="44" x2="44" y2="44" stroke="#061024" stroke-width="2"/>
-                <rect x="31" y="47" width="8" height="3" fill="#061024"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <h3>6. الصندوق جاهز مع ملصق الشحن</h3>
-              <p>تثبيت ملصق الشحن بوضوح ليصبح الصندوق جاهزاً للتسليم للمندوب.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="legal-box">
-        <h3>⚠️ إخلاء مسؤولية التغليف</h3>
-        <ul>
-          <li>تُخلي شركة الوسيط مسؤوليتها التامة عن أي ضرر، تلف، أو كسر يلحق بالطلبات التي لا تلتزم بمعايير التغليف الآمن.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="prohibited">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <div class="section-icon-3d">🚫</div>
-          <div>
-            <h2>المواد المحظورة والمقيدة مع نماذج توضيحية</h2>
-            <p>كل مادة مرفقة بصورة نموذج توضيحي لسهولة التمييز</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="tabs-bar" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="tab-all">القائمة الكاملة (10)</button>
-        <button class="tab-btn" type="button" data-tab="tab-banned">محظورة قطعاً (1–7)</button>
-        <button class="tab-btn" type="button" data-tab="tab-restricted">قيود الأجهزة التجارية (8–10)</button>
-      </div>
-
-      <div class="tab-panel active" id="tab-all">
-        <div class="restricted-box">
-          <h3>🚫 تنبيه هام بخصوص الأجهزة الإلكترونية (8–10)</h3>
-          <p>
-            يُمنع منعاً باتاً شحن الهواتف الذكية (الموبايلات)، اللابتوبات، والآيبادات كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية، وبشرط أن تكون تحت مسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً.
-          </p>
-        </div>
-        <div class="ban-cards-grid" id="allBanCards"></div>
-      </div>
-
-      <div class="tab-panel" id="tab-banned">
-        <div class="ban-cards-grid" id="strictBanCards"></div>
-      </div>
-
-      <div class="tab-panel" id="tab-restricted">
-        <div class="restricted-box">
-          <h3>ضوابط شحن الهواتف واللابتوبات والآيبادات</h3>
-          <p>
-            يُمنع شحن الموبايلات، اللابتوبات، والآيبادات كطلبات تجارية (بيع وشراء). تُشحن فقط عن طريق الطلبات الشخصية، وبشرط أن تكون تحت مسؤولية المرسل الكاملة من حيث التغليف والسلامة، مع ضرورة إبلاغ الإدارة مسبقاً.
-          </p>
-        </div>
-        <div class="ban-cards-grid" id="restrictedBanCards"></div>
-      </div>
-
-      <div class="legal-box">
-        <h3>⚠️ إجراءات الشركة تجاه المخالفين</h3>
-        <ul>
-          <li><strong>التفتيش:</strong> يحق للشركة التأكد من محتوى الطرود في حال الشك بوجود مواد ممنوعة.</li>
-          <li><strong>المصادرة والتبليغ:</strong> في حال ضبط أي من الممنوعات، يتم مصادرة الطرد فوراً وتسليمه للجهات الأمنية المختصة مع تزويدهم بكافة بيانات المرسل والمستلم.</li>
-          <li><strong>إخلاء المسؤولية:</strong> لا تتحمل الشركة أي تبعات قانونية تنتج عن محاولة إخفاء مواد ممنوعة داخل طرود عادية، ولا نقبل أن نكون طرفاً في أي نشاط مخالف للقانون.</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="footer-note">
-      <strong>شركة الوسيط للنقل العام</strong> — دليل التاجر الرقمي | واتساب واتصال: <strong>07844441486</strong>
-    </div>
-  </main>
-
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" type="button" onclick="closeLightbox()">إغلاق ✕</button>
-    <img id="lightboxImg" src="" alt="" />
+    <div class="notice"><b>⚠️ تنويه إلزامي عند تثبيت الطلب:</b> اكتب للمندوب داخل التطبيق: (الفحص أمام المندوب حصراً، أو تصوير الطلب قبل التسليم للزبون وبعد الاستلام منه في حال رفض الطلب).</div>
   </div>
 
-  <div class="floating-dock" aria-label="تواصل سريع">
-    <a class="btn-contact btn-whatsapp" href="https://wa.me/9647844441486" target="_blank" rel="noopener noreferrer">
-      <span>💬</span>
-      <span>واتساب</span>
-    </a>
-    <a class="btn-contact btn-call" href="tel:07844441486">
-      <span>📞</span>
-      <span>اتصال</span>
-    </a>
-  </div>
+  <section id="apps">
+    <h2>التطبيق والشروحات</h2><p class="sub">حمّل تطبيق التاجر وشاهد الشروحات على يوتيوب</p>
+    <div class="grid" id="links"></div>
+  </section>
 
-  <script>
-    const SUPPORT_PHONE = "07844441486";
+  <section id="cartons">
+    <h2>أحجام الكراتين وأسعارها</h2><p class="sub">مجسم 3D بنسب الأحجام الحقيقية. اسحب لتدويره بأي اتجاه.</p>
+    <div class="cartons" id="cg"></div>
+  </section>
 
-    const cartonsData = [
-      {
-        id: 1,
-        name: "1. الكرتون الحجم العادي",
-        dims: "من 1 سم إلى 30×30 سم مربع",
-        w: "88px",
-        h: "62px",
-        d: "56px",
-        prices: [
-          { city: "الموصل", val: "3,000 دينار" },
-          { city: "بغداد / المحافظات", val: "5,000 دينار" }
-        ]
-      },
-      {
-        id: 2,
-        name: "2. الكرتون الحجم المتوسط",
-        dims: "أكبر من 30×30 سم إلى 30×33×60",
-        w: "102px",
-        h: "70px",
-        d: "64px",
-        prices: [
-          { city: "الموصل", val: "4,500 دينار" },
-          { city: "بغداد / المحافظات", val: "7,500 دينار" }
-        ]
-      },
-      {
-        id: 3,
-        name: "3. الكرتون الحجم الكبير",
-        dims: "أكبر من 30×33×60 إلى 40×70",
-        w: "116px",
-        h: "78px",
-        d: "72px",
-        prices: [
-          { city: "الموصل", val: "6,000 دينار" },
-          { city: "بغداد / المحافظات", val: "10,000 دينار" }
-        ]
-      },
-      {
-        id: 4,
-        name: "4. الكرتون الكبير جداً",
-        dims: "من 40×70 إلى 50×80",
-        w: "128px",
-        h: "86px",
-        d: "80px",
-        prices: [
-          { city: "الموصل", val: "9,000 دينار" },
-          { city: "بغداد / المحافظات", val: "15,000 دينار" }
-        ]
-      },
-      {
-        id: 5,
-        name: "5. قياسات أخرى",
-        dims: "أكبر من جميع القياسات المذكورة",
-        w: "136px",
-        h: "90px",
-        d: "86px",
-        prices: [
-          { city: "تحديد الحجم والسعر", val: "يتم تحديده من بغداد" }
-        ]
-      }
-    ];
+  <section id="packaging">
+    <h2>معايير التغليف</h2><p class="sub">اتبع الخطوات الست لحماية شحنتك</p>
+    <div class="pack">
+      <img src="packaging_steps.jpg" alt="خطوات التغليف" onclick="lb(this.src)">
+      <ol class="steps">
+        <li><div><b>كوب أو قطعة قابلة للكسر</b>تأكد من سلامتها قبل التغليف.</div></li>
+        <li><div><b>لفها بفقاعات هواء</b>طبقات من نايلون الفقاعات لامتصاص الصدمات.</div></li>
+        <li><div><b>تغليف كامل</b>غطِّ كل الجوانب والزوايا بدون أي جزء مكشوف.</div></li>
+        <li><div><b>صندوق مع حشو ورقي</b>ضعها بكرتون الوسيط وثبتها بالحشو.</div></li>
+        <li><div><b>أغلق بالشريط اللاصق</b>على الفتحات والحواف.</div></li>
+        <li><div><b>ملصق الشحن</b>ثبته بوضوح ليكون الصندوق جاهزاً للمندوب.</div></li>
+      </ol>
+    </div>
+    <div class="legal"><b>إخلاء مسؤولية:</b> الشركة غير مسؤولة عن أي ضرر أو كسر في الطلبات التي لا تلتزم بمعايير التغليف الآمن.</div>
+  </section>
 
-    const waseetEmblemSvg = `
-      <svg class="waseet-emblem-mini" viewBox="0 0 36 36" fill="none">
-        <circle cx="18" cy="14" r="10" stroke="#c84b20" stroke-width="2.2" fill="rgba(255,255,255,0.2)"/>
-        <ellipse cx="18" cy="14" rx="5" ry="10" stroke="#c84b20" stroke-width="1.6"/>
-        <line x1="8" y1="14" x2="28" y2="14" stroke="#c84b20" stroke-width="1.6"/>
-        <path d="M7 22l11 10 11-10" stroke="#163a70" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    `;
+  <section id="banned">
+    <h2>المواد المحظورة والمقيدة</h2><p class="sub">الأحمر محظور قطعاً، والأصفر مقيد</p>
+    <div class="warn"><b>الأجهزة الإلكترونية (8–10):</b> يُمنع شحن الموبايلات واللابتوبات والآيبادات كطلبات تجارية. تُشحن فقط كطلبات شخصية، تحت مسؤولية المرسل الكاملة، مع إبلاغ الإدارة مسبقاً.</div>
+    <div class="grid" id="bg"></div>
+    <div class="legal"><ul>
+      <li><b>التفتيش:</b> يحق للشركة فحص الطرود عند الشك بوجود مواد ممنوعة.</li>
+      <li><b>المصادرة والتبليغ:</b> تُصادر الطرود المخالفة وتُسلَّم للجهات الأمنية مع بيانات المرسل والمستلم.</li>
+      <li><b>إخلاء المسؤولية:</b> لا تتحمل الشركة أي تبعات قانونية عن إخفاء مواد ممنوعة داخل الطرود.</li>
+    </ul></div>
+  </section>
 
-    document.getElementById("cartonsGrid").innerHTML = cartonsData.map(c => `
-      <article class="carton-card">
-        <div>
-          <div class="carton-name">${c.name}</div>
-          <div class="carton-dims">${c.dims}</div>
-        </div>
+  <footer><b>شركة الوسيط للنقل العام</b> — واتساب واتصال: 07844441486</footer>
+</main>
 
-        <div>
-          <div class="stage-3d" title="اسحب لتحريك الكرتون 360°">
-            <div class="box3d-scene" style="--w:${c.w}; --h:${c.h}; --d:${c.d};">
-              <div class="box3d-shadow"></div>
-              
-              <div class="box3d-face front">
-                <div class="waseet-box-print">
-                  <span class="waseet-box-title">شركة الوسيط</span>
-                  ${waseetEmblemSvg}
-                </div>
-                <span class="waseet-qr-mini"></span>
-                <div class="tape-front-seam"></div>
-              </div>
+<div class="dock">
+  <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب</a>
+  <a class="btn call" href="tel:07844441486">📞 اتصال</a>
+</div>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbi" alt=""></div>
 
-              <div class="box3d-face back">
-              </div>
+<script>
+const PHONE="07844441486";
+/* splash: مرة وحدة بالجلسة */
+const sp=document.getElementById('splash');
+function closeSplash(){sp.classList.add('out');setTimeout(()=>sp.remove(),700)}
+let seen=false;try{seen=sessionStorage.getItem('wsp')}catch(e){}
+if(seen){sp.remove()}else{try{sessionStorage.setItem('wsp','1')}catch(e){}setTimeout(closeSplash,3800)}
+document.getElementById('skip').onclick=closeSplash;
 
-              <div class="box3d-face right">
-              </div>
+/* الروابط */
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const links=[
+["تحميل التطبيق — iPhone","App Store","https://apps.apple.com/app/id1602682005",1],
+["تحميل التطبيق — Android","Google Play","https://play.google.com/store/apps/details?id=com.alwasetmerchant1",1],
+["لوحة التاجر والحسابات","إدارة ومتابعة الطلبات","https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders",1],
+["طريقة إنشاء حساب","شرح يوتيوب",yt("شرح انشاء حساب تاجر شركة الوسيط")],
+["طريقة تسجيل طلب جديد","شرح يوتيوب",yt("طريقة تسجيل طلب جديد شركة الوسيط")],
+["متابعة الطلبات إلكترونياً","شرح يوتيوب",yt("طريقة متابعة الطلبات شركة الوسيط")],
+["معالجة الطلبات إلكترونياً","شرح يوتيوب",yt("طريقة معالجة الطلبات شركة الوسيط")],
+["إعادة إرسال الطلبات الراجعة","شرح يوتيوب",yt("اعادة ارسال الطلبات الراجعة الوسيط")],
+["طلب الرواجع إلكترونياً","شرح يوتيوب",yt("طلب الرواجع الكترونيا شركة الوسيط")],
+["تحليل البيانات وإدارة الزبائن","شرح يوتيوب",yt("تحليل البيانات وادارة الزبائن الوسيط")]];
+document.getElementById('links').innerHTML=links.map(l=>`<a class="tile ${l[3]?'main':''}" href="${l[2]}" target="_blank" rel="noopener"><span>${l[0]}<small>${l[1]}</small></span><span>←</span></a>`).join('');
 
-              <div class="box3d-face left">
-              </div>
+/* الكراتين: الأبعاد بالسنتيمتر (طول × ارتفاع × عمق) */
+const cartons=[
+{n:"Mini",d:"17 × 16 × 9 سم",s:[17,16,9],p:[]},
+{n:"صغير جداً",d:"12 × 23 × 23 سم",s:[12,23,23],p:[]},
+{n:"عادي",d:"23 × 24 × 30 سم",s:[23,24,30],p:[["الموصل","3,000"],["بغداد / المحافظات","5,000"]]},
+{n:"ماكس",d:"26 × 30 × 26 سم",s:[26,30,26],p:[]},
+{n:"متوسط",d:"35 × 34 × 60 سم",s:[35,34,60],p:[["الموصل","4,500"],["بغداد / المحافظات","7,500"]]},
+{n:"كبير",d:"40 × 80 سم",s:[40,40,80],p:[["الموصل","6,000"],["بغداد / المحافظات","10,000"]]},
+{n:"كبير جداً",d:"50 × 80 سم",s:[50,50,80],p:[["الموصل","9,000"],["بغداد / المحافظات","15,000"]]},
+{n:"قياسات أخرى",d:"أكبر من كل القياسات المذكورة",s:[90,55,50],p:[["السعر","يحدد من بغداد"]]}];
+// نرسم الأكبر طولاً، والأصغر ارتفاعاً
+cartons.forEach(c=>{const a=[...c.s].sort((x,y)=>y-x);c.s=[a[0],a[2],a[1]]});
 
-              <div class="box3d-face top">
-                <div class="tape-top-seam"></div>
-              </div>
+const K=1.5;
+function buildBox(c){
+  const [W,H,D]=c.s.map(v=>v*K);
+  const faces=[
+   ['front',W,H,`translateZ(${D/2}px)`,'#d9b583'],
+   ['back',W,H,`rotateY(180deg) translateZ(${D/2}px)`,'#b48a55'],
+   ['right',D,H,`rotateY(90deg) translateZ(${W/2}px)`,'#bf9460'],
+   ['left',D,H,`rotateY(-90deg) translateZ(${W/2}px)`,'#bf9460'],
+   ['top',W,D,`rotateX(90deg) translateZ(${H/2}px)`,'#e6c795'],
+   ['bottom',W,D,`rotateX(-90deg) translateZ(${H/2}px)`,'#9c7545']];
+  return faces.map(f=>{
+    let inner='';
+    if(f[0]=='front')inner=`<img src="logo.jpg" alt=""><span class="tape" style="left:50%;top:0;width:14%;height:26%;margin-left:-7%"></span>`;
+    if(f[0]=='top')inner=`<span class="tape" style="left:0;right:0;top:50%;height:16%;margin-top:-8%"></span>`;
+    return `<div class="face" style="width:${f[1]}px;height:${f[2]}px;margin:${-f[2]/2}px 0 0 ${-f[1]/2}px;transform:${f[3]};background:${f[4]}">${inner}</div>`}).join('');
+}
+document.getElementById('cg').innerHTML=cartons.map(c=>`
+<article class="cc"><h3>${c.n}</h3><div class="d">${c.d}</div>
+<div class="stage"><div class="scene">${buildBox(c)}</div><span class="hint">اسحب للتدوير</span></div>
+<div class="views"><button data-x="-18" data-y="-30">أمامي</button><button data-x="-18" data-y="60">جانبي</button><button data-x="-18" data-y="150">خلفي</button><button data-x="-70" data-y="-20">علوي</button></div>
+<div class="pr">${c.p.length?c.p.map(r=>`<div><span>${r[0]}</span><b>${r[1]}${/^[\d,]+$/.test(r[1])?' دينار':''}</b></div>`).join(''):'<div><span>السعر</span><b>—</b></div>'}</div></article>`).join('');
 
-              <div class="box3d-face bottom">
-              </div>
-            </div>
-            <div class="stage-hint">اسحب لتحريك الكرتون 360°</div>
-          </div>
-          <div class="angle-controls">
-            <button type="button" class="angle-btn" data-rx="-16" data-ry="-28">أمامي</button>
-            <button type="button" class="angle-btn" data-rx="-16" data-ry="62">جانبي</button>
-            <button type="button" class="angle-btn" data-rx="-16" data-ry="152">خلفي</button>
-            <button type="button" class="angle-btn" data-rx="-68" data-ry="-20">علوي</button>
-          </div>
-        </div>
+document.querySelectorAll('.cc').forEach(card=>{
+  const st=card.querySelector('.stage'),sc=card.querySelector('.scene');
+  let rx=-18,ry=-30,drag=false,lx=0,ly=0,auto=true;
+  const ap=()=>sc.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  ap();
+  st.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*.8;rx=Math.max(-90,Math.min(90,rx-(e.clientY-ly)*.8));lx=e.clientX;ly=e.clientY;ap()});
+  ['pointerup','pointercancel'].forEach(t=>st.addEventListener(t,()=>drag=false));
+  card.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{auto=false;rx=+b.dataset.x;ry=+b.dataset.y;ap()});
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function tick(){if(auto&&!reduce){ry+=.25;ap()}requestAnimationFrame(tick)})();
+});
 
-        <div class="price-list">
-          ${c.prices.map(p => `
-            <div class="price-row"><span class="price-city">${p.city}</span><span class="price-val">${p.val}</span></div>
-          `).join("")}
-        </div>
-      </article>
-    `).join("");
+/* الممنوعات */
+const items=[["🚁","الدرون (الطائرات المسيرة)","محظور بكافة أنواعها"],["🩺","الأجهزة الطبية","لعدم توفر بيئة خزن أو تراخيص"],["📷","الكاميرات السرية","كاميرات المراقبة والتصوير المخفية"],["🎧","سماعات الغش الإلكترونية","محظورة"],["🔞","الشغلات (+18)","أي مواد مخالفة للآداب العامة"],["🔫","أجهزة على شكل أسلحة","المشابهة للأسلحة أو المقلدة"],["🔪","سكاكين وأشياء حادة","الأدوات الحادة الخطرة"],["📱","موبايلات","شخصي فقط وبمسؤولية المرسل",1],["💻","لابتوبات","شخصي فقط وبمسؤولية المرسل",1],["📲","آيبادات","شخصي فقط وبمسؤولية المرسل",1]];
+document.getElementById('bg').innerHTML=items.map(i=>`<div class="ban ${i[3]?'r':''}"><i>${i[0]}</i><div><b>${i[1]}</b><span>${i[2]}</span></div></div>`).join('');
 
-    const itemsData = [
-      { num: 1, title: "الدرون (الطائرات المسيرة)", note: "محظور شحن الطائرات المسيرة بكافة أنواعها", restricted: false, icon: "drone" },
-      { num: 2, title: "الأجهزة الطبية بأنواعها", note: "محظور لعدم توفر بيئة خزن طبية أو تراخيص خاصة", restricted: false, icon: "medical" },
-      { num: 3, title: "الكاميرات السرية", note: "محظور شحن كاميرات المراقبة والتصوير المخفية", restricted: false, icon: "spycam" },
-      { num: 4, title: "سماعات الغش الإلكترونية", note: "محظور شحن سماعات وأجهزة الغش", restricted: false, icon: "earpiece" },
-      { num: 5, title: "الشغلات (+18) والمواد المخالفة للآداب", note: "محظور أي مواد مخالفة للآداب العامة", restricted: false, icon: "adult" },
-      { num: 6, title: "أجهزة على شكل أسلحة", note: "محظور الأجهزة المشابهة للأسلحة أو المقلدة", restricted: false, icon: "weapon" },
-      { num: 7, title: "سكاكين وأشياء حادة", note: "محظور السكاكين والأدوات الحادة الخطرة", restricted: false, icon: "knife" },
-      { num: 8, title: "موبايلات", note: "ممنوع للشحن التجاري؛ يُسمح شخصياً بمسؤولية المرسل وإبلاغ الإدارة", restricted: true, icon: "phone" },
-      { num: 9, title: "لابتوبات", note: "ممنوع للشحن التجاري؛ يُسمح شخصياً بمسؤولية المرسل وإبلاغ الإدارة", restricted: true, icon: "laptop" },
-      { num: 10, title: "آيبادات", note: "ممنوع للشحن التجاري؛ يُسمح شخصياً بمسؤولية المرسل وإبلاغ الإدارة", restricted: true, icon: "tablet" }
-    ];
-
-    function renderSampleSvg(type) {
-      const svgs = {
-        drone: `<svg viewBox="0 0 64 64" fill="none" stroke="#fca5a5" stroke-width="2.4"><rect x="24" y="24" width="16" height="16" rx="4" fill="rgba(239,68,68,0.22)"/><line x1="12" y1="12" x2="24" y2="24"/><line x1="52" y1="12" x2="40" y2="24"/><line x1="12" y1="52" x2="24" y2="40"/><line x1="52" y1="52" x2="40" y2="40"/><circle cx="12" cy="12" r="6"/><circle cx="52" cy="12" r="6"/><circle cx="12" cy="52" r="6"/><circle cx="52" cy="52" r="6"/><line x1="10" y1="54" x2="54" y2="10" stroke="#ef4444" stroke-width="3"/></svg>`,
-        medical: `<svg viewBox="0 0 64 64" fill="none" stroke="#fca5a5" stroke-width="2.4"><rect x="14" y="16" width="36" height="34" rx="6" fill="rgba(239,68,68,0.22)"/><path d="M25 16v-5h14v5"/><path d="M32 25v16M24 33h16" stroke="#fecaca" stroke-width="3"/><line x1="10" y1="54" x2="54" y2="10" stroke="#ef4444" stroke-width="3"/></svg>`,
-        spycam: `<svg viewBox="0 0 64 64" fill="none" stroke="#fca5a5" stroke-width="2.4"><circle cx="32" cy="32" r="14" fill="rgba(239,68,68,0.22)"/><circle cx="32" cy="32" r="6"/><circle cx="32" cy="32" r="2" fill="#fecaca"/><line x1="10" y1="54" x2="54" y2="10" stroke="#ef4444" stroke-width="3"/></svg>`,
-        earpiece: `<svg viewBox="0 0 64 64" fill="none" stroke="#fca5a5" stroke-width="2.4"><path d="M24 18c8-4 18 2 18 13 0 8-5 13-9 18-3 3-5 6-9 5-3-1-4-5-2-9 2-4 6-7 6-12 0-4-3-7-7-7" fill="rgba(239,68,68,0.22)"/><line x1="10" y1="54" x2="54" y2="10" stroke="#ef4444" stroke-width="3"/></svg>`,
-        adult: `<svg viewBox="0 0 64 64" fill="none" stroke="#fca5a5" stroke-width="2.4"><circle cx="32" cy="32" r="18" fill="rgba(239,68,68,0.22)"/><text x="32" y="37" text-anchor="middle" fill="#fecaca" font-size="14" font-weight="bold" stroke="none">+18</text><line x1="12" y1="52" x2="52" y2="12" stroke="#ef4444" stroke-width="3"/></svg>`,
-        weapon: `<svg viewBox="0 0 64 64" fill="none" stroke="#fca5a5" stroke-width="2.4"><path d="M12 24h36l4 7H35l-4 15h-8l3-15H12z" fill="rgba(239,68,68,0.22)"/><line x1="10" y1="54" x2="54" y2="10" stroke="#ef4444" stroke-width="3"/></svg>`,
-        knife: `<svg viewBox="0 0 64 64" fill="none" stroke="#fca5a5" stroke-width="2.4"><path d="M14 46l24-28 10 10-20 18H14z" fill="rgba(239,68,68,0.22)"/><path d="M14 46l-5 5"/><line x1="10" y1="54" x2="54" y2="10" stroke="#ef4444" stroke-width="3"/></svg>`,
-        phone: `<svg viewBox="0 0 64 64" fill="none" stroke="#fde047" stroke-width="2.4"><rect x="20" y="10" width="24" height="44" rx="5" fill="rgba(245,158,11,0.22)"/><line x1="28" y1="48" x2="36" y2="48"/></svg>`,
-        laptop: `<svg viewBox="0 0 64 64" fill="none" stroke="#fde047" stroke-width="2.4"><rect x="14" y="16" width="36" height="24" rx="3" fill="rgba(245,158,11,0.22)"/><path d="M8 44h48l-3 5H11l-3-5z"/></svg>`,
-        tablet: `<svg viewBox="0 0 64 64" fill="none" stroke="#fde047" stroke-width="2.4"><rect x="15" y="12" width="34" height="40" rx="4" fill="rgba(245,158,11,0.22)"/><circle cx="32" cy="47" r="1.8" fill="#fde047"/></svg>`
-      };
-      return svgs[type] || "";
-    }
-
-    function buildBanCard(item) {
-      return `
-        <article class="ban-sample-card ${item.restricted ? "restricted-card" : ""}">
-          <div class="sample-visual">
-            <span class="sample-num-pill">#${item.num}</span>
-            ${renderSampleSvg(item.icon)}
-          </div>
-          <div class="ban-sample-body">
-            <div class="ban-sample-title">${item.title}</div>
-            <div class="ban-sample-note">${item.note}</div>
-          </div>
-        </article>
-      `;
-    }
-
-    document.getElementById("allBanCards").innerHTML = itemsData.map(buildBanCard).join("");
-    document.getElementById("strictBanCards").innerHTML = itemsData.filter(i => !i.restricted).map(buildBanCard).join("");
-    document.getElementById("restrictedBanCards").innerHTML = itemsData.filter(i => i.restricted).map(buildBanCard).join("");
-
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        tabPanels.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    const copyBtn = document.getElementById('copyNumberBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(SUPPORT_PHONE);
-          const original = copyBtn.innerHTML;
-          copyBtn.innerHTML = '<span>✅</span><span>تم النسخ</span>';
-          setTimeout(() => { copyBtn.innerHTML = original; }, 1800);
-        } catch (err) {
-          alert(SUPPORT_PHONE);
-        }
-      });
-    }
-
-    function openLightbox(src, alt) {
-      const lb = document.getElementById('lightbox');
-      const img = document.getElementById('lightboxImg');
-      img.src = src;
-      img.alt = alt;
-      lb.classList.add('open');
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
-
-    document.querySelectorAll('.carton-card').forEach(card => {
-      const stage = card.querySelector('.stage-3d');
-      const box = card.querySelector('.box3d-scene');
-      let rotX = -16;
-      let rotY = -28;
-      let dragging = false;
-      let lastX = 0;
-      let lastY = 0;
-
-      function applyRotation() {
-        box.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
-      }
-
-      stage.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        stage.setPointerCapture(e.pointerId);
-      });
-
-      stage.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        rotY += dx * 0.85;
-        rotX -= dy * 0.85;
-        applyRotation();
-      });
-
-      const stopDrag = () => { dragging = false; };
-      stage.addEventListener('pointerup', stopDrag);
-      stage.addEventListener('pointercancel', stopDrag);
-
-      card.querySelectorAll('.angle-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          rotX = Number(btn.dataset.rx);
-          rotY = Number(btn.dataset.ry);
-          applyRotation();
-        });
-      });
-    });
-  </script>
+document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(PHONE);e.target.textContent='✅ تم النسخ'}catch(_){e.target.textContent=PHONE}};
+function lb(s){document.getElementById('lbi').src=s;document.getElementById('lb').classList.add('on')}
+</script>
 </body>
 </html>
