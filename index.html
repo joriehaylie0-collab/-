@@ -28,11 +28,11 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-height:1.8;padding-bottom:88px}
+body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-height:1.8;padding-bottom:116px}
 h1,h2,h3,.btn{font-family:'Cairo',sans-serif}
 a{color:inherit}
 
-/* Interactive Intro Splash (No moving truck) */
+/* شاشة افتتاحية تفاعلية */
 #splash{
   position:fixed;inset:0;z-index:200;
   background:radial-gradient(circle at 50% 35%, #2352ad 0%, var(--blue-d) 75%);
@@ -70,25 +70,22 @@ a{color:inherit}
   border:2px solid rgba(255,255,255,.35);
   box-shadow:0 12px 28px rgba(0,0,0,.3);
 }
-.intro-card h2{font-size:26px;margin-top:12px;letter-spacing:-.2px}
+.intro-card h2{font-size:26px;margin-top:12px}
 .intro-card p{color:#d6e4ff;font-size:14.5px;margin:4px 0 18px}
 .enter-btn{
   width:100%;justify-content:center;
   background:linear-gradient(135deg, var(--amber), #e08e0b);
   color:#0e1e40;font-weight:800;font-size:15px;padding:12px 20px;
   border-radius:14px;box-shadow:0 10px 24px rgba(245,165,36,.3);
-  transition:transform .15s ease, filter .15s ease;
 }
-.enter-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
 #skip{
   position:absolute;top:16px;left:16px;z-index:5;
   background:rgba(255,255,255,.14);color:#fff;
   border:1px solid rgba(255,255,255,.35);border-radius:999px;
   padding:6px 16px;font:700 13px Cairo;cursor:pointer;
 }
-#skip:hover{background:rgba(255,255,255,.24)}
 
-/* Top Bar */
+/* الشريط العلوي */
 .bar{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(13,34,79,.18)}
 .bar-in{max-width:1020px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
 .bar img{width:36px;height:36px;border-radius:9px;object-fit:cover}
@@ -99,7 +96,7 @@ a{color:inherit}
 
 main{max-width:1020px;margin:auto;padding:20px 16px}
 
-/* Hero */
+/* البطاقة الرئيسية */
 .hero{
   background:linear-gradient(145deg, var(--blue) 0%, var(--blue-d) 100%);
   color:#fff;border-radius:24px;padding:26px 22px;position:relative;overflow:hidden;
@@ -115,11 +112,8 @@ main{max-width:1020px;margin:auto;padding:20px 16px}
   padding:10px 18px;border-radius:12px;transition:.18s;
 }
 .btn.wa{background:var(--wa);color:#fff}
-.btn.wa:hover{filter:brightness(1.06)}
 .btn.call{background:#fff;color:var(--blue)}
-.btn.call:hover{background:var(--sky)}
 .btn.cp{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)}
-.btn.cp:hover{background:rgba(255,255,255,.24)}
 .notice{
   margin-top:18px;background:#fff7e6;color:#5a3b00;
   border-right:5px solid var(--amber);border-radius:14px;
@@ -127,7 +121,7 @@ main{max-width:1020px;margin:auto;padding:20px 16px}
 }
 .notice b{font-family:Cairo}
 
-/* Sections */
+/* الأقسام */
 section{
   margin-top:22px;background:#fff;border:1px solid var(--line);
   border-radius:22px;padding:22px 18px;box-shadow:0 6px 20px rgba(16,34,74,.04);
@@ -135,7 +129,7 @@ section{
 section>h2{font-size:21px;color:var(--blue);border-bottom:2px solid var(--sky);padding-bottom:8px;margin-bottom:4px}
 section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
 .tile{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
   text-decoration:none;background:var(--sky);border:1px solid var(--line);
@@ -146,7 +140,7 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .tile.main{background:var(--blue);color:#fff;border-color:var(--blue)}
 .tile.main small{color:#c9daf9}
 
-/* Featured Box Photo Banner inside Cartons */
+/* صورة الكرتون والمجسمات 3D */
 .box-showcase{
   display:grid;grid-template-columns:minmax(220px,310px) 1fr;gap:16px;align-items:center;
   background:var(--sky);border:1px solid var(--line);border-radius:18px;
@@ -160,7 +154,6 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .box-showcase p{font-size:14px;color:var(--ink)}
 @media(max-width:720px){.box-showcase{grid-template-columns:1fr}.box-showcase img{height:210px}}
 
-/* 3D Cartons (Auto-fitted inside stage) */
 .cartons{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
 .cc{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fcfdff}
 .cc h3{font-size:16px;color:var(--blue)}
@@ -184,7 +177,7 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .views button{
   font:700 12px Cairo;padding:6px;border-radius:9px;
-  border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;transition:.15s;
+  border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;
 }
 .views button:hover{background:var(--blue);color:#fff}
 .pr{background:var(--sky);border-radius:12px;padding:8px 12px;font-size:14px}
@@ -192,7 +185,7 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .pr b{color:var(--blue);font-family:Cairo}
 .pr small{color:var(--muted);font-size:12px}
 
-/* Packaging */
+/* معايير التغليف */
 .pack{display:grid;grid-template-columns:minmax(220px,310px) 1fr;gap:16px;align-items:start}
 .pack img{width:100%;border-radius:14px;border:1px solid var(--line);cursor:zoom-in}
 .steps{counter-reset:s;display:grid;gap:10px;list-style:none}
@@ -204,36 +197,92 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .steps b{display:block;font-family:Cairo;color:var(--blue)}
 @media(max-width:760px){.pack{grid-template-columns:1fr}}
 
-/* Banned & Restricted */
-.ban{background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:14px;padding:11px 13px;display:flex;gap:10px;align-items:flex-start}
-.ban.r{background:var(--warn-bg);border-color:var(--warn-line)}
-.ban .num{
-  flex:none;width:26px;height:26px;border-radius:8px;
-  background:var(--danger);color:#fff;font:800 13px/26px Cairo;text-align:center;
+/* بوستر الممنوعات الرسمي */
+.poster-banner{
+  display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:16px;align-items:center;
+  background:#f8fafc;border:1px solid var(--danger-line);border-radius:18px;
+  padding:14px;margin-bottom:14px;
 }
-.ban.r .num{background:#c27803;color:#fff}
-.ban b{font-family:Cairo;display:block;font-size:14.5px}
-.ban span{font-size:12.8px;color:var(--muted)}
+.poster-banner img{
+  width:100%;max-height:240px;object-fit:contain;border-radius:12px;
+  border:1px solid var(--line);cursor:zoom-in;background:#0f2a63;
+}
+.poster-banner h3{font-size:17px;color:var(--danger);margin-bottom:4px}
+.poster-banner p{font-size:13.8px;color:#334155}
+@media(max-width:720px){.poster-banner{grid-template-columns:1fr}}
+
+/* بطاقات الممنوعات مع نموذج بصري لكل مادة */
+.ban-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:14px}
+.ban{
+  background:var(--danger-bg);border:1px solid var(--danger-line);
+  border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;
+  cursor:pointer;transition:.18s ease;
+}
+.ban:hover{transform:translateY(-2px);border-color:#dc2626;box-shadow:0 10px 20px rgba(185,28,28,.08)}
+.ban.r{background:var(--warn-bg);border-color:var(--warn-line)}
+.ban.r:hover{border-color:#d97706;box-shadow:0 10px 20px rgba(217,119,6,.08)}
+.ban-top{display:flex;align-items:center;gap:12px}
+.ban-visual{
+  flex:none;width:62px;height:62px;border-radius:14px;
+  background:#fff;border:1px solid rgba(185,28,28,.18);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:0 4px 10px rgba(16,34,74,.05);
+}
+.ban.r .ban-visual{border-color:rgba(217,119,6,.28)}
+.ban-badge{
+  position:absolute;top:-6px;right:-6px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--danger);color:#fff;font:800 11.5px/22px Cairo;text-align:center;
+}
+.ban.r .ban-badge{background:#c27803}
+.ban-title-wrap b{font-family:Cairo;display:block;font-size:15px;color:var(--ink);line-height:1.35}
+.ban-status{
+  display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;
+  padding:2px 8px;border-radius:999px;background:rgba(185,28,28,.1);color:var(--danger);
+}
+.ban.r .ban-status{background:rgba(194,120,3,.14);color:#92400e}
+.ban-desc{font-size:13.3px;color:#334155;line-height:1.65}
+.ban-more{font-size:12px;font-weight:700;color:var(--blue);align-self:flex-start}
+
 .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
 .legal{margin-top:14px;background:var(--sky);border-radius:14px;padding:12px 16px;font-size:14px}
 .legal li{margin-right:18px}
 
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+
+/* شريط عائم سفلي أنيق لا يحجب النصوص */
 .dock{
-  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:45;
-  display:flex;gap:8px;background:#fff;border:1px solid var(--line);
-  padding:7px;border-radius:16px;box-shadow:0 10px 28px rgba(15,42,99,.25);
+  position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:45;
+  display:flex;gap:8px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border:1px solid var(--line);padding:6px 8px;border-radius:16px;
+  box-shadow:0 8px 24px rgba(15,42,99,.2);
 }
+.dock .btn{padding:8px 14px;font-size:13px;border-radius:11px}
 .dock .btn.call{background:var(--blue);color:#fff}
-#lb{display:none;position:fixed;inset:0;background:rgba(6,16,40,.92);z-index:250;align-items:center;justify-content:center;padding:16px}
-#lb.on{display:flex}
-#lb img{max-width:96vw;max-height:92vh;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
-@media(prefers-reduced-motion:reduce){#splash,.intro-card,.glow-orb{transition:none}}
+
+/* نافذة التوضيح وتكبير الصور */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:250;
+  background:rgba(6,16,40,.84);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:16px;
+}
+.modal-bg.on{display:flex}
+.modal-bg img{max-width:96vw;max-height:90vh;border-radius:12px}
+.detail-card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  max-width:460px;width:100%;padding:20px;text-align:right;
+  box-shadow:0 22px 50px rgba(6,16,40,.35);
+}
+.detail-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.detail-text{font-size:14.5px;color:#1e293b;line-height:1.85;margin-bottom:16px}
+.detail-btn{
+  width:100%;border:0;border-radius:12px;padding:10px 16px;
+  background:var(--blue);color:#fff;font:700 14px Cairo;cursor:pointer;
+}
 </style>
 </head>
 <body>
 
-<!-- شاشة افتتاحية تفاعلية بدون شاحنة متحركة -->
 <div id="splash" aria-label="شاشة الترحيب">
   <div class="glow-orb" id="glowOrb"></div>
   <button id="skip" type="button">تخطي</button>
@@ -309,9 +358,18 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
   <section id="banned">
     <h2>المواد المحظورة والمقيدة</h2>
-    <p class="sub">الأحمر محظور شحنه قطعاً، والأصفر مقيد بشروط</p>
-    <div class="warn"><b>🚫 تنبيه هام (البنود 8 – 10):</b> يُمنع منعاً باتاً شحن الموبايلات واللابتوبات والآيبادات والأجهزة الإلكترونية والشاشات كطلبات تجارية (بيع وشراء). تُشحن فقط عن طريق <b>الطلبات الشخصية</b> وبشرط أن تكون تحت مسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً.</div>
-    <div class="grid" id="bg"></div>
+    <p class="sub">بوستر الممنوعات الرسمي ونماذج توضيحية لكل خانة — اضغط على أي صورة أو بطاقة لعرضها بوضوح</p>
+
+    <div class="poster-banner">
+      <img src="banned_poster.jpg" alt="المواد المحظور نقلها عبر الوسيط" onclick="lb(this.src)">
+      <div>
+        <h3>المواد المحظور نقلها عبر الوسيط</h3>
+        <p>حرصاً على سلامة الشحنات والالتزام بضوابط النقل، يُمنع إرسال أو استلام المواد المحظورة عبر خدمات شركة الوسيط. انقر على البوستر لتكبيره أو تصفّح النماذج التوضيحية لكل بند بالأسفل.</p>
+      </div>
+    </div>
+
+    <div class="warn"><b>🚫 تنبيه هام (الموبايلات واللابتوبات والآيبادات):</b> يُمنع منعاً باتاً شحنها كطلبات تجارية (بيع وشراء). تُشحن فقط عن طريق <b>الطلبات الشخصية</b> وبشرط أن تكون تحت مسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً.</div>
+    <div class="ban-grid" id="bg"></div>
     <div class="legal"><ul>
       <li><b>التفتيش:</b> يحق للشركة التأكد من محتوى الطرود وفحصها في حال الشك بوجود مواد ممنوعة.</li>
       <li><b>المصادرة والتبليغ:</b> في حال ضبط أي من الممنوعات، سيتم مصادرة الطرد فوراً وتسليمه للجهات الأمنية المختصة مع تزويدهم بكافة بيانات المرسل والمستلم.</li>
@@ -326,33 +384,43 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب</a>
   <a class="btn call" href="tel:07844441486">📞 اتصال</a>
 </div>
-<div id="lb" onclick="this.classList.remove('on')"><img id="lbi" alt="معاينة الصورة"></div>
+
+<div id="lb" class="modal-bg" onclick="this.classList.remove('on')"><img id="lbi" alt="معاينة الصورة"></div>
+
+<div id="banModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="detail-card">
+    <div class="detail-head">
+      <div id="mVisual" class="ban-visual" style="margin:0"></div>
+      <div>
+        <h3 id="mTitle" style="font-size:17px;color:#10224a;"></h3>
+        <span id="mTag" class="ban-status"></span>
+      </div>
+    </div>
+    <p id="mDetail" class="detail-text"></p>
+    <button type="button" class="detail-btn" onclick="document.getElementById('banModal').classList.remove('on')">إغلاق التوضيح</button>
+  </div>
+</div>
 
 <script>
 const PHONE="07844441486";
 
-/* شاشة افتتاحية تفاعلية (تفتح مرة واحدة بالجلسة مع إمكانية التخطي أو الدخول الفوري) */
+/* الشاشة الافتتاحية التفاعلية */
 const sp=document.getElementById('splash');
 const card=document.getElementById('introCard');
 const orb=document.getElementById('glowOrb');
-
 function closeSplash(){
   if(!sp || sp.classList.contains('out')) return;
   sp.classList.add('out');
   setTimeout(()=>{ if(sp && sp.parentNode) sp.remove(); }, 600);
 }
-
 let seen=false;
-try{ seen=sessionStorage.getItem('wsp_v2'); }catch(e){}
-if(seen && sp){
-  sp.remove();
-}else if(sp){
-  try{ sessionStorage.setItem('wsp_v2','1'); }catch(e){}
+try{ seen=sessionStorage.getItem('wsp_v4'); }catch(e){}
+if(seen && sp){ sp.remove(); }
+else if(sp){
+  try{ sessionStorage.setItem('wsp_v4','1'); }catch(e){}
   document.getElementById('skip').onclick=closeSplash;
   document.getElementById('enterSite').onclick=closeSplash;
-
-  const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(!reduceMotion){
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     sp.addEventListener('pointermove', e=>{
       const r=sp.getBoundingClientRect();
       const x=((e.clientX-r.left)/r.width)*100;
@@ -371,7 +439,7 @@ if(seen && sp){
   }
 }
 
-/* الروابط الرسمية للتطبيق واللوحة وشروحات إنستغرام */
+/* الروابط */
 const links=[
   ["تحميل التطبيق — iPhone","App Store","https://apps.apple.com/app/id1602682005",1],
   ["تحميل التطبيق — Android","Google Play","https://play.google.com/store/apps/details?id=com.alwasetmerchant1",1],
@@ -389,7 +457,7 @@ document.getElementById('links').innerHTML=links.map(l=>`
     <span>${l[0]}<small>${l[1]}</small></span><span>←</span>
   </a>`).join('');
 
-/* الكراتين: الأبعاد بالسنتيمتر مع مقياس تكيّفي يبقى دائماً داخل الإطار */
+/* الكراتين 3D */
 const cartons=[
   {n:"Mini",d:"17 × 16 × 9 سم",s:[17,16,9],p:[]},
   {n:"صغير جداً",d:"12 × 23 × 23 سم",s:[12,23,23],p:[]},
@@ -400,21 +468,12 @@ const cartons=[
   {n:"كبير جداً",d:"50 × 80 سم",s:[50,50,80],p:[["الموصل","9,000"],["بغداد / المحافظات","15,000"]]},
   {n:"قياسات أخرى",d:"أكبر من القياسات المذكورة",s:[90,55,50],p:[["السعر","يحدد من بغداد"]]}
 ];
-
 function getFittedDims(rawDims){
-  // نحسب القطر ثلاثي الأبعاد لضمان عدم خروج أي وجه عن صندوق العرض 195px
   const [a,b,c]=[...rawDims].sort((x,y)=>y-x);
-  const w=a, d=b, h=c;
-  const diag=Math.hypot(w,h,d);
-  const targetMaxDiag=138; // بكسل داخل إطار 195px
-  const scale=targetMaxDiag/diag;
-  return [
-    Math.max(24, Math.round(w*scale)),
-    Math.max(18, Math.round(h*scale)),
-    Math.max(20, Math.round(d*scale))
-  ];
+  const diag=Math.hypot(a,c,b);
+  const scale=138/diag;
+  return [Math.max(24,Math.round(a*scale)), Math.max(18,Math.round(c*scale)), Math.max(20,Math.round(b*scale))];
 }
-
 function buildBox(c){
   const [W,H,D]=getFittedDims(c.s);
   const faces=[
@@ -432,11 +491,9 @@ function buildBox(c){
     return `<div class="face" style="width:${f[1]}px;height:${f[2]}px;margin:${-f[2]/2}px 0 0 ${-f[1]/2}px;transform:${f[3]};background:${f[4]}">${inner}</div>`;
   }).join('');
 }
-
 document.getElementById('cg').innerHTML=cartons.map(c=>`
 <article class="cc">
-  <h3>${c.n}</h3>
-  <div class="d">${c.d}</div>
+  <h3>${c.n}</h3><div class="d">${c.d}</div>
   <div class="stage"><div class="scene">${buildBox(c)}</div><span class="hint">اسحب للتدوير</span></div>
   <div class="views">
     <button type="button" data-x="-18" data-y="-30">أمامي</button>
@@ -457,55 +514,88 @@ document.querySelectorAll('.cc').forEach(card=>{
   let rx=-18, ry=-30, drag=false, lx=0, ly=0, auto=true;
   const ap=()=>sc.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
   ap();
-  st.addEventListener('pointerdown',e=>{
-    drag=true; auto=false; lx=e.clientX; ly=e.clientY; st.setPointerCapture(e.pointerId);
-  });
-  st.addEventListener('pointermove',e=>{
-    if(!drag) return;
-    ry+=(e.clientX-lx)*.8;
-    rx=Math.max(-90,Math.min(90,rx-(e.clientY-ly)*.8));
-    lx=e.clientX; ly=e.clientY; ap();
-  });
+  st.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*.8;rx=Math.max(-90,Math.min(90,rx-(e.clientY-ly)*.8));lx=e.clientX;ly=e.clientY;ap()});
   ['pointerup','pointercancel'].forEach(t=>st.addEventListener(t,()=>drag=false));
-  card.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{
-    auto=false; rx=+b.dataset.x; ry=+b.dataset.y; ap();
-  });
-  (function tick(){ if(auto && !reduce){ ry+=.25; ap(); } requestAnimationFrame(tick); })();
+  card.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{auto=false;rx=+b.dataset.x;ry=+b.dataset.y;ap()});
+  (function tick(){if(auto && !reduce){ry+=.25;ap()}requestAnimationFrame(tick)})();
 });
 
-/* الممنوعات والمقيدات */
-const items=[
-  ["1","الدرون (الطائرات المسيّرة)","محظور نقلها بكافة أنواعها"],
-  ["2","الأجهزة الطبية بأنواعها","محظورة لعدم توفر بيئة خزن أو تراخيص"],
-  ["3","الكاميرات السرية وأجهزة التصوير السري","محظورة بكافة أشكالها"],
-  ["4","سماعات الغش وأجهزة الغش في الامتحانات","محظورة قطعاً"],
-  ["5","الشغلات +18 والألعاب والمنتجات الجنسية","محظورة ومخالفة للآداب العامة"],
-  ["6","أجهزة على شكل أسلحة والأسلحة والذخائر","محظورة وتشمل أجهزة كشف المعادن"],
-  ["7","سكاكين وأشياء حادة","محظورة حفاظاً على سلامة المندوبين"],
-  ["8","موبايلات","طلبات شخصية فقط وبمسؤولية المرسل",1],
-  ["9","لابتوبات","طلبات شخصية فقط وبمسؤولية المرسل",1],
-  ["10","آيبادات","طلبات شخصية فقط وبمسؤولية المرسل",1],
-  ["11","النقود والعملات المزورة","محظور نقلها أو استلامها"],
-  ["12","الألعاب والمواد النارية","محظورة لخطورتها"],
-  ["13","أدوات السحر والشعوذة","محظورة قطعاً"],
-  ["14","شرائح الاتصال (SIM CARDS)","محظورة ضمن الشحن"],
-  ["15","الآثار والمقتنيات الأثرية","محظورة بموجب القوانين"],
-  ["16","مواد التهديد أو الابتزاز","محظورة ويعرّض صاحبها للمساءلة"],
-  ["17","المواد المخدرة والممنوعة","محظورة وتسلم للجهات المختصة"],
-  ["18","الفيب والسجائر الإلكترونية والمعسّل","محظورة ضمن ضوابط النقل"],
-  ["19","المواد منتهية الصلاحية","محظورة حفاظاً على السلامة"]
+/* نماذج رسومية SVG لكل مادة محظورة أو مقيدة */
+const art = {
+  drone: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="15" y="16" width="10" height="8" rx="2" fill="#1a4089"/><line x1="15" y1="16" x2="8" y2="10" stroke="#334155" stroke-width="2"/><line x1="25" y1="16" x2="32" y2="10" stroke="#334155" stroke-width="2"/><line x1="15" y1="24" x2="8" y2="30" stroke="#334155" stroke-width="2"/><line x1="25" y1="24" x2="32" y2="30" stroke="#334155" stroke-width="2"/><ellipse cx="8" cy="10" rx="5" ry="2" stroke="#b91c1c" stroke-width="1.6"/><ellipse cx="32" cy="10" rx="5" ry="2" stroke="#b91c1c" stroke-width="1.6"/><ellipse cx="8" cy="30" rx="5" ry="2" stroke="#b91c1c" stroke-width="1.6"/><ellipse cx="32" cy="30" rx="5" ry="2" stroke="#b91c1c" stroke-width="1.6"/><circle cx="20" cy="21" r="2" fill="#f5a524"/></svg>`,
+  medical: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="7" y="9" width="14" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><path d="M14 15V25M9 20H19" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round"/><rect x="25" y="14" width="9" height="15" rx="4.5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/><line x1="25" y1="21.5" x2="34" y2="21.5" stroke="#b91c1c" stroke-width="1.6"/></svg>`,
+  camera: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="7" y="12" width="26" height="17" rx="4" fill="#1e293b"/><circle cx="20" cy="20.5" r="5.5" fill="#0f172a" stroke="#f5a524" stroke-width="2"/><circle cx="20" cy="20.5" r="2" fill="#ef4444"/><rect x="26" y="9" width="5" height="3" rx="1" fill="#64748b"/></svg>`,
+  earpiece: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="8" ry="11" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><circle cx="20" cy="20" r="3.5" fill="#b91c1c"/><path d="M13 13L27 27" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/></svg>`,
+  adult: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.2"/><text x="20" y="24" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="800" font-family="Cairo">+18</text></svg>`,
+  weapon: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M7 15H31L33 19H25L23 27H17L19 19H7V15Z" fill="#334155" stroke="#0f172a" stroke-width="1.5"/><circle cx="28" cy="17" r="1.5" fill="#f5a524"/></svg>`,
+  knife: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M9 29L25 10L31 15L15 29H9Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/><path d="M9 29L6 32L9 34L12 31" fill="#b91c1c"/></svg>`,
+  phone: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="12" y="6" width="16" height="28" rx="3" fill="#1e293b" stroke="#d97706" stroke-width="2"/><rect x="14.5" y="9.5" width="11" height="19" rx="1" fill="#38bdf8"/><circle cx="20" cy="31.2" r="1.3" fill="#fff"/></svg>`,
+  laptop: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="9" y="9" width="22" height="15" rx="2" fill="#1e293b" stroke="#d97706" stroke-width="1.8"/><rect x="11" y="11" width="18" height="11" fill="#60a5fa"/><path d="M5 26H35L33 29H7L5 26Z" fill="#475569"/></svg>`,
+  tablet: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="8" y="9" width="24" height="22" rx="3" fill="#1e293b" stroke="#d97706" stroke-width="2"/><rect x="10.5" y="11" width="18" height="18" fill="#93c5fd"/><circle cx="30" cy="20" r="1.2" fill="#fff"/></svg>`,
+  cash: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="6" y="12" width="28" height="16" rx="2.5" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/><circle cx="20" cy="20" r="4" stroke="#15803d" stroke-width="1.8"/><line x1="8" y1="10" x2="32" y2="30" stroke="#b91c1c" stroke-width="2"/></svg>`,
+  fireworks: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M11 29L24 16" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/><path d="M24 16L21 11M24 16L29 13M24 16L29 19" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>`,
+  magic: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="10" stroke="#7c3aed" stroke-width="1.8"/><path d="M20 12L22.5 18L29 18L23.8 22L25.8 28L20 24.3L14.2 28L16.2 22L11 18L17.5 18L20 12Z" fill="#f5a524"/></svg>`,
+  sim: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M11 7H24L29 12V33H11V7Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/><rect x="15" y="18" width="10" height="9" rx="1.5" stroke="#b45309" stroke-width="1.5"/></svg>`,
+  antiquity: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M15 9H25L23 14C27 16 28 21 26 26L24 31H16L14 26C12 21 13 16 17 14L15 9Z" fill="#fde68a" stroke="#92400e" stroke-width="1.7"/></svg>`,
+  threat: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M20 8L33 30H7L20 8Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><line x1="20" y1="15" x2="20" y2="23" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="26.5" r="1.4" fill="#b91c1c"/></svg>`,
+  drugs: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><line x1="12" y1="12" x2="28" y2="28" stroke="#b91c1c" stroke-width="2.4"/></svg>`,
+  vape: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="16" y="16" width="8" height="17" rx="2" fill="#475569"/><path d="M18 13C18 10 21 10 21 7" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>`,
+  expired: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="8" y="10" width="24" height="22" rx="3" fill="#fff" stroke="#b91c1c" stroke-width="1.8"/><line x1="8" y1="16" x2="32" y2="16" stroke="#b91c1c" stroke-width="2"/><text x="20" y="27" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="800" font-family="Cairo">منتهي</text></svg>`
+};
+
+const detailedItems=[
+  {n:"1",icon:art.drone,title:"الدرون (الطائرات المسيّرة)",short:"محظور نقلها بكافة أنواعها",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن أو تداول جميع أنواع الطائرات المسيّرة (الدرون) وملحقاتها وقطعها المرتبطة بها التزاماً بضوابط النقل والقوانين المعتمدة."},
+  {n:"2",icon:art.medical,title:"الأجهزة الطبية والمواد الطبية",short:"محظورة لعدم توفر بيئة خزن أو تراخيص",tag:"محظور لعدم توفر بيئة خزن أو تراخيص",r:0,detail:"تشمل الأجهزة الطبية بأنواعها والمواد والمستلزمات الطبية والأدوية والحبوب والكبسولات؛ لعدم توفر بيئة خزن طبية متخصصة أو التراخيص الرسمية المطلوبة لنقلها[span_0](start_span)[span_0](end_span)."},
+  {n:"3",icon:art.camera,title:"الكاميرات السرية وأجهزة التصوير السري",short:"محظورة بكافة أشكالها",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن الكاميرات المخفية، كاميرات المراقبة السرية، وأجهزة التصوير المموهة بأي شكل من الأشكال[span_1](start_span)[span_1](end_span)."},
+  {n:"4",icon:art.earpiece,title:"سماعات الغش وأجهزة الغش في الامتحانات",short:"محظورة قطعاً",tag:"محظورة قطعاً",r:0,detail:"تشمل السماعات اللاسلكية الدقيقة، الميكروفونات الخفية، وأي أجهزة أو أدوات مخصصة للغش في الامتحانات، ويُمنع تداولها نهائياً[span_2](start_span)[span_2](end_span)."},
+  {n:"5",icon:art.adult,title:"الشغلات +18 والألعاب والمنتجات الجنسية",short:"محظورة ومخالفة للآداب العامة",tag:"محظور ومخالف للآداب العامة",r:0,detail:"يُمنع منعاً باتاً نقل أو شحن أي منتجات أو ألعاب أو مواد مصنفة (+18) أو مخالفة للآداب العامة[span_3](start_span)[span_3](end_span)."},
+  {n:"6",icon:art.weapon,title:"أجهزة على شكل أسلحة والأسلحة والذخائر",short:"محظورة وتشمل أجهزة كشف المعادن",tag:"محظور قطعاً",r:0,detail:"تشمل الأسلحة والذخائر ومستلزماتها، والأجهزة أو الألعاب المصممة على شكل أسلحة، وكذلك أجهزة كشف المعادن[span_4](start_span)[span_4](end_span)."},
+  {n:"7",icon:art.knife,title:"سكاكين وأشياء حادة",short:"محظورة حفاظاً على سلامة المندوبين",tag:"محظور حفاظاً على السلامة",r:0,detail:"يُمنع شحن السكاكين والأدوات أو المواد الحادة التي قد تسبب إصابات أو خطراً أثناء الفرز أو النقل أو التسليم[span_5](start_span)[span_5](end_span)."},
+  {n:"8",icon:art.phone,title:"موبايلات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع الهواتف الذكية كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً."},
+  {n:"9",icon:art.laptop,title:"لابتوبات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع اللابتوبات كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً."},
+  {n:"10",icon:art.tablet,title:"آيبادات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع الآيبادات والأجهزة اللوحية كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة مع إبلاغ الإدارة مسبقاً."},
+  {n:"11",icon:art.cash,title:"النقود والعملات المزورة",short:"محظور نقلها أو استلامها",tag:"محظور قطعاً",r:0,detail:"يُمنع منعاً باتاً نقل أو تداول النقود والعملات المزورة أو المشتبه بتزويرها[span_6](start_span)[span_6](end_span)."},
+  {n:"12",icon:art.fireworks,title:"الألعاب والمواد النارية",short:"محظورة لخطورتها",tag:"محظور لخطورتها",r:0,detail:"تشمل الألعاب النارية والمفرقعات والمواد القابلة للاشتعال أو الانفجار نظراً لخطورتها العالية على الشحنات والمركبات[span_7](start_span)[span_7](end_span)."},
+  {n:"13",icon:art.magic,title:"أدوات السحر والشعوذة",short:"محظورة قطعاً",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن أو تداول أي مواد أو أدوات أو طقوس تتعلق بالسحر والشعوذة[span_8](start_span)[span_8](end_span)."},
+  {n:"14",icon:art.sim,title:"شرائح الاتصال (SIM CARDS)",short:"محظورة ضمن الشحن",tag:"محظور ضمن الشحن",r:0,detail:"يُمنع شحن شرائح الاتصال (SIM Cards) ضمن الطرود المعتادة وفق ضوابط النقل[span_9](start_span)[span_9](end_span)."},
+  {n:"15",icon:art.antiquity,title:"الآثار والمقتنيات الأثرية",short:"محظورة بموجب القوانين",tag:"محظور قانونياً",r:0,detail:"يُمنع نقل أو شحن القطع الأثرية والمقتنيات التراثية المحمية بالقانون[span_10](start_span)[span_10](end_span)."},
+  {n:"16",icon:art.threat,title:"مواد التهديد أو الابتزاز",short:"محظورة ويعرّض صاحبها للمساءلة",tag:"محظور ويعرّض للمساءلة",r:0,detail:"يُمنع إرسال أو نقل أي مواد أو رسائل أو وسائط تتضمن تهديداً أو ابتزازاً، ويعرّض ذلك صاحبها للمساءلة القانونية المباشرة[span_11](start_span)[span_11](end_span)."},
+  {n:"17",icon:art.drugs,title:"المواد المخدرة والممنوعة",short:"محظورة وتسلم للجهات المختصة",tag:"محظور وتسلم للجهات المختصة",r:0,detail:"يُمنع منعاً باتاً نقل أي مواد مخدرة أو مؤثرات عقلية أو ممنوعات، وفي حال ضبطها يتم تسليمها فوراً للجهات المختصة[span_12](start_span)[span_12](end_span)."},
+  {n:"18",icon:art.vape,title:"الفيب والسجائر الإلكترونية والمعسّل",short:"محظورة ضمن ضوابط النقل",tag:"محظور ضمن ضوابط النقل",r:0,detail:"تشمل أجهزة الفيب والسجائر الإلكترونية والسوائل الخاصة بها، والمعسّل ومنتجات التبغ ضمن قائمة المواد المحظور نقلها[span_13](start_span)[span_13](end_span)."},
+  {n:"19",icon:art.expired,title:"المواد منتهية الصلاحية",short:"محظورة حفاظاً على السلامة",tag:"محظور حفاظاً على السلامة",r:0,detail:"يُمنع شحن أي منتجات غذائية أو تجميلية أو استهلاكية منتهية الصلاحية حفاظاً على سلامة المستلم[span_14](start_span)[span_14](end_span)."}
 ];
-document.getElementById('bg').innerHTML=items.map(i=>`
-  <div class="ban ${i[3]?'r':''}">
-    <span class="num">${i[0]}</span>
-    <div><b>${i[1]}</b><span>${i[2]}</span></div>
+
+document.getElementById('bg').innerHTML=detailedItems.map((it,idx)=>`
+  <div class="ban ${it.r?'r':''}" onclick="openBanModal(${idx})" role="button" tabindex="0">
+    <div class="ban-top">
+      <div class="ban-visual">${it.icon}<span class="ban-badge">${it.n}</span></div>
+      <div class="ban-title-wrap">
+        <b>${it.title}</b>
+        <span class="ban-status">${it.tag}</span>
+      </div>
+    </div>
+    <p class="ban-desc">${it.short} — ${it.detail}</p>
+    <span class="ban-more">عرض التفاصيل كاملة ←</span>
   </div>`).join('');
 
+function openBanModal(idx){
+  const it=detailedItems[idx];
+  if(!it) return;
+  document.getElementById('mVisual').innerHTML=`${it.icon}<span class="ban-badge">${it.n}</span>`;
+  document.getElementById('mTitle').textContent=it.title;
+  const tag=document.getElementById('mTag');
+  tag.textContent=it.tag;
+  tag.className='ban-status'+(it.r?' r':'');
+  document.getElementById('mDetail').textContent=it.detail;
+  document.getElementById('banModal').classList.add('on');
+}
+
 document.getElementById('cp').onclick=async e=>{
-  try{ await navigator.clipboard.writeText(PHONE); e.target.textContent='✅ تم النسخ'; }
-  catch(_){ e.target.textContent=PHONE; }
+  try{await navigator.clipboard.writeText(PHONE);e.target.textContent='✅ تم النسخ'}
+  catch(_){e.target.textContent=PHONE}
 };
-function lb(s){ document.getElementById('lbi').src=s; document.getElementById('lb').classList.add('on'); }
+function lb(s){document.getElementById('lbi').src=s;document.getElementById('lb').classList.add('on')}
 </script>
 </body>
 </html>
