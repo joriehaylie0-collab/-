@@ -10,151 +10,312 @@
 <meta property="og:image" content="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1a4089;--blue-d:#0f2a63;--ink:#10224a;--sky:#eaf0fb;--line:#d5def0;--amber:#f5a524;--kraft:#c9a06c;--wa:#16a34a;--muted:#55678c}
+:root{
+  --blue:#1a4089;
+  --blue-d:#0d224f;
+  --ink:#10224a;
+  --sky:#eaf0fb;
+  --line:#d5def0;
+  --amber:#f5a524;
+  --amber-l:#ffd078;
+  --wa:#16a34a;
+  --muted:#55678c;
+  --danger:#b91c1c;
+  --danger-bg:#fff4f2;
+  --danger-line:#f4c7c0;
+  --warn-bg:#fff9ea;
+  --warn-line:#f1d9a0;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-height:1.8;padding-bottom:84px}
+body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-height:1.8;padding-bottom:88px}
 h1,h2,h3,.btn{font-family:'Cairo',sans-serif}
 a{color:inherit}
-/* splash */
-#splash{position:fixed;inset:0;z-index:200;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s}
-#splash.out{opacity:0;pointer-events:none}
-.road{position:absolute;left:0;right:0;bottom:22%;height:6px;background:rgba(255,255,255,.35);border-radius:3px}
-.truck{position:absolute;bottom:calc(22% + 3px);width:min(62vw,340px);left:0;transform:translateX(110vw);animation:drive 2.6s cubic-bezier(.3,.1,.5,1) .2s forwards}
-@keyframes drive{from{transform:translateX(105vw)}to{transform:translateX(-120%)}}
-.brand{text-align:center;color:#fff;opacity:0;animation:fade .8s 2.3s forwards;margin-bottom:12vh}
-.brand img{width:120px;border-radius:24px}
-.brand h2{font-size:28px;margin-top:10px}
-.brand p{color:#cfdcf7;font-weight:500}
-@keyframes fade{to{opacity:1}}
-#skip{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 16px;font:700 13px Cairo;cursor:pointer}
-/* top */
-.bar{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff}
-.bar-in{max-width:1000px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:14px}
-.bar img{width:36px;height:36px;border-radius:9px}
+
+/* Interactive Intro Splash (No moving truck) */
+#splash{
+  position:fixed;inset:0;z-index:200;
+  background:radial-gradient(circle at 50% 35%, #2352ad 0%, var(--blue-d) 75%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;overflow:hidden;
+  transition:opacity .55s ease, transform .55s ease;
+}
+#splash.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.glow-orb{
+  position:absolute;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle, rgba(245,165,36,.22), transparent 70%);
+  pointer-events:none;transform:translate(-50%,-50%);left:50%;top:45%;
+  transition:left .12s ease-out, top .12s ease-out;
+}
+.intro-card{
+  position:relative;z-index:2;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,216,138,.35);
+  border-radius:28px;
+  padding:28px 24px;
+  max-width:440px;width:100%;
+  text-align:center;color:#fff;
+  box-shadow:0 24px 60px rgba(5,15,40,.45);
+  transform-style:preserve-3d;
+  transition:transform .16s ease-out;
+}
+.intro-badge{
+  display:inline-block;background:rgba(245,165,36,.18);color:var(--amber-l);
+  border:1px solid rgba(245,165,36,.45);border-radius:999px;
+  padding:3px 14px;font:700 12.5px Cairo;margin-bottom:14px;
+}
+.intro-card img{
+  width:104px;height:104px;object-fit:cover;border-radius:22px;
+  border:2px solid rgba(255,255,255,.35);
+  box-shadow:0 12px 28px rgba(0,0,0,.3);
+}
+.intro-card h2{font-size:26px;margin-top:12px;letter-spacing:-.2px}
+.intro-card p{color:#d6e4ff;font-size:14.5px;margin:4px 0 18px}
+.enter-btn{
+  width:100%;justify-content:center;
+  background:linear-gradient(135deg, var(--amber), #e08e0b);
+  color:#0e1e40;font-weight:800;font-size:15px;padding:12px 20px;
+  border-radius:14px;box-shadow:0 10px 24px rgba(245,165,36,.3);
+  transition:transform .15s ease, filter .15s ease;
+}
+.enter-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+#skip{
+  position:absolute;top:16px;left:16px;z-index:5;
+  background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:6px 16px;font:700 13px Cairo;cursor:pointer;
+}
+#skip:hover{background:rgba(255,255,255,.24)}
+
+/* Top Bar */
+.bar{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(13,34,79,.18)}
+.bar-in{max-width:1020px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.bar img{width:36px;height:36px;border-radius:9px;object-fit:cover}
 .bar b{font:800 15px Cairo;white-space:nowrap}
 .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:auto}
-.nav a{text-decoration:none;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.nav a{text-decoration:none;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.13);white-space:nowrap;transition:.2s}
 .nav a:hover{background:var(--amber);color:var(--ink)}
-main{max-width:1000px;margin:auto;padding:20px 16px}
-.hero{background:linear-gradient(150deg,var(--blue),var(--blue-d));color:#fff;border-radius:24px;padding:26px 22px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(22px,5vw,32px);line-height:1.4}
-.hero .tag{color:var(--amber);font:700 15px Cairo;margin:2px 0 10px}
-.hero p{color:#d6e2fa;max-width:640px}
-.hero .truck-s{position:absolute;left:-10px;bottom:-8px;width:min(34vw,230px);opacity:.95}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;position:relative}
-.btn{display:inline-flex;gap:6px;align-items:center;text-decoration:none;border:0;cursor:pointer;font-weight:700;font-size:14px;padding:10px 18px;border-radius:12px}
-.btn.wa{background:var(--wa);color:#fff}.btn.call{background:#fff;color:var(--blue)}.btn.cp{background:rgba(255,255,255,.14);color:#fff}
-.notice{margin-top:18px;background:#fff7e6;color:#5a3b00;border-right:5px solid var(--amber);border-radius:14px;padding:12px 16px;font-weight:500;font-size:14.5px;position:relative}
+
+main{max-width:1020px;margin:auto;padding:20px 16px}
+
+/* Hero */
+.hero{
+  background:linear-gradient(145deg, var(--blue) 0%, var(--blue-d) 100%);
+  color:#fff;border-radius:24px;padding:26px 22px;position:relative;overflow:hidden;
+  box-shadow:0 14px 34px rgba(15,42,99,.16);
+}
+.hero h1{font-size:clamp(22px,5vw,32px);line-height:1.38}
+.hero .tag{color:var(--amber);font:700 15px Cairo;margin:4px 0 10px}
+.hero p{color:#d6e2fa;max-width:720px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{
+  display:inline-flex;gap:6px;align-items:center;justify-content:center;
+  text-decoration:none;border:0;cursor:pointer;font-weight:700;font-size:14px;
+  padding:10px 18px;border-radius:12px;transition:.18s;
+}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.wa:hover{filter:brightness(1.06)}
+.btn.call{background:#fff;color:var(--blue)}
+.btn.call:hover{background:var(--sky)}
+.btn.cp{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.cp:hover{background:rgba(255,255,255,.24)}
+.notice{
+  margin-top:18px;background:#fff7e6;color:#5a3b00;
+  border-right:5px solid var(--amber);border-radius:14px;
+  padding:12px 16px;font-weight:500;font-size:14.5px;
+}
 .notice b{font-family:Cairo}
-section{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+
+/* Sections */
+section{
+  margin-top:22px;background:#fff;border:1px solid var(--line);
+  border-radius:22px;padding:22px 18px;box-shadow:0 6px 20px rgba(16,34,74,.04);
+}
 section>h2{font-size:21px;color:var(--blue);border-bottom:2px solid var(--sky);padding-bottom:8px;margin-bottom:4px}
 section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;background:var(--sky);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14.5px;transition:.2s}
+.tile{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  text-decoration:none;background:var(--sky);border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;font-weight:700;font-size:14.5px;transition:.2s;
+}
 .tile:hover{border-color:var(--blue);transform:translateY(-2px)}
 .tile small{display:block;color:var(--muted);font-weight:400;font-size:12px}
-.tile.main{background:var(--blue);color:#fff}.tile.main small{color:#bcd0f5}
-/* cartons */
-.cartons{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-.cc{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.cc h3{font-size:16px;color:var(--blue)}.cc .d{font-size:13px;color:var(--muted);margin-top:-8px}
-.stage{height:210px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#fff,#dfe7f6);perspective:800px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;position:relative;overflow:hidden}
+.tile.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tile.main small{color:#c9daf9}
+
+/* Featured Box Photo Banner inside Cartons */
+.box-showcase{
+  display:grid;grid-template-columns:minmax(220px,310px) 1fr;gap:16px;align-items:center;
+  background:var(--sky);border:1px solid var(--line);border-radius:18px;
+  padding:14px;margin-bottom:18px;
+}
+.box-showcase img{
+  width:100%;height:190px;object-fit:cover;border-radius:12px;
+  border:1px solid var(--line);cursor:zoom-in;background:#fff;
+}
+.box-showcase h3{font-size:17px;color:var(--blue);margin-bottom:4px}
+.box-showcase p{font-size:14px;color:var(--ink)}
+@media(max-width:720px){.box-showcase{grid-template-columns:1fr}.box-showcase img{height:210px}}
+
+/* 3D Cartons (Auto-fitted inside stage) */
+.cartons{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
+.cc{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fcfdff}
+.cc h3{font-size:16px;color:var(--blue)}
+.cc .d{font-size:13px;color:var(--muted);margin-top:-8px}
+.stage{
+  height:195px;border-radius:14px;
+  background:radial-gradient(circle at 50% 35%,#ffffff,#dfe7f6);
+  perspective:850px;display:flex;align-items:center;justify-content:center;
+  touch-action:none;cursor:grab;position:relative;overflow:hidden;
+  border:1px solid #e2e9f7;
+}
+.stage:active{cursor:grabbing}
 .scene{position:relative;width:0;height:0;transform-style:preserve-3d}
-.face{position:absolute;left:50%;top:50%;backface-visibility:hidden;border:1px solid rgba(90,60,20,.45);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.face{
+  position:absolute;left:50%;top:50%;backface-visibility:hidden;
+  border:1px solid rgba(90,60,20,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
 .face img{width:34%;border-radius:6px;opacity:.95}
 .tape{position:absolute;background:rgba(255,255,255,.45)}
-.hint{position:absolute;bottom:6px;font-size:11px;color:var(--muted);font-weight:700}
+.hint{position:absolute;bottom:6px;font-size:11px;color:var(--muted);font-weight:700;pointer-events:none}
 .views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.views button{font:700 12px Cairo;padding:6px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer}
+.views button{
+  font:700 12px Cairo;padding:6px;border-radius:9px;
+  border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;transition:.15s;
+}
 .views button:hover{background:var(--blue);color:#fff}
 .pr{background:var(--sky);border-radius:12px;padding:8px 12px;font-size:14px}
-.pr div{display:flex;justify-content:space-between}.pr b{color:var(--blue);font-family:Cairo}
-/* packaging */
-.pack{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:16px;align-items:start}
+.pr div{display:flex;justify-content:space-between;gap:8px}
+.pr b{color:var(--blue);font-family:Cairo}
+.pr small{color:var(--muted);font-size:12px}
+
+/* Packaging */
+.pack{display:grid;grid-template-columns:minmax(220px,310px) 1fr;gap:16px;align-items:start}
 .pack img{width:100%;border-radius:14px;border:1px solid var(--line);cursor:zoom-in}
 .steps{counter-reset:s;display:grid;gap:10px;list-style:none}
 .steps li{counter-increment:s;display:flex;gap:12px;background:var(--sky);border-radius:14px;padding:10px 14px;font-size:14.5px}
-.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:800 14px/28px Cairo;text-align:center}
+.steps li:before{
+  content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--blue);color:#fff;font:800 14px/28px Cairo;text-align:center;
+}
 .steps b{display:block;font-family:Cairo;color:var(--blue)}
 @media(max-width:760px){.pack{grid-template-columns:1fr}}
-/* banned */
-.ban{background:#fff4f2;border:1px solid #f4c7c0;border-radius:14px;padding:12px 14px;display:flex;gap:10px}
-.ban.r{background:#fff9ea;border-color:#f1d9a0}
-.ban i{font-style:normal;font-size:26px}.ban b{font-family:Cairo;display:block}.ban span{font-size:13px;color:var(--muted)}
-.warn{background:#fff9ea;border:1px solid #f1d9a0;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
+
+/* Banned & Restricted */
+.ban{background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:14px;padding:11px 13px;display:flex;gap:10px;align-items:flex-start}
+.ban.r{background:var(--warn-bg);border-color:var(--warn-line)}
+.ban .num{
+  flex:none;width:26px;height:26px;border-radius:8px;
+  background:var(--danger);color:#fff;font:800 13px/26px Cairo;text-align:center;
+}
+.ban.r .num{background:#c27803;color:#fff}
+.ban b{font-family:Cairo;display:block;font-size:14.5px}
+.ban span{font-size:12.8px;color:var(--muted)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
 .legal{margin-top:14px;background:var(--sky);border-radius:14px;padding:12px 16px;font-size:14px}
 .legal li{margin-right:18px}
+
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
-.dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:45;display:flex;gap:8px;background:#fff;border:1px solid var(--line);padding:7px;border-radius:16px;box-shadow:0 10px 28px rgba(15,42,99,.25)}
+.dock{
+  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:45;
+  display:flex;gap:8px;background:#fff;border:1px solid var(--line);
+  padding:7px;border-radius:16px;box-shadow:0 10px 28px rgba(15,42,99,.25);
+}
 .dock .btn.call{background:var(--blue);color:#fff}
-#lb{display:none;position:fixed;inset:0;background:rgba(6,16,40,.92);z-index:150;align-items:center;justify-content:center;padding:16px}
-#lb.on{display:flex}#lb img{max-width:96vw;max-height:92vh;border-radius:10px}
-@media(prefers-reduced-motion:reduce){.truck{animation-duration:.01s}.brand{animation-delay:0s}}
+#lb{display:none;position:fixed;inset:0;background:rgba(6,16,40,.92);z-index:250;align-items:center;justify-content:center;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:92vh;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+@media(prefers-reduced-motion:reduce){#splash,.intro-card,.glow-orb{transition:none}}
 </style>
 </head>
 <body>
 
-<div id="splash">
+<!-- شاشة افتتاحية تفاعلية بدون شاحنة متحركة -->
+<div id="splash" aria-label="شاشة الترحيب">
+  <div class="glow-orb" id="glowOrb"></div>
   <button id="skip" type="button">تخطي</button>
-  <div class="brand"><img src="logo.jpg" alt="شعار الوسيط"><h2>شركة الوسيط</h2><p>الوسيط يختصر المسافات</p></div>
-  <div class="road"></div>
-  <img class="truck" src="truck.png" alt="">
+  <div class="intro-card" id="introCard">
+    <div class="intro-badge">مكتب نينوى • بوابة التاجر</div>
+    <img src="logo.jpg" alt="شعار شركة الوسيط">
+    <h2>شركة الوسيط للنقل العام</h2>
+    <p>الوسيط يختصر المسافات — دليلك السريع للشحن والتغليف والمتابعة</p>
+    <button class="btn enter-btn" id="enterSite" type="button">الدخول إلى دليل التاجر ←</button>
+  </div>
 </div>
 
 <header class="bar"><div class="bar-in">
-  <img src="logo.jpg" alt=""><b>دليل التاجر</b>
-  <nav class="nav"><a href="#apps">التطبيق</a><a href="#cartons">الكراتين</a><a href="#packaging">التغليف</a><a href="#banned">الممنوعات</a></nav>
+  <img src="logo.jpg" alt="شعار الوسيط"><b>دليل التاجر</b>
+  <nav class="nav">
+    <a href="#apps">التطبيق</a>
+    <a href="#cartons">الكراتين</a>
+    <a href="#packaging">التغليف</a>
+    <a href="#banned">الممنوعات</a>
+  </nav>
 </div></header>
 
 <main>
   <div class="hero">
-    <img class="truck-s" src="truck.png" alt="">
     <h1>دليل التاجر — شركة الوسيط للنقل العام</h1>
     <div class="tag">#الوسيط_يختصر_المسافات</div>
-    <p>كل ما يحتاجه التاجر في صفحة وحدة: روابط التطبيق والشروحات، أحجام الكراتين وأسعارها، معايير التغليف، والمواد الممنوعة.</p>
+    <p>كل ما يحتاجه التاجر في صفحة واحدة: روابط التطبيق والشروحات، كراتين الوسيط وأحجامها وأسعارها، معايير التغليف الآمن، والمواد المحظورة والمقيدة.</p>
     <div class="row">
-      <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب</a>
+      <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب الاستعلامات</a>
       <a class="btn call" href="tel:07844441486">📞 07844441486</a>
       <button class="btn cp" id="cp" type="button">📋 نسخ الرقم</button>
     </div>
-    <div class="notice"><b>⚠️ تنويه إلزامي عند تثبيت الطلب:</b> اكتب للمندوب داخل التطبيق: (الفحص أمام المندوب حصراً، أو تصوير الطلب قبل التسليم للزبون وبعد الاستلام منه في حال رفض الطلب).</div>
+    <div class="notice"><b>⚠️ تنويه إلزامي عند تثبيت الطلب:</b> يُرجى كتابة ملاحظة للمندوب داخل التطبيق بوضوح: (الفحص أمام المندوب حصراً، أو تصوير الطلب قبل التسليم للزبون وبعد الاستلام من الزبون في حال رفض الطلب).</div>
   </div>
 
   <section id="apps">
-    <h2>التطبيق والشروحات</h2><p class="sub">حمّل تطبيق التاجر وشاهد الشروحات على يوتيوب</p>
+    <h2>التطبيق والشروحات</h2>
+    <p class="sub">حمّل تطبيق التاجر وشاهد الشروحات العملية على إنستغرام</p>
     <div class="grid" id="links"></div>
   </section>
 
   <section id="cartons">
-    <h2>أحجام الكراتين وأسعارها</h2><p class="sub">مجسم 3D بنسب الأحجام الحقيقية. اسحب لتدويره بأي اتجاه.</p>
+    <h2>أحجام الكراتين وأسعارها</h2>
+    <p class="sub">كراتين شركة الوسيط المعتمدة ومجسمات 3D بنسب متوازنة داخل الإطار — اسحب لتدوير المجسم.</p>
+
+    <div class="box-showcase">
+      <img src="box_waseet.jpg" alt="كرتون شركة الوسيط" onclick="lb(this.src)">
+      <div>
+        <h3>كرتون شركة الوسيط المعتمد</h3>
+        <p>صناديق كرتونية متينة مغلقة بإحكام بشريط لاصق لحماية الشحنات أثناء النقل والتحميل. انقر على الصورة لتكبيرها أو استعرض المقاسات والمجسمات ثلاثية الأبعاد بالأسفل.</p>
+      </div>
+    </div>
+
     <div class="cartons" id="cg"></div>
   </section>
 
   <section id="packaging">
-    <h2>معايير التغليف</h2><p class="sub">اتبع الخطوات الست لحماية شحنتك</p>
+    <h2>معايير التغليف</h2>
+    <p class="sub">اتبع الخطوات الست لحماية شحنتك — خصوصاً المواد القابلة للكسر</p>
     <div class="pack">
       <img src="packaging_steps.jpg" alt="خطوات التغليف" onclick="lb(this.src)">
       <ol class="steps">
-        <li><div><b>كوب أو قطعة قابلة للكسر</b>تأكد من سلامتها قبل التغليف.</div></li>
-        <li><div><b>لفها بفقاعات هواء</b>طبقات من نايلون الفقاعات لامتصاص الصدمات.</div></li>
-        <li><div><b>تغليف كامل</b>غطِّ كل الجوانب والزوايا بدون أي جزء مكشوف.</div></li>
-        <li><div><b>صندوق مع حشو ورقي</b>ضعها بكرتون الوسيط وثبتها بالحشو.</div></li>
-        <li><div><b>أغلق بالشريط اللاصق</b>على الفتحات والحواف.</div></li>
-        <li><div><b>ملصق الشحن</b>ثبته بوضوح ليكون الصندوق جاهزاً للمندوب.</div></li>
+        <li><div><b>كوب أو قطعة قابلة للكسر</b>تأكد من سلامتها قبل التغليف، والالتزام بالتغليف المحكم لحمايتها من الكسر أو التلف.</div></li>
+        <li><div><b>لفها بنايلون ببل (Bubble Wrap)</b>تغليف كل قطعة بشكل منفرد بأكثر من طبقة من نايلون الفقاعات لامتصاص الصدمات.</div></li>
+        <li><div><b>تغليف كامل ومحكم</b>غطِّ كل الجوانب والزوايا جيداً بدون أي جزء مكشوف.</div></li>
+        <li><div><b>صندوق كرتون قوي مع حشو ورقي</b>ضع القطعة داخل كرتون متين يتحمل الضغط أثناء النقل مع تثبيتها بالحشو.</div></li>
+        <li><div><b>إغلاق بالشريط اللاصق وملصق تحذيري</b>أغلق الصندوق بإحكام ولصق علامات تحذيرية واضحة (قابل للكسر / Fragile) للمواد الحساسة.</div></li>
+        <li><div><b>ملصق الشحن</b>ثبّت ملصق الشحن بوضوح ليكون الطرد جاهزاً لتسليمه للمندوب.</div></li>
       </ol>
     </div>
-    <div class="legal"><b>إخلاء مسؤولية:</b> الشركة غير مسؤولة عن أي ضرر أو كسر في الطلبات التي لا تلتزم بمعايير التغليف الآمن.</div>
+    <div class="legal"><b>⚠️ إخلاء مسؤولية قانونية:</b> تُخلي شركة الوسيط مسؤوليتها التامة عن أي ضرر، تلف، أو كسر يلحق بالطلبات التي لا تلتزم بمعايير التغليف الآمن.</div>
   </section>
 
   <section id="banned">
-    <h2>المواد المحظورة والمقيدة</h2><p class="sub">الأحمر محظور قطعاً، والأصفر مقيد</p>
-    <div class="warn"><b>الأجهزة الإلكترونية (8–10):</b> يُمنع شحن الموبايلات واللابتوبات والآيبادات كطلبات تجارية. تُشحن فقط كطلبات شخصية، تحت مسؤولية المرسل الكاملة، مع إبلاغ الإدارة مسبقاً.</div>
+    <h2>المواد المحظورة والمقيدة</h2>
+    <p class="sub">الأحمر محظور شحنه قطعاً، والأصفر مقيد بشروط</p>
+    <div class="warn"><b>🚫 تنبيه هام (البنود 8 – 10):</b> يُمنع منعاً باتاً شحن الموبايلات واللابتوبات والآيبادات والأجهزة الإلكترونية والشاشات كطلبات تجارية (بيع وشراء). تُشحن فقط عن طريق <b>الطلبات الشخصية</b> وبشرط أن تكون تحت مسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً.</div>
     <div class="grid" id="bg"></div>
     <div class="legal"><ul>
-      <li><b>التفتيش:</b> يحق للشركة فحص الطرود عند الشك بوجود مواد ممنوعة.</li>
-      <li><b>المصادرة والتبليغ:</b> تُصادر الطرود المخالفة وتُسلَّم للجهات الأمنية مع بيانات المرسل والمستلم.</li>
-      <li><b>إخلاء المسؤولية:</b> لا تتحمل الشركة أي تبعات قانونية عن إخفاء مواد ممنوعة داخل الطرود.</li>
+      <li><b>التفتيش:</b> يحق للشركة التأكد من محتوى الطرود وفحصها في حال الشك بوجود مواد ممنوعة.</li>
+      <li><b>المصادرة والتبليغ:</b> في حال ضبط أي من الممنوعات، سيتم مصادرة الطرد فوراً وتسليمه للجهات الأمنية المختصة مع تزويدهم بكافة بيانات المرسل والمستلم.</li>
+      <li><b>إخلاء المسؤولية:</b> لا تتحمل الشركة أي تبعات قانونية تنتج عن محاولة إخفاء مواد ممنوعة داخل طرود عادية.</li>
     </ul></div>
   </section>
 
@@ -165,86 +326,186 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب</a>
   <a class="btn call" href="tel:07844441486">📞 اتصال</a>
 </div>
-<div id="lb" onclick="this.classList.remove('on')"><img id="lbi" alt=""></div>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbi" alt="معاينة الصورة"></div>
 
 <script>
 const PHONE="07844441486";
-/* splash: مرة وحدة بالجلسة */
+
+/* شاشة افتتاحية تفاعلية (تفتح مرة واحدة بالجلسة مع إمكانية التخطي أو الدخول الفوري) */
 const sp=document.getElementById('splash');
-function closeSplash(){sp.classList.add('out');setTimeout(()=>sp.remove(),700)}
-let seen=false;try{seen=sessionStorage.getItem('wsp')}catch(e){}
-if(seen){sp.remove()}else{try{sessionStorage.setItem('wsp','1')}catch(e){}setTimeout(closeSplash,3800)}
-document.getElementById('skip').onclick=closeSplash;
+const card=document.getElementById('introCard');
+const orb=document.getElementById('glowOrb');
 
-/* الروابط */
-const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+function closeSplash(){
+  if(!sp || sp.classList.contains('out')) return;
+  sp.classList.add('out');
+  setTimeout(()=>{ if(sp && sp.parentNode) sp.remove(); }, 600);
+}
+
+let seen=false;
+try{ seen=sessionStorage.getItem('wsp_v2'); }catch(e){}
+if(seen && sp){
+  sp.remove();
+}else if(sp){
+  try{ sessionStorage.setItem('wsp_v2','1'); }catch(e){}
+  document.getElementById('skip').onclick=closeSplash;
+  document.getElementById('enterSite').onclick=closeSplash;
+
+  const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!reduceMotion){
+    sp.addEventListener('pointermove', e=>{
+      const r=sp.getBoundingClientRect();
+      const x=((e.clientX-r.left)/r.width)*100;
+      const y=((e.clientY-r.top)/r.height)*100;
+      if(orb){ orb.style.left=x+'%'; orb.style.top=y+'%'; }
+      if(card){
+        const ry=((x-50)/50)*8;
+        const rx=-((y-50)/50)*8;
+        card.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }
+    });
+    sp.addEventListener('pointerleave', ()=>{
+      if(card) card.style.transform='rotateX(0deg) rotateY(0deg)';
+      if(orb){ orb.style.left='50%'; orb.style.top='45%'; }
+    });
+  }
+}
+
+/* الروابط الرسمية للتطبيق واللوحة وشروحات إنستغرام */
 const links=[
-["تحميل التطبيق — iPhone","App Store","https://apps.apple.com/app/id1602682005",1],
-["تحميل التطبيق — Android","Google Play","https://play.google.com/store/apps/details?id=com.alwasetmerchant1",1],
-["لوحة التاجر والحسابات","إدارة ومتابعة الطلبات","https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders",1],
-["طريقة إنشاء حساب","شرح يوتيوب",yt("شرح انشاء حساب تاجر شركة الوسيط")],
-["طريقة تسجيل طلب جديد","شرح يوتيوب",yt("طريقة تسجيل طلب جديد شركة الوسيط")],
-["متابعة الطلبات إلكترونياً","شرح يوتيوب",yt("طريقة متابعة الطلبات شركة الوسيط")],
-["معالجة الطلبات إلكترونياً","شرح يوتيوب",yt("طريقة معالجة الطلبات شركة الوسيط")],
-["إعادة إرسال الطلبات الراجعة","شرح يوتيوب",yt("اعادة ارسال الطلبات الراجعة الوسيط")],
-["طلب الرواجع إلكترونياً","شرح يوتيوب",yt("طلب الرواجع الكترونيا شركة الوسيط")],
-["تحليل البيانات وإدارة الزبائن","شرح يوتيوب",yt("تحليل البيانات وادارة الزبائن الوسيط")]];
-document.getElementById('links').innerHTML=links.map(l=>`<a class="tile ${l[3]?'main':''}" href="${l[2]}" target="_blank" rel="noopener"><span>${l[0]}<small>${l[1]}</small></span><span>←</span></a>`).join('');
+  ["تحميل التطبيق — iPhone","App Store","https://apps.apple.com/app/id1602682005",1],
+  ["تحميل التطبيق — Android","Google Play","https://play.google.com/store/apps/details?id=com.alwasetmerchant1",1],
+  ["لوحة التاجر والحسابات","إدارة ومتابعة الطلبات","https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders",1],
+  ["طريقة إنشاء حساب","شرح إنستغرام","https://www.instagram.com/reel/Cu2lSXRqWM5/?dlrf=MW1oZGQ1amVkcXpxZw=="],
+  ["طريقة تسجيل طلب جديد","شرح إنستغرام","https://www.instagram.com/reel/CurmOMvKalK/?rpxt=d21yYzZuNnVudTZn"],
+  ["متابعة الطلبات إلكترونياً","شرح إنستغرام","https://www.instagram.com/reel/CvAFoxVKfQy/?exln=MXNsb3Z4Mm4yNm14ZA=="],
+  ["معالجة الطلبات إلكترونياً","شرح إنستغرام","https://www.instagram.com/reel/CvK5cBCqUSx/?cplk=MW42MmE4NndlbG9tdA=="],
+  ["إعادة إرسال الطلبات الراجعة","شرح إنستغرام","https://www.instagram.com/reel/CvUxwsGqqf8/?dlrf=MTBiaDFyN21leXd6ZQ=="],
+  ["طلب الرواجع إلكترونياً","شرح إنستغرام","https://www.instagram.com/reel/C4LJDRSqEbg/?igsh=MTQzdXFkeXlpZnVmbA"],
+  ["تحليل البيانات وإدارة الزبائن","شرح إنستغرام","https://www.instagram.com/reel/CvuhlBzKWyK/?igshid=MzRlODBiNWFlZA=="]
+];
+document.getElementById('links').innerHTML=links.map(l=>`
+  <a class="tile ${l[3]?'main':''}" href="${l[2]}" target="_blank" rel="noopener">
+    <span>${l[0]}<small>${l[1]}</small></span><span>←</span>
+  </a>`).join('');
 
-/* الكراتين: الأبعاد بالسنتيمتر (طول × ارتفاع × عمق) */
+/* الكراتين: الأبعاد بالسنتيمتر مع مقياس تكيّفي يبقى دائماً داخل الإطار */
 const cartons=[
-{n:"Mini",d:"17 × 16 × 9 سم",s:[17,16,9],p:[]},
-{n:"صغير جداً",d:"12 × 23 × 23 سم",s:[12,23,23],p:[]},
-{n:"عادي",d:"23 × 24 × 30 سم",s:[23,24,30],p:[["الموصل","3,000"],["بغداد / المحافظات","5,000"]]},
-{n:"ماكس",d:"26 × 30 × 26 سم",s:[26,30,26],p:[]},
-{n:"متوسط",d:"35 × 34 × 60 سم",s:[35,34,60],p:[["الموصل","4,500"],["بغداد / المحافظات","7,500"]]},
-{n:"كبير",d:"40 × 80 سم",s:[40,40,80],p:[["الموصل","6,000"],["بغداد / المحافظات","10,000"]]},
-{n:"كبير جداً",d:"50 × 80 سم",s:[50,50,80],p:[["الموصل","9,000"],["بغداد / المحافظات","15,000"]]},
-{n:"قياسات أخرى",d:"أكبر من كل القياسات المذكورة",s:[90,55,50],p:[["السعر","يحدد من بغداد"]]}];
-// نرسم الأكبر طولاً، والأصغر ارتفاعاً
-cartons.forEach(c=>{const a=[...c.s].sort((x,y)=>y-x);c.s=[a[0],a[2],a[1]]});
+  {n:"Mini",d:"17 × 16 × 9 سم",s:[17,16,9],p:[]},
+  {n:"صغير جداً",d:"12 × 23 × 23 سم",s:[12,23,23],p:[]},
+  {n:"عادي",d:"23 × 24 × 30 سم",s:[23,24,30],p:[["الموصل","3,000"],["بغداد / المحافظات","5,000"]]},
+  {n:"ماكس",d:"26 × 30 × 26 سم",s:[26,30,26],p:[]},
+  {n:"متوسط",d:"35 × 34 × 60 سم",s:[35,34,60],p:[["الموصل","4,500"],["بغداد / المحافظات","7,500"]]},
+  {n:"كبير",d:"40 × 80 سم",s:[40,40,80],p:[["الموصل","6,000"],["بغداد / المحافظات","10,000"]]},
+  {n:"كبير جداً",d:"50 × 80 سم",s:[50,50,80],p:[["الموصل","9,000"],["بغداد / المحافظات","15,000"]]},
+  {n:"قياسات أخرى",d:"أكبر من القياسات المذكورة",s:[90,55,50],p:[["السعر","يحدد من بغداد"]]}
+];
 
-const K=1.5;
+function getFittedDims(rawDims){
+  // نحسب القطر ثلاثي الأبعاد لضمان عدم خروج أي وجه عن صندوق العرض 195px
+  const [a,b,c]=[...rawDims].sort((x,y)=>y-x);
+  const w=a, d=b, h=c;
+  const diag=Math.hypot(w,h,d);
+  const targetMaxDiag=138; // بكسل داخل إطار 195px
+  const scale=targetMaxDiag/diag;
+  return [
+    Math.max(24, Math.round(w*scale)),
+    Math.max(18, Math.round(h*scale)),
+    Math.max(20, Math.round(d*scale))
+  ];
+}
+
 function buildBox(c){
-  const [W,H,D]=c.s.map(v=>v*K);
+  const [W,H,D]=getFittedDims(c.s);
   const faces=[
-   ['front',W,H,`translateZ(${D/2}px)`,'#d9b583'],
-   ['back',W,H,`rotateY(180deg) translateZ(${D/2}px)`,'#b48a55'],
-   ['right',D,H,`rotateY(90deg) translateZ(${W/2}px)`,'#bf9460'],
-   ['left',D,H,`rotateY(-90deg) translateZ(${W/2}px)`,'#bf9460'],
-   ['top',W,D,`rotateX(90deg) translateZ(${H/2}px)`,'#e6c795'],
-   ['bottom',W,D,`rotateX(-90deg) translateZ(${H/2}px)`,'#9c7545']];
+    ['front',W,H,`translateZ(${D/2}px)`,'#d9b583'],
+    ['back',W,H,`rotateY(180deg) translateZ(${D/2}px)`,'#b48a55'],
+    ['right',D,H,`rotateY(90deg) translateZ(${W/2}px)`,'#bf9460'],
+    ['left',D,H,`rotateY(-90deg) translateZ(${W/2}px)`,'#bf9460'],
+    ['top',W,D,`rotateX(90deg) translateZ(${H/2}px)`,'#e6c795'],
+    ['bottom',W,D,`rotateX(-90deg) translateZ(${H/2}px)`,'#9c7545']
+  ];
   return faces.map(f=>{
     let inner='';
-    if(f[0]=='front')inner=`<img src="logo.jpg" alt=""><span class="tape" style="left:50%;top:0;width:14%;height:26%;margin-left:-7%"></span>`;
-    if(f[0]=='top')inner=`<span class="tape" style="left:0;right:0;top:50%;height:16%;margin-top:-8%"></span>`;
-    return `<div class="face" style="width:${f[1]}px;height:${f[2]}px;margin:${-f[2]/2}px 0 0 ${-f[1]/2}px;transform:${f[3]};background:${f[4]}">${inner}</div>`}).join('');
+    if(f[0]=='front') inner=`<img src="logo.jpg" alt=""><span class="tape" style="left:50%;top:0;width:14%;height:26%;margin-left:-7%"></span>`;
+    if(f[0]=='top') inner=`<span class="tape" style="left:0;right:0;top:50%;height:16%;margin-top:-8%"></span>`;
+    return `<div class="face" style="width:${f[1]}px;height:${f[2]}px;margin:${-f[2]/2}px 0 0 ${-f[1]/2}px;transform:${f[3]};background:${f[4]}">${inner}</div>`;
+  }).join('');
 }
-document.getElementById('cg').innerHTML=cartons.map(c=>`
-<article class="cc"><h3>${c.n}</h3><div class="d">${c.d}</div>
-<div class="stage"><div class="scene">${buildBox(c)}</div><span class="hint">اسحب للتدوير</span></div>
-<div class="views"><button data-x="-18" data-y="-30">أمامي</button><button data-x="-18" data-y="60">جانبي</button><button data-x="-18" data-y="150">خلفي</button><button data-x="-70" data-y="-20">علوي</button></div>
-<div class="pr">${c.p.length?c.p.map(r=>`<div><span>${r[0]}</span><b>${r[1]}${/^[\d,]+$/.test(r[1])?' دينار':''}</b></div>`).join(''):'<div><span>السعر</span><b>—</b></div>'}</div></article>`).join('');
 
+document.getElementById('cg').innerHTML=cartons.map(c=>`
+<article class="cc">
+  <h3>${c.n}</h3>
+  <div class="d">${c.d}</div>
+  <div class="stage"><div class="scene">${buildBox(c)}</div><span class="hint">اسحب للتدوير</span></div>
+  <div class="views">
+    <button type="button" data-x="-18" data-y="-30">أمامي</button>
+    <button type="button" data-x="-18" data-y="60">جانبي</button>
+    <button type="button" data-x="-18" data-y="150">خلفي</button>
+    <button type="button" data-x="-70" data-y="-20">علوي</button>
+  </div>
+  <div class="pr">${
+    c.p.length
+      ? c.p.map(r=>`<div><span>${r[0]}</span><b>${r[1]}${/^[\d,]+$/.test(r[1])?' دينار':''}</b></div>`).join('')
+      : `<div><span>السعر</span><small>حسب التعاقد / المكتب</small></div>`
+  }</div>
+</article>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('.cc').forEach(card=>{
-  const st=card.querySelector('.stage'),sc=card.querySelector('.scene');
-  let rx=-18,ry=-30,drag=false,lx=0,ly=0,auto=true;
+  const st=card.querySelector('.stage'), sc=card.querySelector('.scene');
+  let rx=-18, ry=-30, drag=false, lx=0, ly=0, auto=true;
   const ap=()=>sc.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
   ap();
-  st.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;st.setPointerCapture(e.pointerId)});
-  st.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*.8;rx=Math.max(-90,Math.min(90,rx-(e.clientY-ly)*.8));lx=e.clientX;ly=e.clientY;ap()});
+  st.addEventListener('pointerdown',e=>{
+    drag=true; auto=false; lx=e.clientX; ly=e.clientY; st.setPointerCapture(e.pointerId);
+  });
+  st.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    ry+=(e.clientX-lx)*.8;
+    rx=Math.max(-90,Math.min(90,rx-(e.clientY-ly)*.8));
+    lx=e.clientX; ly=e.clientY; ap();
+  });
   ['pointerup','pointercancel'].forEach(t=>st.addEventListener(t,()=>drag=false));
-  card.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{auto=false;rx=+b.dataset.x;ry=+b.dataset.y;ap()});
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  (function tick(){if(auto&&!reduce){ry+=.25;ap()}requestAnimationFrame(tick)})();
+  card.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{
+    auto=false; rx=+b.dataset.x; ry=+b.dataset.y; ap();
+  });
+  (function tick(){ if(auto && !reduce){ ry+=.25; ap(); } requestAnimationFrame(tick); })();
 });
 
-/* الممنوعات */
-const items=[["🚁","الدرون (الطائرات المسيرة)","محظور بكافة أنواعها"],["🩺","الأجهزة الطبية","لعدم توفر بيئة خزن أو تراخيص"],["📷","الكاميرات السرية","كاميرات المراقبة والتصوير المخفية"],["🎧","سماعات الغش الإلكترونية","محظورة"],["🔞","الشغلات (+18)","أي مواد مخالفة للآداب العامة"],["🔫","أجهزة على شكل أسلحة","المشابهة للأسلحة أو المقلدة"],["🔪","سكاكين وأشياء حادة","الأدوات الحادة الخطرة"],["📱","موبايلات","شخصي فقط وبمسؤولية المرسل",1],["💻","لابتوبات","شخصي فقط وبمسؤولية المرسل",1],["📲","آيبادات","شخصي فقط وبمسؤولية المرسل",1]];
-document.getElementById('bg').innerHTML=items.map(i=>`<div class="ban ${i[3]?'r':''}"><i>${i[0]}</i><div><b>${i[1]}</b><span>${i[2]}</span></div></div>`).join('');
+/* الممنوعات والمقيدات */
+const items=[
+  ["1","الدرون (الطائرات المسيّرة)","محظور نقلها بكافة أنواعها"],
+  ["2","الأجهزة الطبية بأنواعها","محظورة لعدم توفر بيئة خزن أو تراخيص"],
+  ["3","الكاميرات السرية وأجهزة التصوير السري","محظورة بكافة أشكالها"],
+  ["4","سماعات الغش وأجهزة الغش في الامتحانات","محظورة قطعاً"],
+  ["5","الشغلات +18 والألعاب والمنتجات الجنسية","محظورة ومخالفة للآداب العامة"],
+  ["6","أجهزة على شكل أسلحة والأسلحة والذخائر","محظورة وتشمل أجهزة كشف المعادن"],
+  ["7","سكاكين وأشياء حادة","محظورة حفاظاً على سلامة المندوبين"],
+  ["8","موبايلات","طلبات شخصية فقط وبمسؤولية المرسل",1],
+  ["9","لابتوبات","طلبات شخصية فقط وبمسؤولية المرسل",1],
+  ["10","آيبادات","طلبات شخصية فقط وبمسؤولية المرسل",1],
+  ["11","النقود والعملات المزورة","محظور نقلها أو استلامها"],
+  ["12","الألعاب والمواد النارية","محظورة لخطورتها"],
+  ["13","أدوات السحر والشعوذة","محظورة قطعاً"],
+  ["14","شرائح الاتصال (SIM CARDS)","محظورة ضمن الشحن"],
+  ["15","الآثار والمقتنيات الأثرية","محظورة بموجب القوانين"],
+  ["16","مواد التهديد أو الابتزاز","محظورة ويعرّض صاحبها للمساءلة"],
+  ["17","المواد المخدرة والممنوعة","محظورة وتسلم للجهات المختصة"],
+  ["18","الفيب والسجائر الإلكترونية والمعسّل","محظورة ضمن ضوابط النقل"],
+  ["19","المواد منتهية الصلاحية","محظورة حفاظاً على السلامة"]
+];
+document.getElementById('bg').innerHTML=items.map(i=>`
+  <div class="ban ${i[3]?'r':''}">
+    <span class="num">${i[0]}</span>
+    <div><b>${i[1]}</b><span>${i[2]}</span></div>
+  </div>`).join('');
 
-document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(PHONE);e.target.textContent='✅ تم النسخ'}catch(_){e.target.textContent=PHONE}};
-function lb(s){document.getElementById('lbi').src=s;document.getElementById('lb').classList.add('on')}
+document.getElementById('cp').onclick=async e=>{
+  try{ await navigator.clipboard.writeText(PHONE); e.target.textContent='✅ تم النسخ'; }
+  catch(_){ e.target.textContent=PHONE; }
+};
+function lb(s){ document.getElementById('lbi').src=s; document.getElementById('lb').classList.add('on'); }
 </script>
 </body>
 </html>
