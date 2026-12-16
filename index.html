@@ -33,13 +33,15 @@ body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-h
 h1,h2,h3,.btn{font-family:'Cairo',sans-serif}
 a{color:inherit}
 
+.view-hidden{display:none !important}
+
 /* البوابة الافتتاحية التفاعلية قبل التفاصيل */
 #portalGate{
   position:fixed;inset:0;z-index:200;
   background:radial-gradient(circle at 50% 25%, #2352ad 0%, var(--blue-d) 78%);
   display:flex;align-items:center;justify-content:center;
   padding:18px;overflow-y:auto;
-  transition:opacity .45s ease, transform .45s ease;
+  transition:opacity .35s ease, transform .35s ease;
 }
 #portalGate.hidden-gate{opacity:0;transform:scale(1.02);pointer-events:none}
 .glow-orb{
@@ -424,11 +426,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   <img src="logo.jpg" alt="شعار الوسيط"><b>شركة الوسيط</b>
   <nav class="nav">
     <button type="button" class="gate-back" onclick="openPortalGate()">البوابة</button>
-    <a href="#mosul-guide">دليل الموصل</a>
-    <a href="#reports-numbers">أرقام التبليغات</a>
-    <a href="#branches-offices">مكاتب المحافظات</a>
-    <a href="#cartons">الكراتين</a>
-    <a href="#banned">الممنوعات</a>
+    <button type="button" onclick="enterSection('mosul-guide')">دليل الموصل</button>
+    <button type="button" onclick="enterSection('reports-numbers')">أرقام التبليغات</button>
+    <button type="button" onclick="enterSection('branches-offices')">مكاتب المحافظات</button>
+    <button type="button" onclick="showAllSections()">عرض الكل</button>
   </nav>
 </div></header>
 
@@ -598,18 +599,49 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 <script>
 const PHONE="07844441486";
 
-/* التحكم بالبوابة الافتتاحية */
+/* التحكم بالبوابة الافتتاحية وإظهار القسم المختار فقط */
 const gate=document.getElementById('portalGate');
 const portalCard=document.getElementById('portalCard');
 const orb=document.getElementById('glowOrb');
 
+const controlledBlocks=[
+  'mosul-guide',
+  'reports-numbers',
+  'branches-offices',
+  'apps',
+  'cartons',
+  'packaging',
+  'banned'
+];
+
+const mosulBundle=['mosul-guide','apps','cartons','packaging','banned'];
+
 function enterSection(targetId){
   if(gate) gate.classList.add('hidden-gate');
-  setTimeout(()=>{
-    const el=document.getElementById(targetId);
-    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
-  }, 160);
+
+  const isMosulBundle=(targetId==='mosul-guide' || mosulBundle.includes(targetId));
+  controlledBlocks.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    if(isMosulBundle){
+      el.classList.toggle('view-hidden', !mosulBundle.includes(id));
+    }else{
+      el.classList.toggle('view-hidden', id!==targetId);
+    }
+  });
+
+  window.scrollTo({top:0, behavior:'instant'});
 }
+
+function showAllSections(){
+  if(gate) gate.classList.add('hidden-gate');
+  controlledBlocks.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.classList.remove('view-hidden');
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
 function openPortalGate(){
   if(gate) gate.classList.remove('hidden-gate');
 }
