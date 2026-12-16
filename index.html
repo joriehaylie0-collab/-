@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دليل التاجر — شركة الوسيط للنقل العام</title>
-<meta name="description" content="دليل التاجر لشركة الوسيط: تطبيق التاجر، أحجام الكراتين وأسعارها، معايير التغليف، والمواد الممنوعة.">
-<meta property="og:title" content="دليل التاجر — شركة الوسيط">
-<meta property="og:description" content="الوسيط يختصر المسافات">
+<title>شركة الوسيط للنقل العام — بوابة التاجر والفروع</title>
+<meta name="description" content="البوابة الرسمية للتاجر: الدليل الرقمي لمكتب الموصل، أرقام تبليغات المحافظات، وأرقام وعناوين مكاتب المحافظات لشركة الوسيط.">
+<meta property="og:title" content="شركة الوسيط للنقل العام — بوابة التاجر">
+<meta property="og:description" content="وين ما تكون الوسيط قريب عليك">
 <meta property="og:image" content="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --blue:#1a4089;
   --blue-d:#0d224f;
+  --branch-bg:linear-gradient(180deg, #1b4491 0%, #102b63 100%);
   --ink:#10224a;
   --sky:#eaf0fb;
   --line:#d5def0;
@@ -28,71 +29,80 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-height:1.8;padding-bottom:116px}
+body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-height:1.8;padding-bottom:112px}
 h1,h2,h3,.btn{font-family:'Cairo',sans-serif}
 a{color:inherit}
 
-/* شاشة افتتاحية تفاعلية */
-#splash{
+/* البوابة الافتتاحية التفاعلية قبل التفاصيل */
+#portalGate{
   position:fixed;inset:0;z-index:200;
-  background:radial-gradient(circle at 50% 35%, #2352ad 0%, var(--blue-d) 75%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:20px;overflow:hidden;
-  transition:opacity .55s ease, transform .55s ease;
+  background:radial-gradient(circle at 50% 25%, #2352ad 0%, var(--blue-d) 78%);
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;overflow-y:auto;
+  transition:opacity .45s ease, transform .45s ease;
 }
-#splash.out{opacity:0;transform:scale(1.03);pointer-events:none}
+#portalGate.hidden-gate{opacity:0;transform:scale(1.02);pointer-events:none}
 .glow-orb{
-  position:absolute;width:360px;height:360px;border-radius:50%;
+  position:fixed;width:360px;height:360px;border-radius:50%;
   background:radial-gradient(circle, rgba(245,165,36,.22), transparent 70%);
-  pointer-events:none;transform:translate(-50%,-50%);left:50%;top:45%;
-  transition:left .12s ease-out, top .12s ease-out;
+  pointer-events:none;transform:translate(-50%,-50%);left:50%;top:35%;
+  transition:left .14s ease-out, top .14s ease-out;
 }
-.intro-card{
+.portal-card{
   position:relative;z-index:2;
-  background:rgba(255,255,255,.08);
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(255,216,138,.35);
+  background:rgba(255,255,255,.09);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,216,138,.38);
   border-radius:28px;
-  padding:28px 24px;
-  max-width:440px;width:100%;
+  padding:26px 20px;
+  max-width:520px;width:100%;
   text-align:center;color:#fff;
-  box-shadow:0 24px 60px rgba(5,15,40,.45);
+  box-shadow:0 24px 60px rgba(4,12,34,.5);
   transform-style:preserve-3d;
   transition:transform .16s ease-out;
 }
-.intro-badge{
+.portal-badge{
   display:inline-block;background:rgba(245,165,36,.18);color:var(--amber-l);
   border:1px solid rgba(245,165,36,.45);border-radius:999px;
-  padding:3px 14px;font:700 12.5px Cairo;margin-bottom:14px;
+  padding:3px 14px;font:700 12.5px Cairo;margin-bottom:12px;
 }
-.intro-card img{
-  width:104px;height:104px;object-fit:cover;border-radius:22px;
+.portal-card img.main-logo{
+  width:86px;height:86px;object-fit:cover;border-radius:20px;
   border:2px solid rgba(255,255,255,.35);
-  box-shadow:0 12px 28px rgba(0,0,0,.3);
+  box-shadow:0 12px 26px rgba(0,0,0,.3);
 }
-.intro-card h2{font-size:26px;margin-top:12px}
-.intro-card p{color:#d6e4ff;font-size:14.5px;margin:4px 0 18px}
-.enter-btn{
-  width:100%;justify-content:center;
+.portal-card h1{font-size:24px;margin-top:10px;line-height:1.35}
+.portal-card .tag{color:var(--amber);font:700 14px Cairo;margin:4px 0 18px}
+.gate-choices{display:grid;gap:11px;text-align:right}
+.gate-btn{
+  width:100%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.12);color:#fff;
+  border-radius:16px;padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  cursor:pointer;transition:.18s ease;font-family:'Cairo',sans-serif;
+}
+.gate-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);border-color:var(--amber)}
+.gate-btn.primary{
   background:linear-gradient(135deg, var(--amber), #e08e0b);
-  color:#0e1e40;font-weight:800;font-size:15px;padding:12px 20px;
-  border-radius:14px;box-shadow:0 10px 24px rgba(245,165,36,.3);
+  color:#0e1e40;border-color:transparent;
+  box-shadow:0 10px 24px rgba(245,165,36,.28);
 }
-#skip{
-  position:absolute;top:16px;left:16px;z-index:5;
-  background:rgba(255,255,255,.14);color:#fff;
-  border:1px solid rgba(255,255,255,.35);border-radius:999px;
-  padding:6px 16px;font:700 13px Cairo;cursor:pointer;
-}
+.gate-btn b{display:block;font-size:15px}
+.gate-btn small{display:block;font-family:'Tajawal',sans-serif;font-size:12.5px;opacity:.88}
 
 /* الشريط العلوي */
 .bar{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(13,34,79,.18)}
-.bar-in{max-width:1020px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.bar-in{max-width:1020px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar img{width:36px;height:36px;border-radius:9px;object-fit:cover}
 .bar b{font:800 15px Cairo;white-space:nowrap}
 .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:auto}
-.nav a{text-decoration:none;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.13);white-space:nowrap;transition:.2s}
-.nav a:hover{background:var(--amber);color:var(--ink)}
+.nav a, .nav button{
+  text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;
+  border-radius:999px;background:rgba(255,255,255,.14);color:#fff;
+  border:0;cursor:pointer;white-space:nowrap;font-family:'Cairo',sans-serif;transition:.2s;
+}
+.nav a:hover, .nav button:hover{background:var(--amber);color:var(--ink)}
+.nav .gate-back{background:var(--amber);color:var(--ink)}
 
 main{max-width:1020px;margin:auto;padding:20px 16px}
 
@@ -121,7 +131,7 @@ main{max-width:1020px;margin:auto;padding:20px 16px}
 }
 .notice b{font-family:Cairo}
 
-/* الأقسام */
+/* الأقسام العامة */
 section{
   margin-top:22px;background:#fff;border:1px solid var(--line);
   border-radius:22px;padding:22px 18px;box-shadow:0 6px 20px rgba(16,34,74,.04);
@@ -139,6 +149,97 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .tile small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 .tile.main{background:var(--blue);color:#fff;border-color:var(--blue)}
 .tile.main small{color:#c9daf9}
+
+/* أرقام التبليغات والكول سنتر */
+.hotlines-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.hot-card{
+  background:linear-gradient(135deg, #1a4089, #102a63);
+  color:#fff;border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.hot-card.vip{background:linear-gradient(135deg, #854d0e, #b45309)}
+.hot-card small{display:block;color:#dbeafe;font-size:12px}
+.hot-card b{font-family:Cairo;font-size:16px}
+.hot-actions{display:flex;gap:6px}
+.mini-btn{
+  border:0;border-radius:10px;padding:7px 11px;font:700 12px Cairo;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+}
+.mini-btn.call-m{background:#fff;color:var(--blue)}
+.mini-btn.cp-m{background:rgba(255,255,255,.18);color:#fff}
+
+.search-bar{
+  width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
+  font-family:'Tajawal',sans-serif;font-size:14.5px;margin-bottom:14px;background:#f9fbff;color:var(--ink);
+}
+.search-bar:focus{outline:none;border-color:var(--blue);background:#fff}
+
+.reports-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.rep-card{
+  background:var(--sky);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.rep-card b{display:block;font-family:Cairo;font-size:14.5px;color:var(--ink)}
+.rep-phones{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.rep-link{
+  text-decoration:none;font-family:Cairo;font-weight:700;font-size:13px;
+  color:var(--blue);background:#fff;border:1px solid var(--line);
+  padding:3px 9px;border-radius:9px;
+}
+.rep-link:hover{background:var(--blue);color:#fff}
+
+/* قسم فروع المحافظات بالتصميم والألوان والترتيب المطلوب */
+section.branches-theme{
+  background:var(--branch-bg);
+  color:#fff;
+  border:1px solid #2b59b5;
+  padding:24px 18px;
+}
+.branches-header{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:10px;
+}
+.branches-brand{display:flex;align-items:center;gap:10px}
+.branches-brand img{width:46px;height:46px;border-radius:12px;object-fit:cover;border:1.5px solid rgba(255,255,255,.35);background:#fff}
+.branches-brand div{font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;line-height:1.25}
+.branches-brand small{display:block;font-weight:700;color:var(--amber-l)}
+.branches-titles{text-align:right}
+.branches-titles .kicker{font-size:12.5px;color:#bdd2fc;font-weight:700}
+.branches-titles h2{font-size:24px;color:#fff;border:0;padding:0;margin:0;line-height:1.25}
+.branches-titles .sub-b{font-size:13px;color:#cfe0ff}
+.branches-slogan{
+  text-align:center;font-family:'Cairo',sans-serif;font-weight:800;font-size:20px;
+  color:#fff;padding:12px 0 14px;border-bottom:1.5px solid rgba(255,255,255,.35);
+  margin-bottom:16px;
+}
+.branches-search{
+  width:100%;padding:11px 14px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);
+  color:#fff;font-family:'Tajawal',sans-serif;font-size:14px;margin-bottom:16px;
+}
+.branches-search::placeholder{color:#cfe0ff}
+.branches-search:focus{outline:none;background:rgba(255,255,255,.18);border-color:var(--amber)}
+
+.branch-list{display:grid;gap:12px}
+.branch-card{
+  background:#ffffff;color:#111827;border-radius:12px;
+  padding:14px 16px;box-shadow:0 8px 20px rgba(4,12,34,.25);
+  display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+}
+.branch-phone-col{flex:none}
+.branch-phone{
+  display:inline-block;text-decoration:none;
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;
+  color:#1d4ed8;direction:ltr;unicode-bidi:embed;
+}
+.branch-phone:hover{text-decoration:underline}
+.branch-info-col{text-align:right;flex:1}
+.branch-name{font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;color:#0f172a;line-height:1.35}
+.branch-addr{font-size:13.5px;color:#334155;margin-top:3px;line-height:1.55}
+.branches-footer-note{
+  text-align:left;margin-top:16px;font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:14px;color:#e2ecff;
+}
 
 /* صورة الكرتون والمجسمات 3D */
 .box-showcase{
@@ -197,7 +298,7 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .steps b{display:block;font-family:Cairo;color:var(--blue)}
 @media(max-width:760px){.pack{grid-template-columns:1fr}}
 
-/* بوستر الممنوعات الرسمي */
+/* بوستر وبطاقات الممنوعات */
 .poster-banner{
   display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:16px;align-items:center;
   background:#f8fafc;border:1px solid var(--danger-line);border-radius:18px;
@@ -211,7 +312,6 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .poster-banner p{font-size:13.8px;color:#334155}
 @media(max-width:720px){.poster-banner{grid-template-columns:1fr}}
 
-/* بطاقات الممنوعات مع نموذج بصري لكل مادة */
 .ban-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:14px}
 .ban{
   background:var(--danger-bg);border:1px solid var(--danger-line);
@@ -283,33 +383,60 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 </head>
 <body>
 
-<div id="splash" aria-label="شاشة الترحيب">
+<!-- واجهة البوابة الافتتاحية قبل التفاصيل -->
+<div id="portalGate" aria-label="البوابة الرئيسية لشركة الوسيط">
   <div class="glow-orb" id="glowOrb"></div>
-  <button id="skip" type="button">تخطي</button>
-  <div class="intro-card" id="introCard">
-    <div class="intro-badge">مكتب نينوى • بوابة التاجر</div>
-    <img src="logo.jpg" alt="شعار شركة الوسيط">
-    <h2>شركة الوسيط للنقل العام</h2>
-    <p>الوسيط يختصر المسافات — دليلك السريع للشحن والتغليف والمتابعة</p>
-    <button class="btn enter-btn" id="enterSite" type="button">الدخول إلى دليل التاجر ←</button>
+  <div class="portal-card" id="portalCard">
+    <div class="portal-badge">شركة الوسيط للنقل العام</div>
+    <img class="main-logo" src="logo.jpg" alt="شعار شركة الوسيط">
+    <h1>مرحباً بك في بوابة شركة الوسيط</h1>
+    <div class="tag">#الوسيط_يختصر_المسافات</div>
+
+    <div class="gate-choices">
+      <button type="button" class="gate-btn primary" onclick="enterSection('mosul-guide')">
+        <span>
+          <b>الدليل الرقمي الخاص بمكتب الموصل</b>
+          <small>التطبيقات، شروحات يوتيوب، الكراتين 3D، التغليف، والممنوعات</small>
+        </span>
+        <span>←</span>
+      </button>
+
+      <button type="button" class="gate-btn" onclick="enterSection('reports-numbers')">
+        <span>
+          <b>أرقام تبليغات المحافظات والكول سنتر</b>
+          <small>الكول سنتر 7272، بغداد، VIP، وتبليغات جميع المحافظات</small>
+        </span>
+        <span>←</span>
+      </button>
+
+      <button type="button" class="gate-btn" onclick="enterSection('branches-offices')">
+        <span>
+          <b>أرقام وعناوين مكاتب المحافظات</b>
+          <small>فروع البصرة، أربيل، السليمانية، دهوك، نينوى، بغداد وباقي المحافظات</small>
+        </span>
+        <span>←</span>
+      </button>
+    </div>
   </div>
 </div>
 
 <header class="bar"><div class="bar-in">
-  <img src="logo.jpg" alt="شعار الوسيط"><b>دليل التاجر</b>
+  <img src="logo.jpg" alt="شعار الوسيط"><b>شركة الوسيط</b>
   <nav class="nav">
-    <a href="#apps">التطبيق</a>
+    <button type="button" class="gate-back" onclick="openPortalGate()">البوابة</button>
+    <a href="#mosul-guide">دليل الموصل</a>
+    <a href="#reports-numbers">أرقام التبليغات</a>
+    <a href="#branches-offices">مكاتب المحافظات</a>
     <a href="#cartons">الكراتين</a>
-    <a href="#packaging">التغليف</a>
     <a href="#banned">الممنوعات</a>
   </nav>
 </div></header>
 
 <main>
-  <div class="hero">
-    <h1>دليل التاجر — شركة الوسيط للنقل العام</h1>
+  <div class="hero" id="mosul-guide">
+    <h1>الدليل الرقمي الخاص بمكتب الموصل — شركة الوسيط للنقل العام</h1>
     <div class="tag">#الوسيط_يختصر_المسافات</div>
-    <p>كل ما يحتاجه التاجر في صفحة واحدة: روابط التطبيق والشروحات، كراتين الوسيط وأحجامها وأسعارها، معايير التغليف الآمن، والمواد المحظورة والمقيدة.</p>
+    <p>كل ما يحتاجه التاجر في مكان واحد: روابط التطبيق والشروحات، كراتين الوسيط وأحجامها وأسعارها، معايير التغليف الآمن، المواد المحظورة والمقيدة، وأرقام التبليغات والمكاتب.</p>
     <div class="row">
       <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب الاستعلامات</a>
       <a class="btn call" href="tel:07844441486">📞 07844441486</a>
@@ -318,9 +445,76 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     <div class="notice"><b>⚠️ تنويه إلزامي عند تثبيت الطلب:</b> يُرجى كتابة ملاحظة للمندوب داخل التطبيق بوضوح: (الفحص أمام المندوب حصراً، أو تصوير الطلب قبل التسليم للزبون وبعد الاستلام من الزبون في حال رفض الطلب).</div>
   </div>
 
+  <!-- أرقام التبليغات والكول سنتر -->
+  <section id="reports-numbers">
+    <h2>أرقام تبليغات المحافظات والكول سنتر</h2>
+    <p class="sub">تواصل مباشر مع الكول سنتر، استفسارات بغداد، قسم VIP، وتبليغات المحافظات</p>
+
+    <div class="hotlines-top">
+      <div class="hot-card">
+        <div>
+          <small>للاستفسارات — الكول سنتر</small>
+          <b>7272</b>
+        </div>
+        <div class="hot-actions">
+          <a class="mini-btn call-m" href="tel:7272">📞 اتصال</a>
+          <button type="button" class="mini-btn cp-m" onclick="copyText('7272', this)">نسخ</button>
+        </div>
+      </div>
+
+      <div class="hot-card">
+        <div>
+          <small>للاستفسار عن طلبات بغداد</small>
+          <b>07744445454</b>
+        </div>
+        <div class="hot-actions">
+          <a class="mini-btn call-m" href="tel:07744445454">📞 اتصال</a>
+          <button type="button" class="mini-btn cp-m" onclick="copyText('07744445454', this)">نسخ</button>
+        </div>
+      </div>
+
+      <div class="hot-card vip">
+        <div>
+          <small>للتواصل مع قسم الوسيط VIP</small>
+          <b>07744447474</b>
+        </div>
+        <div class="hot-actions">
+          <a class="mini-btn call-m" href="tel:07744447474">📞 اتصال</a>
+          <button type="button" class="mini-btn cp-m" onclick="copyText('07744447474', this)">نسخ</button>
+        </div>
+      </div>
+    </div>
+
+    <input type="search" id="repSearch" class="search-bar" placeholder="ابحث عن محافظة في أرقام التبليغات (مثال: الموصل، البصرة، أربيل، كربلاء...)">
+    <div class="reports-grid" id="reportsGrid"></div>
+  </section>
+
+  <!-- أرقام وعناوين مكاتب المحافظات بالتصميم والألوان والترتيب المطلوب -->
+  <section id="branches-offices" class="branches-theme">
+    <div class="branches-header">
+      <div class="branches-brand">
+        <img src="logo.jpg" alt="Waseet الوسيط">
+        <div>Waseet<small>الوسيط</small></div>
+      </div>
+      <div class="branches-titles">
+        <div class="kicker">دليل الفروع</div>
+        <h2>فروع المحافظات</h2>
+        <div class="sub-b">عناوين الفروع وأرقام التواصل</div>
+      </div>
+    </div>
+
+    <div class="branches-slogan">وين ما تكون الوسيط قريب عليك</div>
+
+    <input type="search" id="branchSearch" class="branches-search" placeholder="ابحث عن فرع أو محافظة أو عنوان (مثال: البصرة، الطويسة، الموصل، أربيل، النجف...)">
+
+    <div class="branch-list" id="branchList"></div>
+
+    <div class="branches-footer-note">اختار أقرب فرع إلك</div>
+  </section>
+
   <section id="apps">
     <h2>التطبيق والشروحات</h2>
-    <p class="sub">حمّل تطبيق التاجر وشاهد الشروحات العملية على إنستغرام</p>
+    <p class="sub">حمّل تطبيق التاجر وشاهد الشروحات العملية على يوتيوب</p>
     <div class="grid" id="links"></div>
   </section>
 
@@ -377,7 +571,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     </ul></div>
   </section>
 
-  <footer><b>شركة الوسيط للنقل العام</b> — واتساب واتصال: 07844441486</footer>
+  <footer><b>شركة الوسيط للنقل العام</b> — الكول سنتر: 7272 — واتساب واتصال: 07844441486</footer>
 </main>
 
 <div class="dock">
@@ -404,53 +598,140 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 <script>
 const PHONE="07844441486";
 
-/* الشاشة الافتتاحية التفاعلية */
-const sp=document.getElementById('splash');
-const card=document.getElementById('introCard');
+/* التحكم بالبوابة الافتتاحية */
+const gate=document.getElementById('portalGate');
+const portalCard=document.getElementById('portalCard');
 const orb=document.getElementById('glowOrb');
-function closeSplash(){
-  if(!sp || sp.classList.contains('out')) return;
-  sp.classList.add('out');
-  setTimeout(()=>{ if(sp && sp.parentNode) sp.remove(); }, 600);
+
+function enterSection(targetId){
+  if(gate) gate.classList.add('hidden-gate');
+  setTimeout(()=>{
+    const el=document.getElementById(targetId);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 160);
 }
-let seen=false;
-try{ seen=sessionStorage.getItem('wsp_v4'); }catch(e){}
-if(seen && sp){ sp.remove(); }
-else if(sp){
-  try{ sessionStorage.setItem('wsp_v4','1'); }catch(e){}
-  document.getElementById('skip').onclick=closeSplash;
-  document.getElementById('enterSite').onclick=closeSplash;
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    sp.addEventListener('pointermove', e=>{
-      const r=sp.getBoundingClientRect();
-      const x=((e.clientX-r.left)/r.width)*100;
-      const y=((e.clientY-r.top)/r.height)*100;
-      if(orb){ orb.style.left=x+'%'; orb.style.top=y+'%'; }
-      if(card){
-        const ry=((x-50)/50)*8;
-        const rx=-((y-50)/50)*8;
-        card.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      }
-    });
-    sp.addEventListener('pointerleave', ()=>{
-      if(card) card.style.transform='rotateX(0deg) rotateY(0deg)';
-      if(orb){ orb.style.left='50%'; orb.style.top='45%'; }
-    });
-  }
+function openPortalGate(){
+  if(gate) gate.classList.remove('hidden-gate');
 }
 
-/* الروابط */
+if(gate && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  gate.addEventListener('pointermove', e=>{
+    const r=gate.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width)*100;
+    const y=((e.clientY-r.top)/r.height)*100;
+    if(orb){ orb.style.left=x+'%'; orb.style.top=y+'%'; }
+    if(portalCard){
+      const ry=((x-50)/50)*6;
+      const rx=-((y-50)/50)*6;
+      portalCard.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    }
+  });
+  gate.addEventListener('pointerleave', ()=>{
+    if(portalCard) portalCard.style.transform='rotateX(0deg) rotateY(0deg)';
+    if(orb){ orb.style.left='50%'; orb.style.top='35%'; }
+  });
+}
+
+/* أرقام تبليغات المحافظات */
+const reportsData=[
+  {gov:"تبليغات محافظة البصرة", phones:["07719492104","07715767072","07731637648"]},
+  {gov:"تبليغات محافظة الحلة", phones:["07723320914","07728759376"]},
+  {gov:"تبليغات محافظة الناصرية", phones:["07723320915","07732882784"]},
+  {gov:"تبليغات محافظة الأنبار", phones:["07736479262","07715767033"]},
+  {gov:"تبليغات محافظة النجف", phones:["07704180484","07728759372"]},
+  {gov:"تبليغات محافظة كربلاء", phones:["07710759893","07731336954"]},
+  {gov:"تبليغات محافظة ديالى", phones:["07704182042","07732882647"]},
+  {gov:"تبليغات محافظة الموصل", phones:["07704372546","07736478716"]},
+  {gov:"تبليغات محافظة أربيل", phones:["07728759380"]},
+  {gov:"تبليغات محافظة السليمانية", phones:["07736478724"]},
+  {gov:"تبليغات محافظة دهوك", phones:["07707402819"]},
+  {gov:"تبليغات محافظة صلاح الدين", phones:["07725378835"]},
+  {gov:"تبليغات محافظة السماوة", phones:["07723320878"]},
+  {gov:"تبليغات محافظة الكوت", phones:["07736479212"]},
+  {gov:"تبليغات محافظة الديوانية", phones:["07736479263"]},
+  {gov:"تبليغات محافظة العمارة", phones:["07736479241"]},
+  {gov:"تبليغات محافظة كركوك", phones:["07736479178"]}
+];
+
+function renderReports(filter=""){
+  const q=filter.trim().toLowerCase();
+  const list=reportsData.filter(r=>!q || r.gov.toLowerCase().includes(q) || r.phones.some(p=>p.includes(q)));
+  document.getElementById('reportsGrid').innerHTML=list.map(r=>`
+    <div class="rep-card">
+      <b>${r.gov}</b>
+      <div class="rep-phones">
+        ${r.phones.map(p=>`<a class="rep-link" href="tel:${p}">📞 ${p}</a>`).join('')}
+      </div>
+    </div>`).join('');
+}
+renderReports();
+document.getElementById('repSearch').addEventListener('input', e=>renderReports(e.target.value));
+
+/* أرقام وعناوين مكاتب المحافظات بالتسلسل والبيانات المرفقة */
+const branchesData=[
+  {phone:"0774-444-4040", name:"البصرة - الطويسة", addr:"الطويسة - شارع اللجنة الاولمبية - مجاور عصير تايم"},
+  {phone:"0774-444-4040", name:"البصرة - العشار", addr:"مجاور شارع الكويت - مجاور أفران السعدي"},
+  {phone:"0774-444-4040", name:"البصرة - الزبير", addr:"حي العسكري قرب بيت ابو شعر"},
+  {phone:"0774-444-4040", name:"البصرة - القرنة", addr:"القرنة مول المنصوري"},
+  {phone:"0774-444-4040", name:"البصرة - بريهة", addr:"خلف مجمع حسنين الشرع"},
+  {phone:"0774-444-4040", name:"البصرة - الجنينة", addr:"الجنينة - شارع جامع الكرناوي - مقابل هدى بلس"},
+
+  {phone:"0774-444-3434", name:"أربيل", addr:"خلف سايدين المنارة - خدمي شارع 120 رقم البناية A - مقابل نوروز ستي"},
+  {phone:"0774-444-5757", name:"السليمانية", addr:"نهاية منطقة الصناعية فلكة اوبارة بجانب كرزات شاهانه"},
+  {phone:"0750-444-4353", name:"دهوك", addr:"مالطا شارع الجوازات قرب جامع حسين مارونسي"},
+  {phone:"0774-444-7878", name:"نينوى - الموصل - الحدباء", addr:"الحدباء بداية سايدين مرطبات البحرين قرب جامع الباري ومقابل مطابخ بوراك"},
+  {phone:"0774-444-2732", name:"نينوى - الموصل - الفرع الثاني", addr:"الموصل - سوق النبي يونس"},
+  {phone:"0774-444-7373", name:"صلاح الدين - سامراء", addr:"القادسية مقابل مول القادسية"},
+  {phone:"0774-444-7373", name:"صلاح الدين - تكريت", addr:"القادسية - شارع القادسية العام - مجاور شارع المعارض بجانب تك جم - أمام بانزين خانة النعمان الأهلية"},
+
+  {phone:"0774-444-0707", name:"كركوك", addr:"كركوك شارع القدس مقابل مأكولات سنبلة"},
+  {phone:"0774-444-1515", name:"ديالى - بعقوبة", addr:"بعقوبة حي المصطفى قرب حسينية المصطفى"},
+  {phone:"0774-444-1717", name:"ديالى - خانقين", addr:"منطقة علم دار الشارع الرئيسي بالقرب من مصور مسايا"},
+  {phone:"0774-444-8282", name:"الأنبار - الرمادي", addr:"الرمادي - فلكة الدولفين - قرب مديرية طرق وجسور الأنبار"},
+  {phone:"0774-444-9292", name:"الأنبار - الفلوجة", addr:"شارع الجيش الشعبي مقابل مطعم ايوب المحمدي"},
+  {phone:"0774-444-6464", name:"كربلاء - حي البلدية", addr:"حي بلدية شارع رعد شوك داخل مجمع وطن الطبي"},
+  {phone:"0774-444-6464", name:"كربلاء - طويريج", addr:"كربلاء طويريج حي شهداء مقابل جامع المرتضى"},
+
+  {phone:"0774-444-2929", name:"بابل - الحلة", addr:"شارع 60 مجاور كنتاكي هاوس"},
+  {phone:"0774-444-2323", name:"النجف", addr:"شارع الاشتراكي - خلف شارع الروان - مقابل كوزمتك لبنان"},
+  {phone:"0774-444-0505", name:"القادسية - الديوانية", addr:"خدمي حي المعلمين مقابل سايدين أم الخيل مجاور باسم الشمري"},
+  {phone:"0774-444-0808", name:"المثنى - السماوة", addr:"حي السياسيين - سايدين الطاقة أمام محطة الطاقة - قرب قهوة بن اكبر"},
+  {phone:"0774-444-7676", name:"واسط - الكوت", addr:"دور المعلمين قرب محمد كرزات"},
+  {phone:"0774-444-6868", name:"ذي قار - الناصرية", addr:"الناصرية صوب الشامية تقاطع الراية قرب مستشفى الرحمن الأهلي"},
+  {phone:"0774-444-6699", name:"ميسان - العمارة", addr:"القطاع الشارع العام - شارع المحكمة مقابل دائرة الزراعة مجاور مصرف التنمية"}
+];
+
+function renderBranches(filter=""){
+  const q=filter.trim().toLowerCase();
+  const list=branchesData.filter(b=>!q || b.name.toLowerCase().includes(q) || b.addr.toLowerCase().includes(q) || b.phone.includes(q));
+  document.getElementById('branchList').innerHTML=list.map(b=>{
+    const rawTel=b.phone.replace(/[^0-9]/g,'');
+    return `
+      <article class="branch-card">
+        <div class="branch-phone-col">
+          <a class="branch-phone" href="tel:${rawTel}">${b.phone}</a>
+        </div>
+        <div class="branch-info-col">
+          <div class="branch-name">${b.name}</div>
+          <div class="branch-addr">${b.addr}</div>
+        </div>
+      </article>`;
+  }).join('');
+}
+renderBranches();
+document.getElementById('branchSearch').addEventListener('input', e=>renderBranches(e.target.value));
+
+/* الروابط الرسمية للتطبيق واللوحة وشروحات يوتيوب */
 const links=[
   ["تحميل التطبيق — iPhone","App Store","https://apps.apple.com/app/id1602682005",1],
   ["تحميل التطبيق — Android","Google Play","https://play.google.com/store/apps/details?id=com.alwasetmerchant1",1],
   ["لوحة التاجر والحسابات","إدارة ومتابعة الطلبات","https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders",1],
-  ["طريقة إنشاء حساب","شرح إنستغرام","https://www.instagram.com/reel/Cu2lSXRqWM5/?dlrf=MW1oZGQ1amVkcXpxZw=="],
-  ["طريقة تسجيل طلب جديد","شرح إنستغرام","https://www.instagram.com/reel/CurmOMvKalK/?rpxt=d21yYzZuNnVudTZn"],
-  ["متابعة الطلبات إلكترونياً","شرح إنستغرام","https://www.instagram.com/reel/CvAFoxVKfQy/?exln=MXNsb3Z4Mm4yNm14ZA=="],
-  ["معالجة الطلبات إلكترونياً","شرح إنستغرام","https://www.instagram.com/reel/CvK5cBCqUSx/?cplk=MW42MmE4NndlbG9tdA=="],
-  ["إعادة إرسال الطلبات الراجعة","شرح إنستغرام","https://www.instagram.com/reel/CvUxwsGqqf8/?dlrf=MTBiaDFyN21leXd6ZQ=="],
-  ["طلب الرواجع إلكترونياً","شرح إنستغرام","https://www.instagram.com/reel/C4LJDRSqEbg/?igsh=MTQzdXFkeXlpZnVmbA"],
-  ["تحليل البيانات وإدارة الزبائن","شرح إنستغرام","https://www.instagram.com/reel/CvuhlBzKWyK/?igshid=MzRlODBiNWFlZA=="]
+  ["طريقة تسجيل طلب جديد","شرح يوتيوب","https://www.youtube.com/watch?v=3q5nl7JciOI"],
+  ["طريقة متابعة الطلبات إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/2zIT4luZZsU"],
+  ["طريقة معالجة الطلبات إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/ZO28uwUmN0U"],
+  ["طريقة إعادة إرسال الطلبات الراجعة","شرح يوتيوب","https://www.youtube.com/watch?v=ox2kxtvaJ4A"],
+  ["طريقة طلب الحسابات إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/9U-Pc0ReYEw"],
+  ["طريقة طلب الرواجع إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/n1IxAsjAnV0"]
 ];
 document.getElementById('links').innerHTML=links.map(l=>`
   <a class="tile ${l[3]?'main':''}" href="${l[2]}" target="_blank" rel="noopener">
@@ -546,24 +827,24 @@ const art = {
 
 const detailedItems=[
   {n:"1",icon:art.drone,title:"الدرون (الطائرات المسيّرة)",short:"محظور نقلها بكافة أنواعها",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن أو تداول جميع أنواع الطائرات المسيّرة (الدرون) وملحقاتها وقطعها المرتبطة بها التزاماً بضوابط النقل والقوانين المعتمدة."},
-  {n:"2",icon:art.medical,title:"الأجهزة الطبية والمواد الطبية",short:"محظورة لعدم توفر بيئة خزن أو تراخيص",tag:"محظور لعدم توفر بيئة خزن أو تراخيص",r:0,detail:"تشمل الأجهزة الطبية بأنواعها والمواد والمستلزمات الطبية والأدوية والحبوب والكبسولات؛ لعدم توفر بيئة خزن طبية متخصصة أو التراخيص الرسمية المطلوبة لنقلها[span_0](start_span)[span_0](end_span)."},
-  {n:"3",icon:art.camera,title:"الكاميرات السرية وأجهزة التصوير السري",short:"محظورة بكافة أشكالها",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن الكاميرات المخفية، كاميرات المراقبة السرية، وأجهزة التصوير المموهة بأي شكل من الأشكال[span_1](start_span)[span_1](end_span)."},
-  {n:"4",icon:art.earpiece,title:"سماعات الغش وأجهزة الغش في الامتحانات",short:"محظورة قطعاً",tag:"محظورة قطعاً",r:0,detail:"تشمل السماعات اللاسلكية الدقيقة، الميكروفونات الخفية، وأي أجهزة أو أدوات مخصصة للغش في الامتحانات، ويُمنع تداولها نهائياً[span_2](start_span)[span_2](end_span)."},
-  {n:"5",icon:art.adult,title:"الشغلات +18 والألعاب والمنتجات الجنسية",short:"محظورة ومخالفة للآداب العامة",tag:"محظور ومخالف للآداب العامة",r:0,detail:"يُمنع منعاً باتاً نقل أو شحن أي منتجات أو ألعاب أو مواد مصنفة (+18) أو مخالفة للآداب العامة[span_3](start_span)[span_3](end_span)."},
-  {n:"6",icon:art.weapon,title:"أجهزة على شكل أسلحة والأسلحة والذخائر",short:"محظورة وتشمل أجهزة كشف المعادن",tag:"محظور قطعاً",r:0,detail:"تشمل الأسلحة والذخائر ومستلزماتها، والأجهزة أو الألعاب المصممة على شكل أسلحة، وكذلك أجهزة كشف المعادن[span_4](start_span)[span_4](end_span)."},
-  {n:"7",icon:art.knife,title:"سكاكين وأشياء حادة",short:"محظورة حفاظاً على سلامة المندوبين",tag:"محظور حفاظاً على السلامة",r:0,detail:"يُمنع شحن السكاكين والأدوات أو المواد الحادة التي قد تسبب إصابات أو خطراً أثناء الفرز أو النقل أو التسليم[span_5](start_span)[span_5](end_span)."},
+  {n:"2",icon:art.medical,title:"الأجهزة الطبية والمواد الطبية",short:"محظورة لعدم توفر بيئة خزن أو تراخيص",tag:"محظور لعدم توفر بيئة خزن أو تراخيص",r:0,detail:"تشمل الأجهزة الطبية بأنواعها والمواد والمستلزمات الطبية والأدوية والحبوب والكبسولات؛ لعدم توفر بيئة خزن طبية متخصصة أو التراخيص الرسمية المطلوبة لنقلها."},
+  {n:"3",icon:art.camera,title:"الكاميرات السرية وأجهزة التصوير السري",short:"محظورة بكافة أشكالها",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن الكاميرات المخفية، كاميرات المراقبة السرية، وأجهزة التصوير المموهة بأي شكل من الأشكال."},
+  {n:"4",icon:art.earpiece,title:"سماعات الغش وأجهزة الغش في الامتحانات",short:"محظورة قطعاً",tag:"محظورة قطعاً",r:0,detail:"تشمل السماعات اللاسلكية الدقيقة، الميكروفونات الخفية، وأي أجهزة أو أدوات مخصصة للغش في الامتحانات، ويُمنع تداولها نهائياً."},
+  {n:"5",icon:art.adult,title:"الشغلات +18 والألعاب والمنتجات الجنسية",short:"محظورة ومخالفة للآداب العامة",tag:"محظور ومخالف للآداب العامة",r:0,detail:"يُمنع منعاً باتاً نقل أو شحن أي منتجات أو ألعاب أو مواد مصنفة (+18) أو مخالفة للآداب العامة."},
+  {n:"6",icon:art.weapon,title:"أجهزة على شكل أسلحة والأسلحة والذخائر",short:"محظورة وتشمل أجهزة كشف المعادن",tag:"محظور قطعاً",r:0,detail:"تشمل الأسلحة والذخائر ومستلزماتها، والأجهزة أو الألعاب المصممة على شكل أسلحة، وكذلك أجهزة كشف المعادن."},
+  {n:"7",icon:art.knife,title:"سكاكين وأشياء حادة",short:"محظورة حفاظاً على سلامة المندوبين",tag:"محظور حفاظاً على السلامة",r:0,detail:"يُمنع شحن السكاكين والأدوات أو المواد الحادة التي قد تسبب إصابات أو خطراً أثناء الفرز أو النقل أو التسليم."},
   {n:"8",icon:art.phone,title:"موبايلات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع الهواتف الذكية كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً."},
   {n:"9",icon:art.laptop,title:"لابتوبات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع اللابتوبات كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً."},
   {n:"10",icon:art.tablet,title:"آيبادات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع الآيبادات والأجهزة اللوحية كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة مع إبلاغ الإدارة مسبقاً."},
-  {n:"11",icon:art.cash,title:"النقود والعملات المزورة",short:"محظور نقلها أو استلامها",tag:"محظور قطعاً",r:0,detail:"يُمنع منعاً باتاً نقل أو تداول النقود والعملات المزورة أو المشتبه بتزويرها[span_6](start_span)[span_6](end_span)."},
-  {n:"12",icon:art.fireworks,title:"الألعاب والمواد النارية",short:"محظورة لخطورتها",tag:"محظور لخطورتها",r:0,detail:"تشمل الألعاب النارية والمفرقعات والمواد القابلة للاشتعال أو الانفجار نظراً لخطورتها العالية على الشحنات والمركبات[span_7](start_span)[span_7](end_span)."},
-  {n:"13",icon:art.magic,title:"أدوات السحر والشعوذة",short:"محظورة قطعاً",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن أو تداول أي مواد أو أدوات أو طقوس تتعلق بالسحر والشعوذة[span_8](start_span)[span_8](end_span)."},
-  {n:"14",icon:art.sim,title:"شرائح الاتصال (SIM CARDS)",short:"محظورة ضمن الشحن",tag:"محظور ضمن الشحن",r:0,detail:"يُمنع شحن شرائح الاتصال (SIM Cards) ضمن الطرود المعتادة وفق ضوابط النقل[span_9](start_span)[span_9](end_span)."},
-  {n:"15",icon:art.antiquity,title:"الآثار والمقتنيات الأثرية",short:"محظورة بموجب القوانين",tag:"محظور قانونياً",r:0,detail:"يُمنع نقل أو شحن القطع الأثرية والمقتنيات التراثية المحمية بالقانون[span_10](start_span)[span_10](end_span)."},
-  {n:"16",icon:art.threat,title:"مواد التهديد أو الابتزاز",short:"محظورة ويعرّض صاحبها للمساءلة",tag:"محظور ويعرّض للمساءلة",r:0,detail:"يُمنع إرسال أو نقل أي مواد أو رسائل أو وسائط تتضمن تهديداً أو ابتزازاً، ويعرّض ذلك صاحبها للمساءلة القانونية المباشرة[span_11](start_span)[span_11](end_span)."},
-  {n:"17",icon:art.drugs,title:"المواد المخدرة والممنوعة",short:"محظورة وتسلم للجهات المختصة",tag:"محظور وتسلم للجهات المختصة",r:0,detail:"يُمنع منعاً باتاً نقل أي مواد مخدرة أو مؤثرات عقلية أو ممنوعات، وفي حال ضبطها يتم تسليمها فوراً للجهات المختصة[span_12](start_span)[span_12](end_span)."},
-  {n:"18",icon:art.vape,title:"الفيب والسجائر الإلكترونية والمعسّل",short:"محظورة ضمن ضوابط النقل",tag:"محظور ضمن ضوابط النقل",r:0,detail:"تشمل أجهزة الفيب والسجائر الإلكترونية والسوائل الخاصة بها، والمعسّل ومنتجات التبغ ضمن قائمة المواد المحظور نقلها[span_13](start_span)[span_13](end_span)."},
-  {n:"19",icon:art.expired,title:"المواد منتهية الصلاحية",short:"محظورة حفاظاً على السلامة",tag:"محظور حفاظاً على السلامة",r:0,detail:"يُمنع شحن أي منتجات غذائية أو تجميلية أو استهلاكية منتهية الصلاحية حفاظاً على سلامة المستلم[span_14](start_span)[span_14](end_span)."}
+  {n:"11",icon:art.cash,title:"النقود والعملات المزورة",short:"محظور نقلها أو استلامها",tag:"محظور قطعاً",r:0,detail:"يُمنع منعاً باتاً نقل أو تداول النقود والعملات المزورة أو المشتبه بتزويرها."},
+  {n:"12",icon:art.fireworks,title:"الألعاب والمواد النارية",short:"محظورة لخطورتها",tag:"محظور لخطورتها",r:0,detail:"تشمل الألعاب النارية والمفرقعات والمواد القابلة للاشتعال أو الانفجار نظراً لخطورتها العالية على الشحنات والمركبات."},
+  {n:"13",icon:art.magic,title:"أدوات السحر والشعوذة",short:"محظورة قطعاً",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن أو تداول أي مواد أو أدوات أو طقوس تتعلق بالسحر والشعوذة."},
+  {n:"14",icon:art.sim,title:"شرائح الاتصال (SIM CARDS)",short:"محظورة ضمن الشحن",tag:"محظور ضمن الشحن",r:0,detail:"يُمنع شحن شرائح الاتصال (SIM Cards) ضمن الطرود المعتادة وفق ضوابط النقل."},
+  {n:"15",icon:art.antiquity,title:"الآثار والمقتنيات الأثرية",short:"محظورة بموجب القوانين",tag:"محظور قانونياً",r:0,detail:"يُمنع نقل أو شحن القطع الأثرية والمقتنيات التراثية المحمية بالقانون."},
+  {n:"16",icon:art.threat,title:"مواد التهديد أو الابتزاز",short:"محظورة ويعرّض صاحبها للمساءلة",tag:"محظور ويعرّض للمساءلة",r:0,detail:"يُمنع إرسال أو نقل أي مواد أو رسائل أو وسائط تتضمن تهديداً أو ابتزازاً، ويعرّض ذلك صاحبها للمساءلة القانونية المباشرة."},
+  {n:"17",icon:art.drugs,title:"المواد المخدرة والممنوعة",short:"محظورة وتسلم للجهات المختصة",tag:"محظور وتسلم للجهات المختصة",r:0,detail:"يُمنع منعاً باتاً نقل أي مواد مخدرة أو مؤثرات عقلية أو ممنوعات، وفي حال ضبطها يتم تسليمها فوراً للجهات المختصة."},
+  {n:"18",icon:art.vape,title:"الفيب والسجائر الإلكترونية والمعسّل",short:"محظورة ضمن ضوابط النقل",tag:"محظور ضمن ضوابط النقل",r:0,detail:"تشمل أجهزة الفيب والسجائر الإلكترونية والسوائل الخاصة بها، والمعسّل ومنتجات التبغ ضمن قائمة المواد المحظور نقلها."},
+  {n:"19",icon:art.expired,title:"المواد منتهية الصلاحية",short:"محظورة حفاظاً على السلامة",tag:"محظور حفاظاً على السلامة",r:0,detail:"يُمنع شحن أي منتجات غذائية أو تجميلية أو استهلاكية منتهية الصلاحية حفاظاً على سلامة المستلم."}
 ];
 
 document.getElementById('bg').innerHTML=detailedItems.map((it,idx)=>`
@@ -589,6 +870,13 @@ function openBanModal(idx){
   tag.className='ban-status'+(it.r?' r':'');
   document.getElementById('mDetail').textContent=it.detail;
   document.getElementById('banModal').classList.add('on');
+}
+
+async function copyText(val, btn){
+  try{
+    await navigator.clipboard.writeText(val);
+    if(btn){ const old=btn.textContent; btn.textContent='✅ تم'; setTimeout(()=>btn.textContent=old, 1400); }
+  }catch(_){ if(btn) btn.textContent=val; }
 }
 
 document.getElementById('cp').onclick=async e=>{
