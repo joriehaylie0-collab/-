@@ -38,7 +38,7 @@ a{color:inherit}
 
 .view-hidden{display:none !important}
 
-/* شاشة رسم شعار الوسيط خلال 10 ثوانٍ ثم إخفاؤه ليظهر الموقع وصورة الشعار */
+/* شاشة رسم الشعار الأصلي بمدة 10 ثوانٍ ثم إخفاؤها قبل فتح الموقع وظهور صورة الشعار */
 #logoFormation{
   position:fixed;inset:0;z-index:260;
   background:#1b4596;
@@ -50,7 +50,7 @@ a{color:inherit}
   opacity:0;transform:scale(1.02);visibility:hidden;pointer-events:none;
 }
 .formation-stage{
-  position:relative;width:220px;height:190px;
+  position:relative;width:230px;height:210px;
   display:flex;align-items:center;justify-content:center;
   margin-bottom:8px;
   transition:opacity .3s ease;
@@ -61,44 +61,46 @@ a{color:inherit}
   opacity:0;
 }
 .waseet-draw-svg{
-  width:210px;height:185px;
+  width:220px;height:200px;
   overflow:visible;
 }
-.logo-outline{
+.trace-line{
   fill:none;
   stroke:#ffffff;
   stroke-linecap:round;
   stroke-linejoin:round;
-  stroke-dasharray:600;
-  stroke-dashoffset:600;
+  stroke-dasharray:520;
+  stroke-dashoffset:520;
 }
-.logo-solid{
+.real-part{
   fill:#ffffff;
   opacity:0;
 }
-.logo-label{
+.real-word{
   fill:#ffffff;
   font-family:'Cairo',sans-serif;
   font-weight:800;
   opacity:0;
+  transform:translateY(6px);
 }
 
-/* تسلسل 10 ثوانٍ: رسم الكرة والشبكة، الهلال والقاعدة، ثم Waseet والوسيط */
-.l-outer{stroke-width:3.2;animation:traceLogo 1.2s ease .2s forwards}
-.l-grid-a{stroke-width:2.6;animation:traceLogo .9s ease 1.1s forwards}
-.l-grid-b{stroke-width:2.6;animation:traceLogo .9s ease 1.7s forwards}
-.l-grid-c{stroke-width:2.6;animation:traceLogo .9s ease 2.2s forwards}
-.l-crescent{stroke-width:4.2;animation:traceLogo 1.4s ease 2.8s forwards}
-.l-chevron{stroke-width:3.6;animation:traceLogo 1.2s ease 4.0s forwards}
-.l-mark-fill{animation:solidAppear .7s ease 5.0s forwards}
+/* تسلسل 10 ثوانٍ يرسم ملامح الشعار الحقيقي ويُظهر عناصره تدريجياً */
+.t-globe{stroke-width:3.2;animation:trace10s 1.2s ease .2s forwards}
+.t-grid{stroke-width:2.4;animation:trace10s 1.4s ease 1.1s forwards}
+.t-crescent{stroke-width:4.2;animation:trace10s 1.5s ease 2.3s forwards}
+.t-arrow{stroke-width:3.4;animation:trace10s 1.2s ease 3.6s forwards}
 
-.l-en{font-size:30px;letter-spacing:.5px;animation:textAppear .9s ease 5.8s forwards}
-.l-ar{font-size:27px;animation:textAppear .9s ease 7.0s forwards}
+.r-globe{animation:showPart .8s ease 4.5s forwards}
+.r-crescent{animation:showPart .85s ease 5.1s forwards}
+.r-arrow{animation:showPart .75s ease 5.6s forwards}
+
+.r-en{font-size:32px;font-style:italic;letter-spacing:.4px;animation:showWord .9s ease 6.2s forwards}
+.r-ar{font-size:28px;animation:showWord .9s ease 7.2s forwards}
 
 .formation-brand{
   margin-top:6px;
   opacity:0;transform:translateY(8px);
-  animation:textAppear .9s ease 8.0s forwards;
+  animation:showWord .9s ease 8.1s forwards;
   transition:opacity .3s ease;
 }
 .formation-brand .company-name{
@@ -127,16 +129,16 @@ a{color:inherit}
 }
 .formation-skip:hover{background:rgba(255,255,255,.25)}
 
-@keyframes traceLogo{
-  0%{stroke-dashoffset:600;opacity:.35}
+@keyframes trace10s{
+  0%{stroke-dashoffset:520;opacity:.35}
   100%{stroke-dashoffset:0;opacity:1}
 }
-@keyframes solidAppear{
+@keyframes showPart{
   0%{opacity:0}
   100%{opacity:1}
 }
-@keyframes textAppear{
-  0%{opacity:0;transform:translateY(8px)}
+@keyframes showWord{
+  0%{opacity:0;transform:translateY(6px)}
   100%{opacity:1;transform:translateY(0)}
 }
 @keyframes bar10s{
@@ -178,7 +180,7 @@ a{color:inherit}
   padding:3px 14px;font:700 12.5px Cairo;margin-bottom:12px;
 }
 .portal-card img.main-logo{
-  width:88px;height:88px;object-fit:cover;border-radius:20px;
+  width:90px;height:90px;object-fit:cover;border-radius:20px;
   border:2px solid rgba(255,255,255,.35);
   box-shadow:0 12px 26px rgba(0,0,0,.3);
 }
@@ -513,34 +515,45 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 </head>
 <body class="gate-active">
 
-<!-- شاشة رسم شعار الوسيط بمدة 10 ثوانٍ ثم إخفاؤه ليظهر الموقع وصورة الشعار -->
+<!-- شاشة رسم الشعار الأصلي بمدة 10 ثوانٍ ثم إخفاؤها ليفتح الموقع وتظهر صورة الشعار -->
 <div id="logoFormation" aria-label="رسم شعار شركة الوسيط للتوصيل السريع">
   <div class="formation-stage">
-    <svg class="waseet-draw-svg" viewBox="0 0 210 175" aria-hidden="true">
+    <svg class="waseet-draw-svg" viewBox="0 0 220 190" aria-hidden="true">
       <defs>
-        <clipPath id="waseetGlobeClip">
-          <circle cx="105" cy="54" r="34"/>
+        <clipPath id="origGlobeClip">
+          <circle cx="112" cy="54" r="36"/>
         </clipPath>
       </defs>
 
-      <!-- الكرة الكروية الشبكية -->
-      <g clip-path="url(#waseetGlobeClip)">
-        <circle class="logo-solid l-mark-fill" cx="105" cy="54" r="34"/>
-        <circle class="logo-outline l-outer" cx="105" cy="54" r="34" stroke="#1b4596"/>
-        <path class="logo-outline l-grid-a" d="M66 42 C92 35, 124 38, 146 49" stroke="#1b4596"/>
-        <path class="logo-outline l-grid-b" d="M68 61 C96 54, 126 57, 144 68" stroke="#1b4596"/>
-        <path class="logo-outline l-grid-c" d="M97 18 C88 41, 88 68, 97 92" stroke="#1b4596"/>
-        <path class="logo-outline l-grid-c" d="M120 18 C113 41, 113 68, 120 92" stroke="#1b4596"/>
+      <!-- خطوط رسم أولية للكرة والشبكة والهلال والسهم -->
+      <circle class="trace-line t-globe" cx="112" cy="54" r="36"/>
+      <path class="trace-line t-grid" d="M74 44 C102 36, 134 38, 154 48 M76 62 C104 54, 136 56, 152 66 M102 18 C92 42, 92 68, 102 90 M124 18 C116 42, 116 68, 124 90"/>
+      <path class="trace-line t-crescent" d="M68 54 C68 82, 88 99, 114 99 C138 99, 155 82, 155 56"/>
+      <path class="trace-line t-arrow" d="M84 114 L112 88 L140 114 M94 118 L112 101 L130 118"/>
+
+      <!-- الكرة الأرضية المائلة المقسّمة إلى قطع كروية باللون الأبيض -->
+      <g class="real-part r-globe" clip-path="url(#origGlobeClip)" transform="rotate(-10 112 54)">
+        <path d="M74 14 H98 V38 H74 Z"/>
+        <path d="M102 14 H122 V38 H102 Z"/>
+        <path d="M126 14 H152 V38 H126 Z"/>
+
+        <path d="M74 42 H98 V64 H74 Z"/>
+        <path d="M102 42 H122 V64 H102 Z"/>
+        <path d="M126 42 H152 V64 H126 Z"/>
+
+        <path d="M74 68 H98 V92 H74 Z"/>
+        <path d="M102 68 H122 V92 H102 Z"/>
+        <path d="M126 68 H152 V92 H126 Z"/>
       </g>
 
-      <!-- القاعدة الهلالية الحاضنة للكرة -->
-      <path class="logo-solid l-mark-fill" d="M67 56 C67 78, 84 94, 105 94 C126 94, 143 78, 143 56 C140 73, 126 84, 109 84 L86 65 L105 83 L124 65 L137 78 C130 88, 118 94, 105 94 C87 94, 73 80, 71 62 L87 76 L105 57 L123 76 L130 70 L105 46 L80 70 Z"/>
-      <path class="logo-outline l-crescent" d="M68 58 C68 79, 84 94, 105 94 C126 94, 142 79, 142 58"/>
-      <path class="logo-outline l-chevron" d="M80 70 L105 46 L130 70 M88 77 L105 60 L122 77"/>
+      <!-- الهلال الأبيض العريض ذو القمة المثلثة والزاوية السفلية المتصاعدة -->
+      <path class="real-part r-crescent" d="M68 52 C66 80, 84 98, 112 98 L112 77 L93 90 C80 86, 72 72, 72 52 Z"/>
+      <path class="real-part r-crescent" d="M156 54 C157 81, 138 98, 112 98 L112 77 L131 90 C143 85, 151 72, 151 54 Z"/>
+      <path class="real-part r-arrow" d="M83 114 L112 87 L141 114 L135 117 L112 96 L89 117 Z M95 118 L112 102 L129 118 L124 120 L112 109 L100 120 Z"/>
 
-      <!-- اسم الشعار بالإنجليزية والعربية -->
-      <text class="logo-label l-en" x="105" y="124" text-anchor="middle">Waseet</text>
-      <text class="logo-label l-ar" x="105" y="153" text-anchor="middle">الوسيط</text>
+      <!-- كلمة Waseet والوسيط -->
+      <text class="real-word r-en" x="112" y="148" text-anchor="middle">Waseet</text>
+      <text class="real-word r-ar" x="112" y="178" text-anchor="middle">الوسيط</text>
     </svg>
   </div>
 
