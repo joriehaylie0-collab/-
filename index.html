@@ -38,7 +38,7 @@ a{color:inherit}
 
 .view-hidden{display:none !important}
 
-/* حركة امتداد الخطوط وتشكل الشعار من العدم */
+/* رسم ملامح شعار الوسيط خطوة بخطوة من العدم */
 #logoFormation{
   position:fixed;inset:0;z-index:260;
   background:radial-gradient(circle at 50% 42%, #1d479c 0%, #07132c 80%);
@@ -50,43 +50,41 @@ a{color:inherit}
   opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none;
 }
 .formation-stage{
-  position:relative;width:196px;height:196px;
+  position:relative;width:168px;height:168px;
   display:flex;align-items:center;justify-content:center;
   margin-bottom:16px;
 }
-.trace-svg{
-  position:absolute;inset:0;width:100%;height:100%;
+.emblem-svg{
+  position:relative;z-index:2;
+  width:136px;height:136px;
   overflow:visible;
 }
-.trace-line{
-  stroke:var(--amber-l);
-  stroke-linecap:round;
+.draw-path{
   fill:none;
+  stroke:#ffffff;
+  stroke-linecap:round;
+  stroke-linejoin:round;
   stroke-dasharray:260;
   stroke-dashoffset:260;
-  animation:drawExtension 1.15s cubic-bezier(.22,1,.36,1) forwards;
 }
-.trace-line.l2{stroke:#ffffff;stroke-dasharray:240;stroke-dashoffset:240;animation-delay:.12s}
-.trace-line.l3{stroke:var(--amber);stroke-dasharray:240;stroke-dashoffset:240;animation-delay:.22s}
-.trace-frame{
-  stroke:var(--amber-l);
-  stroke-width:2.4;
-  fill:none;
-  stroke-dasharray:520;
-  stroke-dashoffset:520;
-  animation:drawFrame .95s cubic-bezier(.22,1,.36,1) .48s forwards;
-}
+.draw-path.p1{stroke-width:2.5;animation:strokeDraw .65s ease .05s forwards}
+.draw-path.p2{stroke-width:2.1;animation:strokeDraw .55s ease .35s forwards}
+.draw-path.p3{stroke-width:2.1;animation:strokeDraw .55s ease .58s forwards}
+.draw-path.p4{stroke-width:2.1;animation:strokeDraw .55s ease .80s forwards}
+.draw-path.p5{stroke:var(--amber-l);stroke-width:3.2;animation:strokeDraw .7s ease 1.02s forwards}
+.draw-path.p6{stroke:#ffffff;stroke-width:2.2;animation:strokeDraw .65s ease 1.25s forwards}
+
 .formation-logo{
-  position:relative;z-index:2;
-  width:116px;height:116px;object-fit:cover;border-radius:24px;
+  position:absolute;z-index:3;
+  width:128px;height:128px;object-fit:cover;border-radius:26px;
   border:2px solid rgba(255,255,255,.45);
   box-shadow:0 16px 38px rgba(0,0,0,.45);
-  opacity:0;transform:scale(.82);
-  animation:revealFormedLogo .65s ease .88s forwards;
+  opacity:0;transform:scale(.92);
+  animation:revealRealLogo .65s ease 1.65s forwards;
 }
 .formation-brand{
   opacity:0;transform:translateY(14px);
-  animation:titleReveal .7s ease 1.05s forwards;
+  animation:titleReveal .7s ease 1.85s forwards;
 }
 .formation-brand .company-name{
   font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(22px,5.5vw,31px);
@@ -102,20 +100,16 @@ a{color:inherit}
   margin-top:24px;background:rgba(255,255,255,.12);color:#e2ecff;
   border:1px solid rgba(255,255,255,.28);border-radius:999px;
   padding:6px 18px;font:700 12.5px Cairo;cursor:pointer;
-  opacity:0;animation:titleReveal .45s ease 1.15s forwards;
+  opacity:0;animation:titleReveal .45s ease 1.2s forwards;
 }
 .formation-skip:hover{background:rgba(255,255,255,.22)}
 
-@keyframes drawExtension{
-  0%{stroke-dashoffset:260;opacity:.25}
+@keyframes strokeDraw{
+  0%{stroke-dashoffset:260;opacity:.35}
   100%{stroke-dashoffset:0;opacity:1}
 }
-@keyframes drawFrame{
-  0%{stroke-dashoffset:520;opacity:.35}
-  100%{stroke-dashoffset:0;opacity:1}
-}
-@keyframes revealFormedLogo{
-  0%{opacity:0;transform:scale(.82)}
+@keyframes revealRealLogo{
+  0%{opacity:0;transform:scale(.92)}
   100%{opacity:1;transform:scale(1)}
 }
 @keyframes titleReveal{
@@ -473,14 +467,21 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 </head>
 <body class="gate-active">
 
-<!-- حركة امتداد الخطوط وتشكل الشعار من العدم -->
+<!-- رسم معالم الشعار خطوة بخطوة من العدم -->
 <div id="logoFormation" aria-label="شركة الوسيط للتوصيل السريع">
   <div class="formation-stage">
-    <svg class="trace-svg" viewBox="0 0 196 196" aria-hidden="true">
-      <line class="trace-line" x1="0" y1="98" x2="196" y2="98" stroke-width="1.8"/>
-      <line class="trace-line l2" x1="98" y1="0" x2="98" y2="196" stroke-width="1.8"/>
-      <line class="trace-line l3" x1="18" y1="18" x2="178" y2="178" stroke-width="1.6"/>
-      <rect class="trace-frame" x="34" y="34" width="128" height="128" rx="28"/>
+    <svg class="emblem-svg" viewBox="0 0 120 120" aria-hidden="true">
+      <!-- دائرة الكرة الأرضية -->
+      <circle class="draw-path p1" cx="60" cy="64" r="34"/>
+      <!-- خط الاستواء -->
+      <line class="draw-path p2" x1="26" y1="64" x2="94" y2="64"/>
+      <!-- خطوط الطول المنحنية -->
+      <path class="draw-path p3" d="M60 30 Q43 64 60 98"/>
+      <path class="draw-path p4" d="M60 30 Q77 64 60 98"/>
+      <!-- قوس/موجة الشعار العلوية -->
+      <path class="draw-path p5" d="M22 44 Q60 12 98 44"/>
+      <!-- قوس المسار السفلي -->
+      <path class="draw-path p6" d="M30 84 Q60 106 90 84"/>
     </svg>
     <img class="formation-logo" src="logo.jpg" alt="شعار شركة الوسيط">
   </div>
@@ -705,7 +706,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 <script>
 const PHONE="07844441486";
 
-/* حركة امتداد الخطوط وتشكل الشعار قبل عرض البوابة */
+/* رسم معالم الشعار خطوة بخطوة ثم إظهار البوابة */
 const logoFormation=document.getElementById('logoFormation');
 const skipFormation=document.getElementById('skipFormation');
 function finishFormation(){
@@ -717,7 +718,7 @@ if(logoFormation){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){
     finishFormation();
   }else{
-    setTimeout(finishFormation, 2350);
+    setTimeout(finishFormation, 2950);
   }
 }
 
