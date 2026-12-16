@@ -348,15 +348,14 @@ section.branches-theme{
 .branch-info-col{text-align:right;flex:1}
 .branch-name{font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;color:#0f172a;line-height:1.35}
 .branch-addr{font-size:13.5px;color:#334155;margin-top:3px;line-height:1.55}
-.branch-badge{
-  flex:none;width:54px;height:54px;border-radius:14px;
-  background:#eef4ff;border:1px solid #c7d8f8;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 10px rgba(16,34,74,.06);
+.branch-img{
+  flex:none;width:62px;height:62px;border-radius:50%;
+  object-fit:cover;border:2px solid #c7d8f8;background:#f8fafc;
+  cursor:zoom-in;box-shadow:0 4px 10px rgba(16,34,74,.12);
 }
 @media(max-width:600px){
   .branch-card{flex-wrap:wrap}
-  .branch-badge{width:46px;height:46px}
+  .branch-img{width:54px;height:54px}
 }
 .branches-footer-note{
   text-align:left;margin-top:16px;font-family:'Cairo',sans-serif;
@@ -929,29 +928,17 @@ function renderReports(filter=""){
 renderReports();
 document.getElementById('repSearch').addEventListener('input', e=>renderReports(e.target.value));
 
-/* أيقونات نظيفة ومرتبة لكل فرع دون الاعتماد على صور خارجية قد تظهر غير واضحة */
-const branchIcons = {
-  basra: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M5 24C10 21 14 27 18 24C22 21 26 27 31 24" stroke="#1a4089" stroke-width="2.2" stroke-linecap="round"/><path d="M18 8V22M18 8L26 17H18M18 11L12 17H18" fill="#1a4089"/><path d="M25 11L30 17H25Z" fill="#d97706"/></svg>`,
-  erbil: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M6 26L11 16H25L30 26H6Z" fill="#1a4089"/><rect x="13" y="12" width="10" height="4" rx="1" fill="#f5a524"/><path d="M16 26V20H20V26" fill="#eef4ff"/></svg>`,
-  mosul: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M12 27V11C12 8.5 16 8.5 16 11V27" stroke="#1a4089" stroke-width="2.4" stroke-linecap="round"/><path d="M12 15H16M12 19H16M12 23H16" stroke="#f5a524" stroke-width="1.6"/><path d="M20 27V19C20 15 28 15 28 19V27H20Z" fill="#1a4089"/></svg>`,
-  diyala: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M5 24H31" stroke="#1a4089" stroke-width="2.2" stroke-linecap="round"/><path d="M8 24C8 17 14 17 14 24M15 24C15 16 21 16 21 24M22 24C22 17 28 17 28 24" stroke="#1a4089" stroke-width="2.2"/><circle cx="18" cy="11" r="3" fill="#f5a524"/></svg>`,
-  karbala: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M10 26V19C10 13 26 13 26 19V26H10Z" fill="#1a4089"/><circle cx="18" cy="11" r="2.2" fill="#f5a524"/><rect x="8" y="13" width="2.4" height="13" fill="#f5a524"/><rect x="25.6" y="13" width="2.4" height="13" fill="#f5a524"/></svg>`,
-  babil: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M6 26V13H12V10H24V13H30V26H21V20C21 18 15 18 15 20V26H6Z" fill="#1a4089"/><rect x="14" y="13" width="8" height="2" fill="#f5a524"/></svg>`,
-  najaf: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M9 26V20C9 13 27 13 27 20V26H9Z" fill="#1a4089"/><path d="M14 15C14 10 22 10 22 15" fill="#f5a524"/><rect x="7" y="25" width="22" height="2.5" rx="1" fill="#1a4089"/></svg>`,
-  diwaniyah: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M18 7L12 27H16L18 16L20 27H24L18 7Z" fill="#1a4089"/><circle cx="18" cy="14" r="3.2" fill="#fff" stroke="#f5a524" stroke-width="1.8"/><path d="M7 27H29" stroke="#1a4089" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-  office: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect x="9" y="8" width="18" height="20" rx="3" fill="#1a4089"/><rect x="13" y="12" width="3.5" height="3.5" rx=".8" fill="#f5a524"/><rect x="19.5" y="12" width="3.5" height="3.5" rx=".8" fill="#f5a524"/><rect x="13" y="18" width="3.5" height="3.5" rx=".8" fill="#eef4ff"/><rect x="19.5" y="18" width="3.5" height="3.5" rx=".8" fill="#eef4ff"/></svg>`
-};
-
-function getBranchIcon(name){
-  if(name.includes("البصرة")) return branchIcons.basra;
-  if(name.includes("أربيل")) return branchIcons.erbil;
-  if(name.includes("الموصل")) return branchIcons.mosul;
-  if(name.includes("ديالى")) return branchIcons.diyala;
-  if(name.includes("كربلاء")) return branchIcons.karbala;
-  if(name.includes("بابل")) return branchIcons.babil;
-  if(name.includes("النجف")) return branchIcons.najaf;
-  if(name.includes("الديوانية")) return branchIcons.diwaniyah;
-  return branchIcons.office;
+/* ربط صور المحافظات المرسلة بأسماء ملفات ثابتة بجانب index.html */
+function getBranchImg(name){
+  if(name.includes("البصرة")) return "branch-basra.jpg";
+  if(name.includes("أربيل")) return "branch-erbil.jpg";
+  if(name.includes("الموصل")) return "branch-mosul.jpg";
+  if(name.includes("ديالى")) return "branch-diyala.jpg";
+  if(name.includes("كربلاء")) return "branch-karbala.jpg";
+  if(name.includes("بابل")) return "branch-babil.jpg";
+  if(name.includes("النجف")) return "branch-najaf.jpg";
+  if(name.includes("الديوانية")) return "branch-diwaniyah.jpg";
+  return "";
 }
 
 /* أرقام وعناوين مكاتب المحافظات مع اتصال وواتساب لكل فرع */
@@ -993,6 +980,10 @@ function renderBranches(filter=""){
   const list=branchesData.filter(b=>!q || b.name.toLowerCase().includes(q) || b.addr.toLowerCase().includes(q) || b.phone.includes(q));
   document.getElementById('branchList').innerHTML=list.map(b=>{
     const rawTel=b.phone.replace(/[^0-9]/g,'');
+    const imgSrc=getBranchImg(b.name);
+    const imgHtml=imgSrc
+      ? `<img class="branch-img" src="${imgSrc}" alt="${b.name}" onclick="lb(this.src)" onerror="this.style.display='none'">`
+      : '';
     return `
       <article class="branch-card">
         <div class="branch-phone-col">
@@ -1006,7 +997,7 @@ function renderBranches(filter=""){
           <div class="branch-name">${b.name}</div>
           <div class="branch-addr">${b.addr}</div>
         </div>
-        <div class="branch-badge" aria-hidden="true">${getBranchIcon(b.name)}</div>
+        ${imgHtml}
       </article>`;
   }).join('');
 }
