@@ -38,10 +38,10 @@ a{color:inherit}
 
 .view-hidden{display:none !important}
 
-/* شاشة رسم الشعار المستخرج من صورة logo.jpg خلال 10 ثوانٍ ثم إخفاؤها ليظهر الموقع */
+/* شاشة افتتاحية احترافية مدتها 10 ثوانٍ بدون إطار مربع يقطع الخلفية */
 #logoFormation{
   position:fixed;inset:0;z-index:260;
-  background:#1b4596;
+  background:radial-gradient(circle at 50% 34%, #2556b3 0%, #163a82 58%, #0c204a 100%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:24px;text-align:center;color:#fff;overflow:hidden;touch-action:none;
   transition:opacity .45s ease, transform .45s ease, visibility .45s ease;
@@ -50,12 +50,9 @@ a{color:inherit}
   opacity:0;transform:scale(1.02);visibility:hidden;pointer-events:none;
 }
 .formation-stage{
-  position:relative;width:min(240px,70vw);height:min(240px,70vw);
+  position:relative;width:190px;height:190px;
   display:flex;align-items:center;justify-content:center;
-  margin-bottom:10px;
-  border-radius:24px;
-  overflow:hidden;
-  box-shadow:0 16px 36px rgba(4,12,34,.35);
+  margin-bottom:12px;
   transition:opacity .3s ease;
 }
 #logoFormation.finishing .formation-stage,
@@ -63,37 +60,71 @@ a{color:inherit}
 #logoFormation.finishing .formation-progress-wrap{
   opacity:0;
 }
-#logoTraceCanvas{
-  width:100%;height:100%;display:block;
+.intro-vector{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
 }
+.intro-stroke{
+  fill:none;stroke:rgba(255,255,255,.92);stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:460;stroke-dashoffset:460;
+}
+.s-ring{stroke-width:2.5;animation:drawIntro 1.4s cubic-bezier(.22,1,.36,1) .2s forwards}
+.s-arc1{stroke-width:2.2;stroke:var(--amber-l);animation:drawIntro 1.3s cubic-bezier(.22,1,.36,1) 1.0s forwards}
+.s-arc2{stroke-width:2.2;animation:drawIntro 1.3s cubic-bezier(.22,1,.36,1) 1.7s forwards}
+.s-base{stroke-width:3;animation:drawIntro 1.4s cubic-bezier(.22,1,.36,1) 2.5s forwards}
+
+.intro-real-logo{
+  position:relative;z-index:2;
+  width:136px;height:136px;object-fit:contain;border-radius:28px;
+  opacity:0;transform:scale(.88);
+  filter:drop-shadow(0 14px 28px rgba(4,12,34,.42));
+  animation:revealCleanLogo 2.4s cubic-bezier(.22,1,.36,1) 3.4s forwards;
+}
+
+@keyframes drawIntro{
+  0%{stroke-dashoffset:460;opacity:.25}
+  100%{stroke-dashoffset:0;opacity:1}
+}
+@keyframes revealCleanLogo{
+  0%{opacity:0;transform:scale(.88)}
+  65%{opacity:1;transform:scale(1.02)}
+  100%{opacity:1;transform:scale(1)}
+}
+
 .formation-brand{
   margin-top:6px;
+  opacity:0;transform:translateY(8px);
+  animation:fadeBrandIn .9s ease 4.8s forwards;
   transition:opacity .3s ease;
 }
 .formation-brand .company-name{
-  font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(19px,4.8vw,26px);
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(20px,5vw,27px);
   line-height:1.3;color:#fff;
 }
 .formation-brand .express-tag{
-  margin-top:6px;display:inline-block;
+  margin-top:8px;display:inline-block;
   font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(13.5px,3.6vw,16.5px);
-  color:var(--amber-l);background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 16px;
+  color:var(--amber-l);background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 18px;
 }
+@keyframes fadeBrandIn{
+  0%{opacity:0;transform:translateY(8px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+
 .formation-progress-wrap{
   width:min(220px,62vw);height:4px;border-radius:999px;
-  background:rgba(255,255,255,.2);overflow:hidden;margin-top:14px;
+  background:rgba(255,255,255,.18);overflow:hidden;margin-top:16px;
   transition:opacity .3s ease;
 }
 .formation-progress-bar{
   height:100%;width:0%;background:var(--amber);
 }
 .formation-skip{
-  margin-top:14px;background:rgba(255,255,255,.15);color:#fff;
-  border:1px solid rgba(255,255,255,.32);border-radius:999px;
+  margin-top:14px;background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;
   padding:5px 18px;font:700 12.5px Cairo;cursor:pointer;
 }
-.formation-skip:hover{background:rgba(255,255,255,.25)}
+.formation-skip:hover{background:rgba(255,255,255,.24)}
 
 /* البوابة الافتتاحية التفاعلية قبل التفاصيل */
 #portalGate{
@@ -302,9 +333,9 @@ section.branches-theme{
 
 .branch-list{display:grid;gap:12px}
 .branch-card{
-  background:#ffffff;color:#111827;border-radius:12px;
+  background:#ffffff;color:#111827;border-radius:14px;
   padding:14px 16px;box-shadow:0 8px 20px rgba(4,12,34,.25);
-  display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
 }
 .branch-phone-col{flex:none;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .branch-phone{
@@ -317,6 +348,16 @@ section.branches-theme{
 .branch-info-col{text-align:right;flex:1}
 .branch-name{font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;color:#0f172a;line-height:1.35}
 .branch-addr{font-size:13.5px;color:#334155;margin-top:3px;line-height:1.55}
+.branch-badge{
+  flex:none;width:54px;height:54px;border-radius:14px;
+  background:#eef4ff;border:1px solid #c7d8f8;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(16,34,74,.06);
+}
+@media(max-width:600px){
+  .branch-card{flex-wrap:wrap}
+  .branch-badge{width:46px;height:46px}
+}
 .branches-footer-note{
   text-align:left;margin-top:16px;font-family:'Cairo',sans-serif;
   font-weight:700;font-size:14px;color:#e2ecff;
@@ -464,10 +505,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 </head>
 <body class="gate-active">
 
-<!-- شاشة رسم الشعار المستخرج مباشرة من صورة logo.jpg خلال 10 ثوانٍ ثم إخفاؤها ليفتح الموقع -->
-<div id="logoFormation" aria-label="رسم شعار شركة الوسيط للتوصيل السريع">
+<!-- شاشة افتتاحية متقنة مدتها 10 ثوانٍ بدون مربع ظاهر ثم يفتح الموقع وتظهر صورة الشعار -->
+<div id="logoFormation" aria-label="شاشة افتتاحية لشركة الوسيط للتوصيل السريع">
   <div class="formation-stage">
-    <canvas id="logoTraceCanvas" width="240" height="240"></canvas>
+    <svg class="intro-vector" viewBox="0 0 190 190" aria-hidden="true">
+      <circle class="intro-stroke s-ring" cx="95" cy="95" r="76"/>
+      <path class="intro-stroke s-arc1" d="M29 95 A66 66 0 0 1 161 95"/>
+      <path class="intro-stroke s-arc2" d="M40 128 A68 68 0 0 0 150 128"/>
+      <path class="intro-stroke s-base" d="M62 152 Q95 168 128 152"/>
+    </svg>
+    <img class="intro-real-logo" src="logo.jpg" alt="شعار شركة الوسيط">
   </div>
 
   <div class="formation-brand">
@@ -482,7 +529,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   <button type="button" class="formation-skip" id="skipFormation">دخول مباشر إلى البوابة ←</button>
 </div>
 
-<!-- واجهة البوابة الافتتاحية بعد فتح الموقع للتاجر (وتظهر فيها صورة الشعار) -->
+<!-- واجهة البوابة الافتتاحية بعد فتح الموقع للتاجر -->
 <div id="portalGate" aria-label="البوابة الرئيسية لشركة الوسيط">
   <div class="glow-orb" id="glowOrb"></div>
   <div class="portal-card" id="portalCard">
@@ -726,14 +773,13 @@ document.addEventListener('click', function(e){
   }, 650);
 });
 
-/* رسم الشعار مستخرجاً مباشرة من صورة logo.jpg خلال 10 ثوانٍ ثم إخفاؤه ليفتح الموقع */
+/* شاشة افتتاحية متقنة لمدة 10 ثوانٍ ثم إخفاؤها ليفتح الموقع وتظهر صورة الشعار */
 const logoFormation=document.getElementById('logoFormation');
 const skipFormation=document.getElementById('skipFormation');
-const traceCanvas=document.getElementById('logoTraceCanvas');
 const formationBar=document.getElementById('formationBar');
 let formationTimer=null;
 let hideTimer=null;
-let animFrameId=null;
+let barRafId=null;
 let formationDoneFlag=false;
 
 function finishFormation(){
@@ -741,7 +787,8 @@ function finishFormation(){
   formationDoneFlag=true;
   if(formationTimer){ clearTimeout(formationTimer); formationTimer=null; }
   if(hideTimer){ clearTimeout(hideTimer); hideTimer=null; }
-  if(animFrameId){ cancelAnimationFrame(animFrameId); animFrameId=null; }
+  if(barRafId){ cancelAnimationFrame(barRafId); barRafId=null; }
+  if(formationBar) formationBar.style.width='100%';
   if(!logoFormation) return;
   logoFormation.classList.add('finishing');
   hideTimer=setTimeout(()=>{
@@ -749,165 +796,22 @@ function finishFormation(){
   }, 280);
 }
 
-function startLogoImageTrace(){
-  if(!traceCanvas) return;
-  const ctx=traceCanvas.getContext('2d');
-  const W=traceCanvas.width;
-  const H=traceCanvas.height;
-  const DURATION=10000;
-
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
-    if(formationBar) formationBar.style.width='100%';
-    finishFormation();
-    return;
-  }
-
-  const srcImg=new Image();
-  srcImg.crossOrigin='anonymous';
-  srcImg.src='logo.jpg';
-
-  const edgeCanvas=document.createElement('canvas');
-  edgeCanvas.width=W;
-  edgeCanvas.height=H;
-  const eCtx=edgeCanvas.getContext('2d');
-
-  const fullCanvas=document.createElement('canvas');
-  fullCanvas.width=W;
-  fullCanvas.height=H;
-  const fCtx=fullCanvas.getContext('2d');
-
-  let hasExtractedEdges=false;
-  let imgReady=false;
-
-  function drawFittedImage(targetCtx, img){
-    targetCtx.fillStyle='#1b4596';
-    targetCtx.fillRect(0,0,W,H);
-    const iw=img.naturalWidth || img.width || 1;
-    const ih=img.naturalHeight || img.height || 1;
-    const scale=Math.min(W/iw, H/ih);
-    const dw=iw*scale;
-    const dh=ih*scale;
-    const dx=(W-dw)/2;
-    const dy=(H-dh)/2;
-    targetCtx.drawImage(img, dx, dy, dw, dh);
-  }
-
-  function extractEdgesFromLogo(){
-    try{
-      drawFittedImage(fCtx, srcImg);
-      const imgData=fCtx.getImageData(0,0,W,H);
-      const data=imgData.data;
-      const lum=new Float32Array(W*H);
-      for(let i=0;i<W*H;i++){
-        const p=i*4;
-        lum[i]=0.299*data[p]+0.587*data[p+1]+0.114*data[p+2];
-      }
-
-      eCtx.clearRect(0,0,W,H);
-      const out=eCtx.createImageData(W,H);
-      const od=out.data;
-
-      // استخراج الحواف والتفاصيل الواضحة للشعار من الصورة نفسها
-      for(let y=1;y<H-1;y++){
-        for(let x=1;x<W-1;x++){
-          const idx=y*W+x;
-          const gx=Math.abs(lum[idx+1]-lum[idx-1]);
-          const gy=Math.abs(lum[idx+W]-lum[idx-W]);
-          const bright=lum[idx];
-          const edge=Math.hypot(gx,gy);
-          if(edge>22 || bright>195){
-            const strength=Math.min(255, Math.round(edge*2.6 + (bright>195 ? (bright-170)*2.2 : 0)));
-            const op=idx*4;
-            od[op]=255;
-            od[op+1]=255;
-            od[op+2]=255;
-            od[op+3]=strength;
-          }
-        }
-      }
-      eCtx.putImageData(out,0,0);
-      hasExtractedEdges=true;
-    }catch(_){
-      hasExtractedEdges=false;
-    }
-  }
-
-  srcImg.onload=()=>{
-    imgReady=true;
-    extractEdgesFromLogo();
-  };
-  srcImg.onerror=()=>{
-    imgReady=false;
-    hasExtractedEdges=false;
-  };
-
-  const t0=performance.now();
-  formationTimer=setTimeout(finishFormation, DURATION);
-
-  function frame(now){
-    if(formationDoneFlag) return;
-    const elapsed=now-t0;
-    const p=Math.min(1, elapsed/DURATION);
-    if(formationBar) formationBar.style.width=(p*100).toFixed(1)+'%';
-
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle='#1b4596';
-    ctx.fillRect(0,0,W,H);
-
-    // المرحلة 1 (0% -> 65%): رسم خطوط وحدود الشعار المستخرجة من الصورة الأصلية تدريجياً
-    const traceProg=Math.min(1, p/0.65);
-    if(hasExtractedEdges){
-      ctx.save();
-      ctx.beginPath();
-      // كشف مسح تدريجي ثنائي الاتجاه يبرز حدود الشعار المستخرجة
-      const sweepY=H*traceProg;
-      ctx.rect(0, 0, W, sweepY);
-      ctx.clip();
-      ctx.globalAlpha=0.95;
-      ctx.drawImage(edgeCanvas, 0, 0);
-      ctx.restore();
-
-      // خط مسح مضيء خفيف أثناء رسم الحواف
-      if(traceProg<1){
-        const sy=H*traceProg;
-        const grad=ctx.createLinearGradient(0, sy-12, 0, sy+12);
-        grad.addColorStop(0, 'rgba(255,208,120,0)');
-        grad.addColorStop(0.5, 'rgba(255,208,120,.65)');
-        grad.addColorStop(1, 'rgba(255,208,120,0)');
-        ctx.fillStyle=grad;
-        ctx.fillRect(0, sy-12, W, 24);
-      }
-    }
-
-    // المرحلة 2 (55% -> 100%): تعبئة وإظهار صورة الشعار الأصلية الكاملة بسلاسة
-    if(p>0.55 && imgReady){
-      const revealProg=Math.min(1, (p-0.55)/0.45);
-      ctx.save();
-      ctx.globalAlpha=revealProg;
-      ctx.drawImage(fullCanvas, 0, 0);
-      ctx.restore();
-    }else if(!imgReady && !hasExtractedEdges){
-      // رسم احتياطي بسيط إذا لم تُحمّل الصورة بعد
-      ctx.strokeStyle='#ffffff';
-      ctx.lineWidth=3;
-      ctx.beginPath();
-      ctx.arc(W/2, H/2, 58*Math.max(0.15, p), 0, Math.PI*2*p);
-      ctx.stroke();
-    }
-
-    if(p<1){
-      animFrameId=requestAnimationFrame(frame);
-    }else{
-      finishFormation();
-    }
-  }
-
-  animFrameId=requestAnimationFrame(frame);
-}
-
 if(logoFormation){
   if(skipFormation) skipFormation.onclick=finishFormation;
-  startLogoImageTrace();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+    finishFormation();
+  }else{
+    const DURATION=10000;
+    const t0=performance.now();
+    formationTimer=setTimeout(finishFormation, DURATION);
+    function updateBar(now){
+      if(formationDoneFlag) return;
+      const p=Math.min(1, (now-t0)/DURATION);
+      if(formationBar) formationBar.style.width=(p*100).toFixed(1)+'%';
+      if(p<1) barRafId=requestAnimationFrame(updateBar);
+    }
+    barRafId=requestAnimationFrame(updateBar);
+  }
 }
 
 /* التحكم بالبوابة الافتتاحية وإظهار القسم المختار فقط */
@@ -1025,6 +929,31 @@ function renderReports(filter=""){
 renderReports();
 document.getElementById('repSearch').addEventListener('input', e=>renderReports(e.target.value));
 
+/* أيقونات نظيفة ومرتبة لكل فرع دون الاعتماد على صور خارجية قد تظهر غير واضحة */
+const branchIcons = {
+  basra: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M5 24C10 21 14 27 18 24C22 21 26 27 31 24" stroke="#1a4089" stroke-width="2.2" stroke-linecap="round"/><path d="M18 8V22M18 8L26 17H18M18 11L12 17H18" fill="#1a4089"/><path d="M25 11L30 17H25Z" fill="#d97706"/></svg>`,
+  erbil: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M6 26L11 16H25L30 26H6Z" fill="#1a4089"/><rect x="13" y="12" width="10" height="4" rx="1" fill="#f5a524"/><path d="M16 26V20H20V26" fill="#eef4ff"/></svg>`,
+  mosul: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M12 27V11C12 8.5 16 8.5 16 11V27" stroke="#1a4089" stroke-width="2.4" stroke-linecap="round"/><path d="M12 15H16M12 19H16M12 23H16" stroke="#f5a524" stroke-width="1.6"/><path d="M20 27V19C20 15 28 15 28 19V27H20Z" fill="#1a4089"/></svg>`,
+  diyala: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M5 24H31" stroke="#1a4089" stroke-width="2.2" stroke-linecap="round"/><path d="M8 24C8 17 14 17 14 24M15 24C15 16 21 16 21 24M22 24C22 17 28 17 28 24" stroke="#1a4089" stroke-width="2.2"/><circle cx="18" cy="11" r="3" fill="#f5a524"/></svg>`,
+  karbala: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M10 26V19C10 13 26 13 26 19V26H10Z" fill="#1a4089"/><circle cx="18" cy="11" r="2.2" fill="#f5a524"/><rect x="8" y="13" width="2.4" height="13" fill="#f5a524"/><rect x="25.6" y="13" width="2.4" height="13" fill="#f5a524"/></svg>`,
+  babil: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M6 26V13H12V10H24V13H30V26H21V20C21 18 15 18 15 20V26H6Z" fill="#1a4089"/><rect x="14" y="13" width="8" height="2" fill="#f5a524"/></svg>`,
+  najaf: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M9 26V20C9 13 27 13 27 20V26H9Z" fill="#1a4089"/><path d="M14 15C14 10 22 10 22 15" fill="#f5a524"/><rect x="7" y="25" width="22" height="2.5" rx="1" fill="#1a4089"/></svg>`,
+  diwaniyah: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M18 7L12 27H16L18 16L20 27H24L18 7Z" fill="#1a4089"/><circle cx="18" cy="14" r="3.2" fill="#fff" stroke="#f5a524" stroke-width="1.8"/><path d="M7 27H29" stroke="#1a4089" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  office: `<svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect x="9" y="8" width="18" height="20" rx="3" fill="#1a4089"/><rect x="13" y="12" width="3.5" height="3.5" rx=".8" fill="#f5a524"/><rect x="19.5" y="12" width="3.5" height="3.5" rx=".8" fill="#f5a524"/><rect x="13" y="18" width="3.5" height="3.5" rx=".8" fill="#eef4ff"/><rect x="19.5" y="18" width="3.5" height="3.5" rx=".8" fill="#eef4ff"/></svg>`
+};
+
+function getBranchIcon(name){
+  if(name.includes("البصرة")) return branchIcons.basra;
+  if(name.includes("أربيل")) return branchIcons.erbil;
+  if(name.includes("الموصل")) return branchIcons.mosul;
+  if(name.includes("ديالى")) return branchIcons.diyala;
+  if(name.includes("كربلاء")) return branchIcons.karbala;
+  if(name.includes("بابل")) return branchIcons.babil;
+  if(name.includes("النجف")) return branchIcons.najaf;
+  if(name.includes("الديوانية")) return branchIcons.diwaniyah;
+  return branchIcons.office;
+}
+
 /* أرقام وعناوين مكاتب المحافظات مع اتصال وواتساب لكل فرع */
 const branchesData=[
   {phone:"0774-444-4040", name:"البصرة - الطويسة", addr:"الطويسة - شارع اللجنة الاولمبية - مجاور عصير تايم"},
@@ -1077,6 +1006,7 @@ function renderBranches(filter=""){
           <div class="branch-name">${b.name}</div>
           <div class="branch-addr">${b.addr}</div>
         </div>
+        <div class="branch-badge" aria-hidden="true">${getBranchIcon(b.name)}</div>
       </article>`;
   }).join('');
 }
