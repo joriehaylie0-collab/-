@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شركة الوسيط للنقل العام — بوابة التاجر والفروع</title>
-<meta name="description" content="البوابة الرسمية للتاجر: الدليل الرقمي لمكتب الموصل، أرقام تبليغات المحافظات، وأرقام وعناوين مكاتب المحافظات لشركة الوسيط.">
-<meta property="og:title" content="شركة الوسيط للنقل العام — بوابة التاجر">
-<meta property="og:description" content="وين ما تكون الوسيط قريب عليك">
+<title>شركة الوسيط للتوصيل السريع — بوابة التاجر والفروع</title>
+<meta name="description" content="البوابة الرسمية للتاجر: الدليل الرقمي لمكتب الموصل، أرقام تبليغات المحافظات، وأرقام وعناوين مكاتب المحافظات لشركة الوسيط للتوصيل السريع.">
+<meta property="og:title" content="شركة الوسيط للتوصيل السريع — بوابة التاجر">
+<meta property="og:description" content="شركة الوسيط للتوصيل السريع • وين ما تكون الوسيط قريب عليك">
 <meta property="og:image" content="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,70 @@ h1,h2,h3,.btn{font-family:'Cairo',sans-serif}
 a{color:inherit}
 
 .view-hidden{display:none !important}
+
+/* حركة تشكل الشعار الافتتاحية قبل البوابة */
+#logoFormation{
+  position:fixed;inset:0;z-index:260;
+  background:radial-gradient(circle at 50% 42%, #2456b5 0%, #091838 78%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;text-align:center;color:#fff;overflow:hidden;
+  transition:opacity .55s ease, transform .55s ease, visibility .55s ease;
+}
+#logoFormation.done{
+  opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none;
+}
+.formation-ring{
+  position:relative;width:136px;height:136px;border-radius:30px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.formation-ring::before{
+  content:"";position:absolute;inset:-6px;border-radius:34px;
+  border:2px solid rgba(245,165,36,.55);
+  animation:pulseRing 1.9s ease-out infinite;
+}
+.formation-logo{
+  width:118px;height:118px;object-fit:cover;border-radius:26px;
+  border:2px solid rgba(255,255,255,.45);
+  box-shadow:0 18px 42px rgba(0,0,0,.45);
+  opacity:0;transform:scale(.45) rotate(-14deg);
+  animation:logoAssemble 1.05s cubic-bezier(.22,1,.36,1) .12s forwards;
+}
+.formation-brand{
+  opacity:0;transform:translateY(14px);
+  animation:titleReveal .75s ease .65s forwards;
+}
+.formation-brand .company-name{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(22px,5.5vw,31px);
+  line-height:1.3;color:#fff;
+}
+.formation-brand .express-tag{
+  margin-top:6px;display:inline-block;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(15px,4vw,19px);
+  color:var(--amber-l);background:rgba(245,165,36,.16);
+  border:1px solid rgba(245,165,36,.42);border-radius:999px;padding:4px 18px;
+}
+.formation-skip{
+  margin-top:26px;background:rgba(255,255,255,.12);color:#e2ecff;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  padding:6px 18px;font:700 12.5px Cairo;cursor:pointer;
+  opacity:0;animation:titleReveal .5s ease 1s forwards;
+}
+.formation-skip:hover{background:rgba(255,255,255,.22)}
+
+@keyframes logoAssemble{
+  0%{opacity:0;transform:scale(.45) rotate(-14deg);filter:blur(6px)}
+  70%{opacity:1;transform:scale(1.05) rotate(2deg);filter:blur(0)}
+  100%{opacity:1;transform:scale(1) rotate(0deg);filter:blur(0)}
+}
+@keyframes titleReveal{
+  0%{opacity:0;transform:translateY(14px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes pulseRing{
+  0%{transform:scale(.94);opacity:.75}
+  100%{transform:scale(1.22);opacity:0}
+}
 
 /* البوابة الافتتاحية التفاعلية قبل التفاصيل */
 #portalGate{
@@ -385,13 +449,25 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 </head>
 <body>
 
+<!-- حركة تشكل الشعار واسم الشركة قبل البوابة -->
+<div id="logoFormation" aria-label="شركة الوسيط للتوصيل السريع">
+  <div class="formation-ring">
+    <img class="formation-logo" src="logo.jpg" alt="شعار شركة الوسيط">
+  </div>
+  <div class="formation-brand">
+    <div class="company-name">شركة الوسيط للتوصيل السريع</div>
+    <div class="express-tag">الوسيط يختصر المسافات</div>
+  </div>
+  <button type="button" class="formation-skip" id="skipFormation">متابعة إلى البوابة ←</button>
+</div>
+
 <!-- واجهة البوابة الافتتاحية قبل التفاصيل -->
 <div id="portalGate" aria-label="البوابة الرئيسية لشركة الوسيط">
   <div class="glow-orb" id="glowOrb"></div>
   <div class="portal-card" id="portalCard">
-    <div class="portal-badge">شركة الوسيط للنقل العام</div>
+    <div class="portal-badge">شركة الوسيط للتوصيل السريع</div>
     <img class="main-logo" src="logo.jpg" alt="شعار شركة الوسيط">
-    <h1>مرحباً بك في بوابة شركة الوسيط</h1>
+    <h1>شركة الوسيط للتوصيل السريع</h1>
     <div class="tag">#الوسيط_يختصر_المسافات</div>
 
     <div class="gate-choices">
@@ -423,7 +499,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 </div>
 
 <header class="bar"><div class="bar-in">
-  <img src="logo.jpg" alt="شعار الوسيط"><b>شركة الوسيط</b>
+  <img src="logo.jpg" alt="شعار الوسيط"><b>شركة الوسيط للتوصيل السريع</b>
   <nav class="nav">
     <button type="button" class="gate-back" onclick="openPortalGate()">البوابة</button>
     <button type="button" onclick="enterSection('mosul-guide')">دليل الموصل</button>
@@ -435,7 +511,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
 <main>
   <div class="hero" id="mosul-guide">
-    <h1>الدليل الرقمي الخاص بمكتب الموصل — شركة الوسيط للنقل العام</h1>
+    <h1>الدليل الرقمي الخاص بمكتب الموصل — شركة الوسيط للتوصيل السريع</h1>
     <div class="tag">#الوسيط_يختصر_المسافات</div>
     <p>كل ما يحتاجه التاجر في مكان واحد: روابط التطبيق والشروحات، كراتين الوسيط وأحجامها وأسعارها، معايير التغليف الآمن، المواد المحظورة والمقيدة، وأرقام التبليغات والمكاتب.</p>
     <div class="row">
@@ -572,7 +648,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     </ul></div>
   </section>
 
-  <footer><b>شركة الوسيط للنقل العام</b> — الكول سنتر: 7272 — واتساب واتصال: 07844441486</footer>
+  <footer><b>شركة الوسيط للتوصيل السريع</b> — الكول سنتر: 7272 — واتساب واتصال: 07844441486</footer>
 </main>
 
 <div class="dock">
@@ -599,6 +675,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 <script>
 const PHONE="07844441486";
 
+/* حركة تشكل الشعار قبل عرض البوابة */
+const logoFormation=document.getElementById('logoFormation');
+const skipFormation=document.getElementById('skipFormation');
+function finishFormation(){
+  if(!logoFormation || logoFormation.classList.contains('done')) return;
+  logoFormation.classList.add('done');
+}
+if(logoFormation){
+  if(skipFormation) skipFormation.onclick=finishFormation;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+    finishFormation();
+  }else{
+    setTimeout(finishFormation, 2150);
+  }
+}
+
 /* التحكم بالبوابة الافتتاحية وإظهار القسم المختار فقط */
 const gate=document.getElementById('portalGate');
 const portalCard=document.getElementById('portalCard');
@@ -617,6 +709,7 @@ const controlledBlocks=[
 const mosulBundle=['mosul-guide','apps','cartons','packaging','banned'];
 
 function enterSection(targetId){
+  finishFormation();
   if(gate) gate.classList.add('hidden-gate');
 
   const isMosulBundle=(targetId==='mosul-guide' || mosulBundle.includes(targetId));
@@ -634,6 +727,7 @@ function enterSection(targetId){
 }
 
 function showAllSections(){
+  finishFormation();
   if(gate) gate.classList.add('hidden-gate');
   controlledBlocks.forEach(id=>{
     const el=document.getElementById(id);
@@ -643,6 +737,7 @@ function showAllSections(){
 }
 
 function openPortalGate(){
+  finishFormation();
   if(gate) gate.classList.remove('hidden-gate');
 }
 
@@ -770,12 +865,13 @@ document.getElementById('links').innerHTML=links.map(l=>`
     <span>${l[0]}<small>${l[1]}</small></span><span>←</span>
   </a>`).join('');
 
-/* الكراتين 3D */
+/* الكراتين 3D مع توحيد سعر (Mini) و(صغير جداً) و(ماكس) على نفس سعر (عادي) */
+const normalPrice=[["الموصل","3,000"],["بغداد / المحافظات","5,000"]];
 const cartons=[
-  {n:"Mini",d:"17 × 16 × 9 سم",s:[17,16,9],p:[]},
-  {n:"صغير جداً",d:"12 × 23 × 23 سم",s:[12,23,23],p:[]},
-  {n:"عادي",d:"23 × 24 × 30 سم",s:[23,24,30],p:[["الموصل","3,000"],["بغداد / المحافظات","5,000"]]},
-  {n:"ماكس",d:"26 × 30 × 26 سم",s:[26,30,26],p:[]},
+  {n:"Mini",d:"17 × 16 × 9 سم",s:[17,16,9],p:normalPrice},
+  {n:"صغير جداً",d:"12 × 23 × 23 سم",s:[12,23,23],p:normalPrice},
+  {n:"عادي",d:"23 × 24 × 30 سم",s:[23,24,30],p:normalPrice},
+  {n:"ماكس",d:"26 × 30 × 26 سم",s:[26,30,26],p:normalPrice},
   {n:"متوسط",d:"35 × 34 × 60 سم",s:[35,34,60],p:[["الموصل","4,500"],["بغداد / المحافظات","7,500"]]},
   {n:"كبير",d:"40 × 80 سم",s:[40,40,80],p:[["الموصل","6,000"],["بغداد / المحافظات","10,000"]]},
   {n:"كبير جداً",d:"50 × 80 سم",s:[50,50,80],p:[["الموصل","9,000"],["بغداد / المحافظات","15,000"]]},
