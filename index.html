@@ -233,6 +233,7 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .tile small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 .tile.main{background:var(--blue);color:#fff;border-color:var(--blue)}
 .tile.main small{color:#c9daf9}
+.tile.social{background:#eef4ff;border-color:#93b4f5;color:var(--blue)}
 
 /* أرقام التبليغات والكول سنتر */
 .hotlines-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
@@ -244,33 +245,47 @@ section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
 .hot-card.vip{background:linear-gradient(135deg, #854d0e, #b45309)}
 .hot-card small{display:block;color:#dbeafe;font-size:12px}
 .hot-card b{font-family:Cairo;font-size:16px}
-.hot-actions{display:flex;gap:6px}
+.hot-actions{display:flex;gap:6px;flex-wrap:wrap}
 .mini-btn{
-  border:0;border-radius:10px;padding:7px 11px;font:700 12px Cairo;
+  border:0;border-radius:10px;padding:7px 10px;font:700 12px Cairo;
   cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
 }
 .mini-btn.call-m{background:#fff;color:var(--blue)}
+.mini-btn.wa-m{background:var(--wa);color:#fff}
 .mini-btn.cp-m{background:rgba(255,255,255,.18);color:#fff}
 
+/* خانات البحث الزرقاء الواضحة بلون هوية الشركة */
 .search-bar{
-  width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
-  font-family:'Tajawal',sans-serif;font-size:14.5px;margin-bottom:14px;background:#f9fbff;color:var(--ink);
+  width:100%;padding:12px 15px;border-radius:13px;
+  border:2px solid var(--blue);font-family:'Tajawal',sans-serif;font-size:14.5px;
+  margin-bottom:14px;background:var(--blue);color:#fff;font-weight:500;
+  box-shadow:0 6px 16px rgba(26,64,137,.2);
 }
-.search-bar:focus{outline:none;border-color:var(--blue);background:#fff}
+.search-bar::placeholder{color:#dbe8ff}
+.search-bar:focus{outline:none;background:var(--blue-d);border-color:var(--amber)}
 
-.reports-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.reports-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px}
 .rep-card{
   background:var(--sky);border:1px solid var(--line);border-radius:14px;
-  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:8px;
 }
-.rep-card b{display:block;font-family:Cairo;font-size:14.5px;color:var(--ink)}
-.rep-phones{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
-.rep-link{
-  text-decoration:none;font-family:Cairo;font-weight:700;font-size:13px;
-  color:var(--blue);background:#fff;border:1px solid var(--line);
-  padding:3px 9px;border-radius:9px;
+.rep-card b{display:block;font-family:Cairo;font-size:15px;color:var(--ink)}
+.rep-phone-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;
 }
-.rep-link:hover{background:var(--blue);color:#fff}
+.rep-num{font-family:Cairo;font-weight:700;font-size:13.5px;color:var(--ink);direction:ltr}
+.rep-btns{display:flex;gap:6px}
+.act-call{
+  text-decoration:none;font-family:Cairo;font-weight:700;font-size:12px;
+  color:#fff;background:var(--blue);padding:4px 9px;border-radius:8px;
+}
+.act-call:hover{background:var(--blue-d)}
+.act-wa{
+  text-decoration:none;font-family:Cairo;font-weight:700;font-size:12px;
+  color:#fff;background:var(--wa);padding:4px 9px;border-radius:8px;
+}
+.act-wa:hover{filter:brightness(.94)}
 
 /* قسم فروع المحافظات بالتصميم والألوان والترتيب المطلوب */
 section.branches-theme{
@@ -297,12 +312,13 @@ section.branches-theme{
   margin-bottom:16px;
 }
 .branches-search{
-  width:100%;padding:11px 14px;border-radius:12px;
-  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);
-  color:#fff;font-family:'Tajawal',sans-serif;font-size:14px;margin-bottom:16px;
+  width:100%;padding:12px 15px;border-radius:13px;
+  border:2px solid #6094ff;background:#133578;
+  color:#fff;font-family:'Tajawal',sans-serif;font-size:14.5px;margin-bottom:16px;
+  box-shadow:0 6px 16px rgba(4,12,34,.28);
 }
-.branches-search::placeholder{color:#cfe0ff}
-.branches-search:focus{outline:none;background:rgba(255,255,255,.18);border-color:var(--amber)}
+.branches-search::placeholder{color:#dceaff}
+.branches-search:focus{outline:none;background:#0c2454;border-color:var(--amber)}
 
 .branch-list{display:grid;gap:12px}
 .branch-card{
@@ -310,13 +326,14 @@ section.branches-theme{
   padding:14px 16px;box-shadow:0 8px 20px rgba(4,12,34,.25);
   display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
 }
-.branch-phone-col{flex:none}
+.branch-phone-col{flex:none;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .branch-phone{
   display:inline-block;text-decoration:none;
   font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;
   color:#1d4ed8;direction:ltr;unicode-bidi:embed;
 }
 .branch-phone:hover{text-decoration:underline}
+.branch-actions{display:flex;gap:6px;flex-wrap:wrap}
 .branch-info-col{text-align:right;flex:1}
 .branch-name{font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;color:#0f172a;line-height:1.35}
 .branch-addr{font-size:13.5px;color:#334155;margin-top:3px;line-height:1.55}
@@ -471,16 +488,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 <div id="logoFormation" aria-label="شركة الوسيط للتوصيل السريع">
   <div class="formation-stage">
     <svg class="emblem-svg" viewBox="0 0 120 120" aria-hidden="true">
-      <!-- دائرة الكرة الأرضية -->
       <circle class="draw-path p1" cx="60" cy="64" r="34"/>
-      <!-- خط الاستواء -->
       <line class="draw-path p2" x1="26" y1="64" x2="94" y2="64"/>
-      <!-- خطوط الطول المنحنية -->
       <path class="draw-path p3" d="M60 30 Q43 64 60 98"/>
       <path class="draw-path p4" d="M60 30 Q77 64 60 98"/>
-      <!-- قوس/موجة الشعار العلوية -->
       <path class="draw-path p5" d="M22 44 Q60 12 98 44"/>
-      <!-- قوس المسار السفلي -->
       <path class="draw-path p6" d="M30 84 Q60 106 90 84"/>
     </svg>
     <img class="formation-logo" src="logo.jpg" alt="شعار شركة الوسيط">
@@ -505,7 +517,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
       <button type="button" class="gate-btn primary" onclick="enterSection('mosul-guide')">
         <span>
           <b>الدليل الرقمي الخاص بمكتب الموصل</b>
-          <small>التطبيقات، شروحات يوتيوب، الكراتين 3D، التغليف، والممنوعات</small>
+          <small>التطبيقات، إنستغرام وفيسبوك، شروحات يوتيوب، الكراتين 3D، التغليف، والممنوعات</small>
         </span>
         <span>←</span>
       </button>
@@ -513,7 +525,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
       <button type="button" class="gate-btn" onclick="enterSection('reports-numbers')">
         <span>
           <b>أرقام تبليغات المحافظات والكول سنتر</b>
-          <small>الكول سنتر 7272، بغداد، VIP، وتبليغات جميع المحافظات</small>
+          <small>الكول سنتر 7272، بغداد، VIP، وتبليغات جميع المحافظات (اتصال وواتساب)</small>
         </span>
         <span>←</span>
       </button>
@@ -521,7 +533,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
       <button type="button" class="gate-btn" onclick="enterSection('branches-offices')">
         <span>
           <b>أرقام وعناوين مكاتب المحافظات</b>
-          <small>فروع البصرة، أربيل، السليمانية، دهوك، نينوى، بغداد وباقي المحافظات</small>
+          <small>فروع البصرة، أربيل، السليمانية، دهوك، نينوى وباقي المحافظات (اتصال وواتساب)</small>
         </span>
         <span>←</span>
       </button>
@@ -544,7 +556,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   <div class="hero" id="mosul-guide">
     <h1>الدليل الرقمي الخاص بمكتب الموصل — شركة الوسيط للتوصيل السريع</h1>
     <div class="tag">#الوسيط_يختصر_المسافات</div>
-    <p>كل ما يحتاجه التاجر في مكان واحد: روابط التطبيق والشروحات، كراتين الوسيط وأحجامها وأسعارها، معايير التغليف الآمن، المواد المحظورة والمقيدة، وأرقام التبليغات والمكاتب.</p>
+    <p>كل ما يحتاجه التاجر في مكان واحد: روابط التطبيق وحسابات التواصل، كراتين الوسيط وأحجامها وأسعارها، معايير التغليف الآمن، المواد المحظورة والمقيدة، وأرقام التبليغات والمكاتب.</p>
     <div class="row">
       <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب الاستعلامات</a>
       <a class="btn call" href="tel:07844441486">📞 07844441486</a>
@@ -556,7 +568,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   <!-- أرقام التبليغات والكول سنتر -->
   <section id="reports-numbers">
     <h2>أرقام تبليغات المحافظات والكول سنتر</h2>
-    <p class="sub">تواصل مباشر مع الكول سنتر، استفسارات بغداد، قسم VIP، وتبليغات المحافظات</p>
+    <p class="sub">تواصل مباشر عبر الاتصال أو الواتساب مع الكول سنتر، استفسارات بغداد، قسم VIP، وتبليغات المحافظات</p>
 
     <div class="hotlines-top">
       <div class="hot-card">
@@ -577,7 +589,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
         </div>
         <div class="hot-actions">
           <a class="mini-btn call-m" href="tel:07744445454">📞 اتصال</a>
-          <button type="button" class="mini-btn cp-m" onclick="copyText('07744445454', this)">نسخ</button>
+          <a class="mini-btn wa-m" href="https://wa.me/9647744445454" target="_blank" rel="noopener">💬 واتساب</a>
         </div>
       </div>
 
@@ -588,12 +600,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
         </div>
         <div class="hot-actions">
           <a class="mini-btn call-m" href="tel:07744447474">📞 اتصال</a>
-          <button type="button" class="mini-btn cp-m" onclick="copyText('07744447474', this)">نسخ</button>
+          <a class="mini-btn wa-m" href="https://wa.me/9647744447474" target="_blank" rel="noopener">💬 واتساب</a>
         </div>
       </div>
     </div>
 
-    <input type="search" id="repSearch" class="search-bar" placeholder="ابحث عن محافظة في أرقام التبليغات (مثال: الموصل، البصرة، أربيل، كربلاء...)">
+    <input type="search" id="repSearch" class="search-bar" placeholder="🔍 ابحث عن محافظة في أرقام التبليغات (مثال: الموصل، البصرة، أربيل، كربلاء...)">
     <div class="reports-grid" id="reportsGrid"></div>
   </section>
 
@@ -613,7 +625,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
     <div class="branches-slogan">وين ما تكون الوسيط قريب عليك</div>
 
-    <input type="search" id="branchSearch" class="branches-search" placeholder="ابحث عن فرع أو محافظة أو عنوان (مثال: البصرة، الطويسة، الموصل، أربيل، النجف...)">
+    <input type="search" id="branchSearch" class="branches-search" placeholder="🔍 ابحث عن فرع أو محافظة أو عنوان (مثال: البصرة، الطويسة، الموصل، أربيل، النجف...)">
 
     <div class="branch-list" id="branchList"></div>
 
@@ -621,8 +633,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   </section>
 
   <section id="apps">
-    <h2>التطبيق والشروحات</h2>
-    <p class="sub">حمّل تطبيق التاجر وشاهد الشروحات العملية على يوتيوب</p>
+    <h2>التطبيق، حسابات التواصل والشروحات</h2>
+    <p class="sub">حمّل تطبيق التاجر، تابع صفحات شركة الوسيط على إنستغرام وفيسبوك، وشاهد الشروحات على يوتيوب</p>
     <div class="grid" id="links"></div>
   </section>
 
@@ -705,6 +717,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
 <script>
 const PHONE="07844441486";
+
+function toIntlWa(num){
+  const digits=String(num).replace(/[^0-9]/g,'');
+  if(!digits) return "";
+  if(digits.startsWith("964")) return `https://wa.me/${digits}`;
+  if(digits.startsWith("0")) return `https://wa.me/964${digits.slice(1)}`;
+  return `https://wa.me/964${digits}`;
+}
 
 /* رسم معالم الشعار خطوة بخطوة ثم إظهار البوابة */
 const logoFormation=document.getElementById('logoFormation');
@@ -797,7 +817,7 @@ if(gate && !matchMedia('(prefers-reduced-motion:reduce)').matches){
   });
 }
 
-/* أرقام تبليغات المحافظات */
+/* أرقام تبليغات المحافظات مع اتصال وواتساب لكل رقم */
 const reportsData=[
   {gov:"تبليغات محافظة البصرة", phones:["07719492104","07715767072","07731637648"]},
   {gov:"تبليغات محافظة الحلة", phones:["07723320914","07728759376"]},
@@ -824,15 +844,20 @@ function renderReports(filter=""){
   document.getElementById('reportsGrid').innerHTML=list.map(r=>`
     <div class="rep-card">
       <b>${r.gov}</b>
-      <div class="rep-phones">
-        ${r.phones.map(p=>`<a class="rep-link" href="tel:${p}">📞 ${p}</a>`).join('')}
-      </div>
+      ${r.phones.map(p=>`
+        <div class="rep-phone-row">
+          <span class="rep-num">${p}</span>
+          <div class="rep-btns">
+            <a class="act-call" href="tel:${p}">📞 اتصال</a>
+            <a class="act-wa" href="${toIntlWa(p)}" target="_blank" rel="noopener">💬 واتساب</a>
+          </div>
+        </div>`).join('')}
     </div>`).join('');
 }
 renderReports();
 document.getElementById('repSearch').addEventListener('input', e=>renderReports(e.target.value));
 
-/* أرقام وعناوين مكاتب المحافظات بالتسلسل والبيانات المرفقة */
+/* أرقام وعناوين مكاتب المحافظات مع اتصال وواتساب لكل فرع */
 const branchesData=[
   {phone:"0774-444-4040", name:"البصرة - الطويسة", addr:"الطويسة - شارع اللجنة الاولمبية - مجاور عصير تايم"},
   {phone:"0774-444-4040", name:"البصرة - العشار", addr:"مجاور شارع الكويت - مجاور أفران السعدي"},
@@ -875,6 +900,10 @@ function renderBranches(filter=""){
       <article class="branch-card">
         <div class="branch-phone-col">
           <a class="branch-phone" href="tel:${rawTel}">${b.phone}</a>
+          <div class="branch-actions">
+            <a class="act-call" href="tel:${rawTel}">📞 اتصال</a>
+            <a class="act-wa" href="${toIntlWa(rawTel)}" target="_blank" rel="noopener">💬 واتساب</a>
+          </div>
         </div>
         <div class="branch-info-col">
           <div class="branch-name">${b.name}</div>
@@ -886,11 +915,13 @@ function renderBranches(filter=""){
 renderBranches();
 document.getElementById('branchSearch').addEventListener('input', e=>renderBranches(e.target.value));
 
-/* الروابط الرسمية للتطبيق واللوحة وشروحات يوتيوب */
+/* الروابط الرسمية للتطبيق والإنستغرام وفيسبوك وشروحات يوتيوب */
 const links=[
   ["تحميل التطبيق — iPhone","App Store","https://apps.apple.com/app/id1602682005",1],
   ["تحميل التطبيق — Android","Google Play","https://play.google.com/store/apps/details?id=com.alwasetmerchant1",1],
   ["لوحة التاجر والحسابات","إدارة ومتابعة الطلبات","https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders",1],
+  ["صفحة شركة الوسيط — إنستغرام","Instagram الرسمي","https://www.instagram.com/alwaseet.iq/",2],
+  ["صفحة شركة الوسيط — فيسبوك","Facebook الرسمي","https://www.facebook.com/alwaseet.iq/",2],
   ["طريقة تسجيل طلب جديد","شرح يوتيوب","https://www.youtube.com/watch?v=3q5nl7JciOI"],
   ["طريقة متابعة الطلبات إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/2zIT4luZZsU"],
   ["طريقة معالجة الطلبات إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/ZO28uwUmN0U"],
@@ -899,7 +930,7 @@ const links=[
   ["طريقة طلب الرواجع إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/n1IxAsjAnV0"]
 ];
 document.getElementById('links').innerHTML=links.map(l=>`
-  <a class="tile ${l[3]?'main':''}" href="${l[2]}" target="_blank" rel="noopener">
+  <a class="tile ${l[3]===1?'main':l[3]===2?'social':''}" href="${l[2]}" target="_blank" rel="noopener">
     <span>${l[0]}<small>${l[1]}</small></span><span>←</span>
   </a>`).join('');
 
